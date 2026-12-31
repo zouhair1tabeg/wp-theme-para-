@@ -1,0 +1,24 @@
+# OS / editor files
+.DS_Store
+Thumbs.db
+*.swp
+*~
+.idea/
+.vscode/
+
+# Logs and local env
+*.log
+.env
+.env.*
+
+# Dependencies / build output
+node_modules/
+vendor/
+npm-debug.log*
+yarn-error.log*
+
+# Local WordPress / deployment artifacts
+*.sql
+*.zip
+*.tar.gz
+uploads/

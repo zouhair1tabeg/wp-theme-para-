@@ -1,0 +1,3924 @@
+/*
+Theme Name: ParaAtlas
+Description: Thème enfant Hello Elementor pour la refonte ParaAtlas (en-tête et page d’accueil).
+Author: ParaAtlas
+Template: hello-elementor
+Version: 1.7.6
+Text Domain: paraatlas
+*/
+
+:root {
+	--pa-green: #1f5c43;
+	--pa-green-dark: #164431;
+	--pa-mint: #eef7f2;
+	--pa-mint-soft: #f6fbf8;
+	--pa-cream: #faf8f4;
+	--pa-ink: #1c2521;
+	--pa-muted: #4d5c54;
+	--pa-line: rgba(31, 92, 67, 0.10);
+	--pa-white: #ffffff;
+}
+
+/* -------------------------------------------------------------------------
+   Typography
+   Poppins (600) for headings, Inter for body text.
+   ------------------------------------------------------------------------- */
+body.elementor-kit-7,
+body {
+	font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+	color: var(--pa-ink);
+	background-color: var(--pa-white);
+	-webkit-font-smoothing: antialiased;
+	text-rendering: optimizeLegibility;
+}
+
+body.elementor-kit-7 h1,
+body.elementor-kit-7 h2,
+body.elementor-kit-7 h3,
+body.elementor-kit-7 h4,
+body.elementor-kit-7 h5,
+body.elementor-kit-7 h6,
+body.elementor-kit-7 .elementor-heading-title {
+	font-family: "Poppins", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+	font-weight: 600;
+}
+
+body.elementor-kit-7 button,
+body.elementor-kit-7 input,
+body.elementor-kit-7 select,
+body.elementor-kit-7 textarea {
+	font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+/* -------------------------------------------------------------------------
+   Header — white, sticky, logo left / menu centered / cart right
+   ------------------------------------------------------------------------- */
+.pa-header {
+	position: sticky;
+	top: 0;
+	z-index: 1000;
+	width: 100%;
+	background: var(--pa-white);
+	border-bottom: 1px solid rgba(31, 92, 67, 0.08);
+	transition: box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.pa-header.is-scrolled {
+	border-color: rgba(31, 92, 67, 0.12);
+	box-shadow: 0 10px 30px rgba(28, 37, 33, 0.07);
+}
+
+body.admin-bar .pa-header {
+	top: 32px;
+}
+
+@media screen and (max-width: 782px) {
+	body.admin-bar .pa-header {
+		top: 46px;
+	}
+}
+
+.pa-header-inner {
+	position: relative;
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 24px;
+	width: 100%;
+	max-width: 1200px;
+	min-height: 78px;
+	margin: 0 auto;
+	padding: 0 24px;
+	box-sizing: border-box;
+}
+
+body.elementor-kit-7 a.pa-logo,
+body.elementor-kit-7 a.pa-logo:hover,
+body.elementor-kit-7 a.pa-logo:focus-visible,
+.pa-logo {
+	display: inline-flex;
+	align-items: center;
+	flex: 0 0 auto;
+	gap: 10px;
+	color: var(--pa-green) !important;
+	text-decoration: none;
+}
+
+body.elementor-kit-7 .pa-logo .pa-logo-text,
+.pa-logo .pa-logo-text {
+	color: var(--pa-green) !important;
+}
+
+.pa-logo-mark {
+	display: inline-flex;
+	flex: 0 0 38px;
+	width: 38px;
+	height: 38px;
+	overflow: hidden;
+	border-radius: 12px;
+}
+
+.pa-logo-mark svg {
+	display: block;
+	width: 100%;
+	height: 100%;
+}
+
+.pa-logo-text {
+	font-family: "Poppins", sans-serif;
+	font-size: 24px;
+	font-weight: 600;
+	line-height: 1;
+	letter-spacing: -0.035em;
+}
+
+.pa-nav {
+	position: absolute;
+	left: 50%;
+	transform: translateX(-50%);
+}
+
+.pa-menu {
+	display: flex;
+	align-items: center;
+	gap: 4px;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.pa-menu li {
+	margin: 0;
+}
+
+.pa-menu a {
+	display: inline-flex;
+	align-items: center;
+	padding: 10px 15px;
+	border-radius: 999px;
+	font-family: "Inter", sans-serif;
+	font-size: 15px;
+	font-weight: 500;
+	line-height: 1.2;
+	color: var(--pa-ink);
+	text-decoration: none;
+	transition: color 0.2s ease, background-color 0.2s ease;
+}
+
+.pa-menu a:hover,
+.pa-menu a:focus-visible {
+	color: var(--pa-green);
+	background: var(--pa-mint);
+	outline: none;
+}
+
+.pa-menu .current-menu-item > a,
+.pa-menu .current_page_item > a {
+	color: var(--pa-green);
+	background: var(--pa-mint);
+	font-weight: 600;
+}
+
+.pa-header-actions {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	margin-left: auto;
+}
+
+.pa-cart,
+.pa-menu-toggle {
+	position: relative;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 44px;
+	height: 44px;
+	padding: 0;
+	border: 1px solid rgba(31, 92, 67, 0.14);
+	border-radius: 50%;
+	background: var(--pa-white);
+	color: var(--pa-green);
+	text-decoration: none;
+	cursor: pointer;
+	transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+
+.pa-cart:hover,
+.pa-cart:focus-visible,
+.pa-menu-toggle:hover,
+.pa-menu-toggle:focus-visible {
+	background: var(--pa-mint);
+	border-color: rgba(31, 92, 67, 0.24);
+	color: var(--pa-green);
+	outline: none;
+}
+
+.pa-cart:active,
+.pa-menu-toggle:active {
+	transform: scale(0.96);
+}
+
+.pa-cart svg {
+	display: block;
+	width: 21px;
+	height: 21px;
+}
+
+.pa-cart-count {
+	position: absolute;
+	top: -4px;
+	right: -4px;
+	min-width: 20px;
+	height: 20px;
+	padding: 0 5px;
+	border-radius: 999px;
+	background: var(--pa-green);
+	box-shadow: 0 0 0 2px var(--pa-white);
+	color: var(--pa-white);
+	font-family: "Inter", sans-serif;
+	font-size: 11px;
+	font-weight: 600;
+	line-height: 20px;
+	text-align: center;
+	box-sizing: border-box;
+}
+
+.pa-menu-toggle {
+	display: none;
+}
+
+.pa-menu-toggle-box {
+	position: relative;
+	display: block;
+	width: 20px;
+	height: 14px;
+}
+
+.pa-menu-toggle-box span {
+	position: absolute;
+	left: 0;
+	display: block;
+	width: 100%;
+	height: 1.8px;
+	border-radius: 2px;
+	background: currentColor;
+	transition: top 0.2s ease, transform 0.2s ease, opacity 0.2s ease;
+}
+
+.pa-menu-toggle-box span:nth-child(1) {
+	top: 0;
+}
+
+.pa-menu-toggle-box span:nth-child(2) {
+	top: 6px;
+}
+
+.pa-menu-toggle-box span:nth-child(3) {
+	top: 12px;
+}
+
+.pa-header.is-nav-open .pa-menu-toggle-box span:nth-child(1) {
+	top: 6px;
+	transform: rotate(45deg);
+}
+
+.pa-header.is-nav-open .pa-menu-toggle-box span:nth-child(2) {
+	opacity: 0;
+}
+
+.pa-header.is-nav-open .pa-menu-toggle-box span:nth-child(3) {
+	top: 6px;
+	transform: rotate(-45deg);
+}
+
+.pa-mobile-nav {
+	display: none;
+	border-top: 1px solid rgba(31, 92, 67, 0.08);
+	background: var(--pa-white);
+	box-shadow: 0 18px 30px rgba(28, 37, 33, 0.08);
+}
+
+.pa-mobile-nav[hidden] {
+	display: none !important;
+}
+
+.pa-header.is-nav-open .pa-mobile-nav {
+	display: block;
+	animation: pa-drawer-in 0.2s ease-out;
+}
+
+@keyframes pa-drawer-in {
+	from {
+		opacity: 0;
+		transform: translateY(-6px);
+	}
+	to {
+		opacity: 1;
+		transform: translateY(0);
+	}
+}
+
+.pa-mobile-menu {
+	max-width: 1200px;
+	margin: 0 auto;
+	padding: 10px 20px 18px;
+	list-style: none;
+	box-sizing: border-box;
+}
+
+.pa-mobile-menu li {
+	margin: 0;
+}
+
+.pa-mobile-menu a {
+	display: flex;
+	align-items: center;
+	min-height: 48px;
+	padding: 10px 14px;
+	border-radius: 12px;
+	font-family: "Inter", sans-serif;
+	font-size: 16px;
+	font-weight: 500;
+	color: var(--pa-ink);
+	text-decoration: none;
+}
+
+.pa-mobile-menu a:hover,
+.pa-mobile-menu a:focus-visible,
+.pa-mobile-menu .current-menu-item > a,
+.pa-mobile-menu .current_page_item > a {
+	background: var(--pa-mint);
+	color: var(--pa-green);
+	outline: none;
+}
+
+@media (max-width: 767px) {
+	.pa-header-inner {
+		min-height: 68px;
+		gap: 12px;
+		padding: 0 20px;
+	}
+
+	.pa-logo {
+		gap: 9px;
+	}
+
+	.pa-logo-mark {
+		flex-basis: 34px;
+		width: 34px;
+		height: 34px;
+		border-radius: 10px;
+	}
+
+	.pa-logo-text {
+		font-size: 22px;
+	}
+
+	.pa-nav {
+		display: none;
+	}
+
+	.pa-menu-toggle {
+		display: inline-flex;
+	}
+}
+
+/* -------------------------------------------------------------------------
+   Hero — two columns on mint, cream accents, deep green CTA
+   ------------------------------------------------------------------------- */
+.pa-hero-section {
+	position: relative;
+	overflow: hidden;
+	width: 100% !important;
+	max-width: none !important;
+	padding: 0 !important;
+	background: linear-gradient(135deg, #eaf5ef 0%, var(--pa-mint) 50%, #f8fbf9 100%) !important;
+}
+
+.pa-hero-section::before {
+	content: "";
+	position: absolute;
+	top: -210px;
+	right: -150px;
+	width: 540px;
+	height: 540px;
+	border-radius: 50%;
+	background: radial-gradient(circle, rgba(255, 255, 255, 0.8) 0%, rgba(255, 255, 255, 0) 70%);
+	pointer-events: none;
+}
+
+.pa-hero-section::after {
+	content: "";
+	position: absolute;
+	bottom: -190px;
+	left: -130px;
+	width: 380px;
+	height: 380px;
+	border: 1px solid rgba(31, 92, 67, 0.08);
+	border-radius: 50%;
+	pointer-events: none;
+}
+
+.pa-hero-inner {
+	position: relative;
+	z-index: 1;
+	display: flex !important;
+	flex-direction: row !important;
+	align-items: center !important;
+	gap: clamp(36px, 6vw, 72px) !important;
+	width: 100%;
+	max-width: 1200px !important;
+	margin: 0 auto !important;
+	padding: 56px 24px !important;
+	box-sizing: border-box;
+}
+
+.pa-hero-copy {
+	flex: 1 1 54% !important;
+	min-width: 0;
+	width: auto !important;
+	display: flex !important;
+	flex-direction: column !important;
+	align-items: flex-start !important;
+	justify-content: center !important;
+}
+
+.pa-hero-eyebrow {
+	margin: 0 0 18px !important;
+	padding: 0 !important;
+	width: auto !important;
+}
+
+.pa-hero-eyebrow p {
+	margin: 0;
+	font-family: "Inter", sans-serif;
+	font-size: 12px;
+	font-weight: 600;
+	line-height: 1.4;
+	letter-spacing: 0.16em;
+	text-transform: uppercase;
+	color: var(--pa-green);
+}
+
+.pa-hero-title {
+	width: auto !important;
+	max-width: 620px;
+	margin: 0 0 22px !important;
+	padding: 0 !important;
+}
+
+.pa-hero-title .elementor-heading-title,
+.pa-hero-title h1 {
+	margin: 0;
+	font-family: "Poppins", sans-serif !important;
+	font-size: clamp(2.25rem, 3.9vw, 3.5rem) !important;
+	font-weight: 600 !important;
+	line-height: 1.08 !important;
+	letter-spacing: -0.035em;
+	color: var(--pa-ink) !important;
+}
+
+.pa-hero-text {
+	width: auto !important;
+	max-width: 520px;
+	margin: 0 0 30px !important;
+	padding: 0 !important;
+}
+
+.pa-hero-text p {
+	margin: 0;
+	font-family: "Inter", sans-serif;
+	font-size: 17px;
+	font-weight: 400;
+	line-height: 1.72;
+	color: var(--pa-muted);
+}
+
+.pa-hero-actions {
+	display: flex !important;
+	flex-direction: row !important;
+	flex-wrap: wrap !important;
+	align-items: center !important;
+	gap: 12px !important;
+	width: 100% !important;
+	max-width: 100% !important;
+	margin: 0 !important;
+	padding: 0 !important;
+}
+
+.pa-hero-actions .elementor-widget-button {
+	width: auto !important;
+	margin: 0 !important;
+	padding: 0 !important;
+}
+
+body.elementor-kit-7 .pa-hero-actions .elementor-button,
+.pa-hero-actions .elementor-button {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	min-height: 52px;
+	padding: 14px 24px;
+	border-radius: 999px;
+	font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif !important;
+	font-size: 15px !important;
+	font-weight: 600 !important;
+	line-height: 1.2 !important;
+	letter-spacing: -0.01em;
+	text-decoration: none;
+	box-sizing: border-box;
+	transition: transform 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+body.elementor-kit-7 .pa-btn-primary .elementor-button,
+body.elementor-kit-7 .pa-widget.pa-btn-primary .elementor-button,
+.pa-btn-primary .elementor-button {
+	background-color: var(--pa-green) !important;
+	border: 1px solid var(--pa-green) !important;
+	color: var(--pa-white) !important;
+	box-shadow: 0 12px 26px rgba(31, 92, 67, 0.20);
+}
+
+body.elementor-kit-7 .pa-btn-primary .elementor-button:hover,
+body.elementor-kit-7 .pa-btn-primary .elementor-button:focus-visible,
+.pa-btn-primary .elementor-button:hover,
+.pa-btn-primary .elementor-button:focus-visible {
+	background-color: var(--pa-green-dark) !important;
+	border-color: var(--pa-green-dark) !important;
+	color: var(--pa-white) !important;
+	box-shadow: 0 16px 30px rgba(31, 92, 67, 0.24);
+	transform: translateY(-1px);
+	outline: none;
+}
+
+body.elementor-kit-7 .pa-btn-secondary .elementor-button,
+body.elementor-kit-7 .pa-widget.pa-btn-secondary .elementor-button,
+.pa-btn-secondary .elementor-button {
+	background-color: var(--pa-white) !important;
+	border: 1px solid rgba(31, 92, 67, 0.20) !important;
+	color: var(--pa-green) !important;
+	box-shadow: 0 8px 20px rgba(31, 92, 67, 0.06);
+}
+
+body.elementor-kit-7 .pa-btn-secondary .elementor-button:hover,
+body.elementor-kit-7 .pa-btn-secondary .elementor-button:focus-visible,
+.pa-btn-secondary .elementor-button:hover,
+.pa-btn-secondary .elementor-button:focus-visible {
+	background-color: var(--pa-cream) !important;
+	border-color: rgba(31, 92, 67, 0.34) !important;
+	color: var(--pa-green) !important;
+	transform: translateY(-1px);
+	outline: none;
+}
+
+.pa-hero-media {
+	flex: 1 1 46% !important;
+	min-width: 0;
+	width: auto !important;
+	display: flex !important;
+	flex-direction: column !important;
+	align-items: stretch !important;
+	justify-content: center !important;
+	margin: 0 !important;
+	padding: 0 !important;
+}
+
+.pa-hero-image {
+	width: 100% !important;
+	max-width: 100% !important;
+	margin: 0 !important;
+	padding: 0 !important;
+}
+
+.pa-hero-image .elementor-widget-container,
+.pa-hero-image .elementor-image {
+	width: 100%;
+	margin: 0;
+}
+
+.pa-hero-image img {
+	display: block;
+	width: 100%;
+	height: clamp(380px, 38vw, 500px);
+	max-height: 500px;
+	object-fit: cover;
+	object-position: center;
+	border-radius: 28px;
+	box-shadow: 0 30px 70px rgba(31, 92, 67, 0.16);
+}
+
+@media (max-width: 900px) {
+	.pa-hero-inner {
+		flex-direction: column !important;
+		align-items: stretch !important;
+		gap: 36px !important;
+		padding: 48px 24px !important;
+	}
+
+	.pa-hero-copy,
+	.pa-hero-media {
+		flex: 1 1 auto !important;
+		width: 100% !important;
+	}
+
+	.pa-hero-title {
+		max-width: 680px;
+	}
+
+	.pa-hero-media {
+		align-items: center !important;
+	}
+
+	.pa-hero-image {
+		max-width: 640px !important;
+	}
+
+	.pa-hero-image img {
+		height: clamp(340px, 56vw, 460px);
+		max-height: 500px;
+	}
+}
+
+@media (max-width: 767px) {
+	.pa-hero-inner {
+		gap: 32px !important;
+		padding: 48px 20px !important;
+	}
+
+	.pa-hero-eyebrow {
+		margin-bottom: 14px !important;
+	}
+
+	.pa-hero-eyebrow p {
+		font-size: 11px;
+		letter-spacing: 0.14em;
+	}
+
+	.pa-hero-title {
+		max-width: 100%;
+		margin-bottom: 18px !important;
+	}
+
+	.pa-hero-title .elementor-heading-title,
+	.pa-hero-title h1 {
+		font-size: clamp(2.1rem, 10.4vw, 2.75rem) !important;
+		line-height: 1.1 !important;
+	}
+
+	.pa-hero-text {
+		max-width: 100%;
+		margin-bottom: 26px !important;
+	}
+
+	.pa-hero-text p {
+		font-size: 16px;
+		line-height: 1.68;
+	}
+
+	.pa-hero-actions {
+		flex-direction: column !important;
+		align-items: stretch !important;
+		gap: 10px !important;
+	}
+
+	.pa-hero-actions .elementor-widget-button {
+		width: 100% !important;
+	}
+
+	.pa-hero-actions .elementor-button {
+		width: 100%;
+		min-height: 50px;
+		padding: 13px 20px;
+	}
+
+	.pa-hero-image img {
+		height: 360px;
+		max-height: 500px;
+		border-radius: 22px;
+	}
+}
+
+/* =========================================================================
+   Home page sections (trust bar, categories, featured products, promo)
+   ========================================================================= */
+
+body.elementor-kit-7 .pa-home-section {
+	width: 100% !important;
+	max-width: none !important;
+	margin: 0 !important;
+	padding: 80px 24px !important;
+	box-sizing: border-box;
+}
+
+body.elementor-kit-7 .pa-home-section .elementor-widget-shortcode {
+	width: 100% !important;
+	max-width: 100% !important;
+	margin: 0 !important;
+}
+
+body.elementor-kit-7 .pa-home-section .elementor-widget-shortcode > .elementor-widget-container {
+	width: 100%;
+	margin: 0;
+	padding: 0;
+}
+
+body.elementor-kit-7 .pa-trust-section {
+	background: var(--pa-white) !important;
+}
+
+body.elementor-kit-7 .pa-categories-section {
+	background: var(--pa-cream) !important;
+}
+
+body.elementor-kit-7 .pa-products-section {
+	background: var(--pa-white) !important;
+}
+
+body.elementor-kit-7 .pa-promo-section {
+	background: var(--pa-white) !important;
+}
+
+.pa-section-inner {
+	width: 100%;
+	max-width: 1200px;
+	margin: 0 auto;
+	box-sizing: border-box;
+}
+
+/* Shared section headings */
+.pa-section-head {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	margin: 0 0 40px;
+	padding: 0;
+}
+
+.pa-section-head-copy {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+}
+
+.pa-section-eyebrow {
+	margin: 0 0 10px !important;
+	padding: 0 !important;
+	font-family: "Inter", sans-serif;
+	font-size: 12px;
+	font-weight: 600;
+	line-height: 1.4;
+	letter-spacing: 0.16em;
+	text-transform: uppercase;
+	color: var(--pa-green);
+}
+
+body.elementor-kit-7 .pa-section-title,
+.pa-section-title {
+	margin: 0 !important;
+	padding: 0 !important;
+	font-family: "Poppins", sans-serif !important;
+	font-size: clamp(1.75rem, 2.6vw, 2.25rem) !important;
+	font-weight: 600 !important;
+	line-height: 1.2 !important;
+	letter-spacing: -0.025em;
+	color: var(--pa-ink) !important;
+}
+
+.pa-section-sub {
+	max-width: 560px;
+	margin: 12px 0 0 !important;
+	padding: 0 !important;
+	font-family: "Inter", sans-serif;
+	font-size: 16px;
+	font-weight: 400;
+	line-height: 1.7;
+	color: var(--pa-muted);
+}
+
+.pa-section-head--center {
+	align-items: center;
+	text-align: center;
+}
+
+.pa-section-head--center .pa-section-head-copy {
+	align-items: center;
+}
+
+.pa-section-head--row {
+	flex-direction: row;
+	align-items: flex-end;
+	justify-content: space-between;
+	gap: 16px 32px;
+	flex-wrap: wrap;
+}
+
+body.elementor-kit-7 a.pa-section-link,
+.pa-section-link {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	padding: 6px 0;
+	border-bottom: 1px solid transparent;
+	font-family: "Inter", sans-serif;
+	font-size: 15px;
+	font-weight: 600;
+	line-height: 1.3;
+	color: var(--pa-green) !important;
+	text-decoration: none !important;
+	white-space: nowrap;
+	transition: border-color 0.2s ease, gap 0.2s ease;
+}
+
+body.elementor-kit-7 a.pa-section-link:hover,
+body.elementor-kit-7 a.pa-section-link:focus-visible,
+.pa-section-link:hover,
+.pa-section-link:focus-visible {
+	gap: 10px;
+	border-bottom-color: var(--pa-green);
+	color: var(--pa-green-dark) !important;
+	outline: none;
+}
+
+/* ---------- Trust bar ---------- */
+.pa-trust-grid {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: 20px;
+}
+
+.pa-trust-item {
+	display: flex;
+	align-items: center;
+	gap: 16px;
+	min-height: 100%;
+	padding: 24px 22px;
+	background: var(--pa-white);
+	border: 1px solid var(--pa-line);
+	border-radius: 20px;
+	box-shadow: 0 10px 30px rgba(28, 37, 33, 0.05);
+	box-sizing: border-box;
+}
+
+.pa-trust-icon {
+	display: inline-flex;
+	flex: 0 0 52px;
+	align-items: center;
+	justify-content: center;
+	width: 52px;
+	height: 52px;
+	border-radius: 16px;
+	background: var(--pa-mint);
+	color: var(--pa-green);
+}
+
+.pa-trust-icon svg {
+	display: block;
+	width: 26px;
+	height: 26px;
+}
+
+.pa-trust-content {
+	min-width: 0;
+}
+
+.pa-trust-title {
+	margin: 0 0 4px !important;
+	padding: 0;
+	font-family: "Poppins", sans-serif;
+	font-size: 16px;
+	font-weight: 600;
+	line-height: 1.35;
+	color: var(--pa-ink);
+}
+
+.pa-trust-text {
+	margin: 0 !important;
+	padding: 0;
+	font-family: "Inter", sans-serif;
+	font-size: 14px;
+	font-weight: 400;
+	line-height: 1.6;
+	color: var(--pa-muted);
+}
+
+/* ---------- Category cards ---------- */
+.pa-category-layout {
+	display: grid;
+	gap: 28px;
+}
+
+.pa-category-grid {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: 22px;
+}
+
+body.elementor-kit-7 a.pa-category-card,
+.pa-category-card {
+	display: flex;
+	flex-direction: column;
+	height: 100%;
+	overflow: hidden;
+	background: var(--pa-white);
+	border: 1px solid var(--pa-line);
+	border-radius: 22px;
+	box-shadow: 0 8px 24px rgba(28, 37, 33, 0.05);
+	color: var(--pa-ink) !important;
+	text-decoration: none !important;
+	transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+body.elementor-kit-7 a.pa-category-card:hover,
+body.elementor-kit-7 a.pa-category-card:focus-visible,
+.pa-category-card:hover,
+.pa-category-card:focus-visible {
+	color: var(--pa-ink) !important;
+	border-color: rgba(31, 92, 67, 0.22);
+	box-shadow: 0 16px 36px rgba(31, 92, 67, 0.12);
+	transform: translateY(-4px);
+	outline: none;
+}
+
+.pa-category-media {
+	display: block;
+	overflow: hidden;
+	aspect-ratio: 16 / 10;
+	background: var(--pa-mint);
+}
+
+.pa-category-media img {
+	display: block;
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	object-position: center;
+	transition: transform 0.45s ease;
+}
+
+.pa-category-card:hover .pa-category-media img,
+.pa-category-card:focus-visible .pa-category-media img {
+	transform: scale(1.05);
+}
+
+.pa-category-card[href*="/visage/"] .pa-category-media img {
+	object-position: center 35%;
+}
+
+.pa-category-card[href*="/bebe-maman/"] .pa-category-media img {
+	object-position: 62% center;
+}
+
+.pa-category-card[href*="/solaire/"] .pa-category-media img {
+	object-position: 38% center;
+}
+
+.pa-category-name {
+	display: flex;
+	flex: 1 1 auto;
+	align-items: center;
+	justify-content: center;
+	min-height: 62px;
+	padding: 14px 16px;
+	box-sizing: border-box;
+	font-family: "Poppins", sans-serif;
+	font-size: 16.5px;
+	font-weight: 600;
+	line-height: 1.3;
+	letter-spacing: -0.01em;
+	text-align: center;
+	color: var(--pa-ink);
+	transition: color 0.2s ease;
+}
+
+.pa-category-card:hover .pa-category-name,
+.pa-category-card:focus-visible .pa-category-name {
+	color: var(--pa-green);
+}
+
+/* Compact directory for categories without a visual */
+.pa-category-more {
+	padding: 26px 28px 28px;
+	background: var(--pa-white);
+	border: 1px solid var(--pa-line);
+	border-radius: 24px;
+	box-shadow: 0 10px 28px rgba(28, 37, 33, 0.04);
+}
+
+.pa-category-more-head {
+	display: flex;
+	align-items: flex-end;
+	justify-content: space-between;
+	flex-wrap: wrap;
+	gap: 8px 24px;
+	margin-bottom: 18px;
+}
+
+.pa-category-more-eyebrow {
+	margin: 0 0 4px !important;
+	padding: 0;
+	font-family: "Inter", sans-serif;
+	font-size: 11px;
+	font-weight: 600;
+	line-height: 1.4;
+	letter-spacing: 0.14em;
+	text-transform: uppercase;
+	color: var(--pa-green);
+}
+
+.pa-category-more-title {
+	margin: 0 !important;
+	padding: 0;
+	font-family: "Poppins", sans-serif;
+	font-size: 20px;
+	font-weight: 600;
+	line-height: 1.25;
+	color: var(--pa-ink);
+}
+
+.pa-category-more-text {
+	margin: 0 !important;
+	padding: 0;
+	font-family: "Inter", sans-serif;
+	font-size: 14px;
+	line-height: 1.5;
+	color: var(--pa-muted);
+}
+
+.pa-category-links {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+	gap: 12px;
+}
+
+body.elementor-kit-7 a.pa-category-link,
+.pa-category-link {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 10px;
+	min-height: 54px;
+	padding: 12px 14px 12px 16px;
+	box-sizing: border-box;
+	background: var(--pa-mint-soft);
+	border: 1px solid transparent;
+	border-radius: 14px;
+	color: var(--pa-ink) !important;
+	font-family: "Inter", sans-serif;
+	font-size: 14px;
+	font-weight: 600;
+	line-height: 1.35;
+	text-decoration: none !important;
+	transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+body.elementor-kit-7 a.pa-category-link:hover,
+body.elementor-kit-7 a.pa-category-link:focus-visible,
+.pa-category-link:hover,
+.pa-category-link:focus-visible {
+	background: var(--pa-mint);
+	border-color: rgba(31, 92, 67, 0.20);
+	box-shadow: 0 8px 18px rgba(31, 92, 67, 0.08);
+	color: var(--pa-green) !important;
+	transform: translateY(-2px);
+	outline: none;
+}
+
+.pa-category-link svg {
+	flex: 0 0 auto;
+	color: var(--pa-green);
+	transition: transform 0.2s ease;
+}
+
+.pa-category-link:hover svg,
+.pa-category-link:focus-visible svg {
+	transform: translateX(3px);
+}
+
+/* ---------- Featured products ---------- */
+.pa-product-grid {
+	display: grid;
+	grid-template-columns: repeat(4, minmax(0, 1fr));
+	align-items: stretch;
+	gap: 24px;
+}
+
+.pa-product-card {
+	display: flex;
+	flex-direction: column;
+	height: 100%;
+	overflow: hidden;
+	background: var(--pa-white);
+	border: 1px solid rgba(31, 92, 67, 0.08);
+	border-radius: 16px;
+	box-shadow: 0 12px 32px rgba(28, 37, 33, 0.07);
+	box-sizing: border-box;
+	transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.pa-product-card:hover {
+	box-shadow: 0 20px 44px rgba(31, 92, 67, 0.12);
+	transform: translateY(-4px);
+}
+
+body.elementor-kit-7 a.pa-product-media,
+.pa-product-media {
+	display: block;
+	overflow: hidden;
+	aspect-ratio: 4 / 3;
+	background: var(--pa-mint-soft);
+}
+
+.pa-product-media img {
+	display: block;
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	object-position: center;
+	transition: transform 0.45s ease;
+}
+
+.pa-product-card:hover .pa-product-media img {
+	transform: scale(1.04);
+}
+
+.pa-product-body {
+	display: flex;
+	flex: 1 1 auto;
+	flex-direction: column;
+	padding: 20px 20px 22px;
+}
+
+.pa-product-cat {
+	margin: 0 0 8px !important;
+	padding: 0;
+	font-family: "Inter", sans-serif;
+	font-size: 12px;
+	font-weight: 600;
+	line-height: 1.3;
+	letter-spacing: 0.12em;
+	text-transform: uppercase;
+	color: var(--pa-green);
+}
+
+body.elementor-kit-7 .pa-product-title,
+.pa-product-title {
+	margin: 0 0 10px !important;
+	padding: 0;
+	font-family: "Poppins", sans-serif !important;
+	font-size: 18px !important;
+	font-weight: 600 !important;
+	line-height: 1.35 !important;
+	letter-spacing: -0.015em;
+	color: var(--pa-ink) !important;
+}
+
+body.elementor-kit-7 .pa-product-title a,
+.pa-product-title a {
+	color: var(--pa-ink) !important;
+	text-decoration: none !important;
+	transition: color 0.2s ease;
+}
+
+body.elementor-kit-7 .pa-product-title a:hover,
+body.elementor-kit-7 .pa-product-title a:focus-visible,
+.pa-product-title a:hover,
+.pa-product-title a:focus-visible {
+	color: var(--pa-green) !important;
+	outline: none;
+}
+
+.pa-product-price {
+	margin: 0 0 18px;
+	padding: 0;
+	font-family: "Inter", sans-serif;
+	font-size: 16px;
+	font-weight: 600;
+	line-height: 1.4;
+	color: var(--pa-ink);
+}
+
+.pa-product-price .woocommerce-Price-amount {
+	font-weight: 600;
+	color: var(--pa-ink);
+}
+
+.pa-product-form {
+	margin: auto 0 0;
+	padding: 0;
+}
+
+body.elementor-kit-7 .pa-product-btn,
+.pa-product-btn {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 100%;
+	min-height: 46px;
+	margin: 0;
+	padding: 11px 16px;
+	box-sizing: border-box;
+	border: 1px solid var(--pa-green) !important;
+	border-radius: 12px;
+	background: var(--pa-green) !important;
+	box-shadow: 0 8px 18px rgba(31, 92, 67, 0.16);
+	color: var(--pa-white) !important;
+	font-family: "Inter", sans-serif !important;
+	font-size: 14px !important;
+	font-weight: 600 !important;
+	line-height: 1.3 !important;
+	letter-spacing: -0.01em;
+	text-align: center;
+	cursor: pointer;
+	transition: background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+body.elementor-kit-7 .pa-product-btn:hover,
+body.elementor-kit-7 .pa-product-btn:focus-visible,
+.pa-product-btn:hover,
+.pa-product-btn:focus-visible {
+	background: var(--pa-green-dark) !important;
+	border-color: var(--pa-green-dark) !important;
+	box-shadow: 0 12px 22px rgba(31, 92, 67, 0.22);
+	color: var(--pa-white) !important;
+	transform: translateY(-1px);
+	outline: none;
+}
+
+/* ---------- Promo banner ---------- */
+.pa-promo-card {
+	display: grid;
+	grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+	align-items: center;
+	overflow: hidden;
+	border: 1px solid rgba(31, 92, 67, 0.08);
+	border-radius: 28px;
+	background: linear-gradient(135deg, #eaf5ef 0%, var(--pa-mint) 55%, #f7f4ee 100%);
+	box-shadow: 0 20px 50px rgba(31, 92, 67, 0.10);
+}
+
+.pa-promo-copy {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	padding: 56px 24px 56px 56px;
+}
+
+body.elementor-kit-7 .pa-promo-title,
+.pa-promo-title {
+	margin: 0 0 16px !important;
+	padding: 0 !important;
+	font-family: "Poppins", sans-serif !important;
+	font-size: clamp(1.75rem, 2.5vw, 2.2rem) !important;
+	font-weight: 600 !important;
+	line-height: 1.18 !important;
+	letter-spacing: -0.025em;
+	color: var(--pa-ink) !important;
+}
+
+.pa-promo-text {
+	max-width: 500px;
+	margin: 0 0 28px !important;
+	padding: 0;
+	font-family: "Inter", sans-serif;
+	font-size: 16px;
+	font-weight: 400;
+	line-height: 1.72;
+	color: var(--pa-muted);
+}
+
+.pa-promo-actions {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 12px;
+}
+
+body.elementor-kit-7 a.pa-btn,
+.pa-btn {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	min-height: 50px;
+	padding: 13px 24px;
+	box-sizing: border-box;
+	border: 1px solid var(--pa-green) !important;
+	border-radius: 999px;
+	background: var(--pa-green) !important;
+	box-shadow: 0 12px 26px rgba(31, 92, 67, 0.18);
+	color: var(--pa-white) !important;
+	font-family: "Inter", sans-serif !important;
+	font-size: 15px !important;
+	font-weight: 600 !important;
+	line-height: 1.2 !important;
+	letter-spacing: -0.01em;
+	text-decoration: none !important;
+	white-space: nowrap;
+	transition: transform 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+body.elementor-kit-7 a.pa-btn:hover,
+body.elementor-kit-7 a.pa-btn:focus-visible,
+.pa-btn:hover,
+.pa-btn:focus-visible {
+	background: var(--pa-green-dark) !important;
+	border-color: var(--pa-green-dark) !important;
+	box-shadow: 0 16px 30px rgba(31, 92, 67, 0.22);
+	color: var(--pa-white) !important;
+	transform: translateY(-1px);
+	outline: none;
+}
+
+body.elementor-kit-7 a.pa-btn--ghost,
+.pa-btn--ghost {
+	background: var(--pa-white) !important;
+	border-color: rgba(31, 92, 67, 0.20) !important;
+	box-shadow: 0 8px 20px rgba(31, 92, 67, 0.06);
+	color: var(--pa-green) !important;
+}
+
+body.elementor-kit-7 a.pa-btn--ghost:hover,
+body.elementor-kit-7 a.pa-btn--ghost:focus-visible,
+.pa-btn--ghost:hover,
+.pa-btn--ghost:focus-visible {
+	background: var(--pa-cream) !important;
+	border-color: rgba(31, 92, 67, 0.34) !important;
+	color: var(--pa-green) !important;
+}
+
+.pa-promo-media {
+	position: relative;
+	align-self: stretch;
+	min-height: 420px;
+	overflow: hidden;
+	background: #efe8df;
+}
+
+.pa-promo-media img {
+	position: absolute;
+	inset: 0;
+	display: block;
+	width: 100% !important;
+	height: 100% !important;
+	max-width: none !important;
+	object-fit: cover;
+	object-position: center 52%;
+}
+
+/* =========================================================================
+   Footer — 4 columns, cream/mint background, clearly marked placeholders
+   ========================================================================= */
+body.elementor-kit-7 .pa-footer,
+.pa-footer {
+	padding: 40px 24px 0;
+	background: var(--pa-mint-soft);
+	border-top: 1px solid rgba(31, 92, 67, 0.08);
+	color: var(--pa-ink);
+}
+
+.pa-footer-inner {
+	width: 100%;
+	max-width: 1200px;
+	margin: 0 auto;
+	box-sizing: border-box;
+}
+
+.pa-footer-grid {
+	display: grid;
+	grid-template-columns: 1.55fr 0.85fr 0.95fr 1.35fr;
+	gap: 28px 40px;
+	align-items: start;
+}
+
+.pa-footer-col {
+	min-width: 0;
+}
+
+body.elementor-kit-7 a.pa-footer-logo,
+.pa-footer-logo {
+	display: inline-flex;
+	align-items: center;
+	gap: 10px;
+	margin: 0 0 12px;
+	color: var(--pa-green) !important;
+	text-decoration: none !important;
+}
+
+body.elementor-kit-7 .pa-footer-title,
+.pa-footer-title {
+	margin: 0 0 12px !important;
+	padding: 0 !important;
+	font-family: "Poppins", sans-serif !important;
+	font-size: 15px !important;
+	font-weight: 600 !important;
+	line-height: 1.3 !important;
+	letter-spacing: -0.01em;
+	color: var(--pa-ink) !important;
+}
+
+.pa-footer-about {
+	max-width: 300px;
+	margin: 0 !important;
+	padding: 0;
+	font-family: "Inter", sans-serif;
+	font-size: 13.5px;
+	font-weight: 400;
+	line-height: 1.6;
+	color: var(--pa-muted);
+}
+
+.pa-footer-menu,
+.pa-footer-list {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.pa-footer-menu li,
+.pa-footer-list li {
+	margin: 0 0 6px;
+	padding: 0;
+}
+
+.pa-footer-menu li:last-child,
+.pa-footer-list li:last-child {
+	margin-bottom: 0;
+}
+
+body.elementor-kit-7 .pa-footer-menu a,
+body.elementor-kit-7 .pa-footer-list a,
+.pa-footer-menu a,
+.pa-footer-list a {
+	display: inline-flex;
+	align-items: center;
+	min-height: 22px;
+	padding: 1px 0;
+	font-family: "Inter", sans-serif;
+	font-size: 14px;
+	font-weight: 500;
+	line-height: 1.4;
+	color: var(--pa-muted) !important;
+	text-decoration: none !important;
+	transition: color 0.2s ease;
+}
+
+body.elementor-kit-7 .pa-footer-menu a:hover,
+body.elementor-kit-7 .pa-footer-menu a:focus-visible,
+body.elementor-kit-7 .pa-footer-list a:hover,
+body.elementor-kit-7 .pa-footer-list a:focus-visible,
+.pa-footer-menu a:hover,
+.pa-footer-menu a:focus-visible,
+.pa-footer-list a:hover,
+.pa-footer-list a:focus-visible {
+	color: var(--pa-green) !important;
+	outline: none;
+	text-decoration: underline;
+	text-underline-offset: 3px;
+}
+
+.pa-footer-contact li {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	gap: 3px;
+	margin-bottom: 9px;
+}
+
+.pa-footer-label {
+	font-family: "Inter", sans-serif;
+	font-size: 11px;
+	font-weight: 600;
+	line-height: 1.3;
+	letter-spacing: 0.12em;
+	text-transform: uppercase;
+	color: var(--pa-ink);
+}
+
+.pa-placeholder {
+	display: inline-flex;
+	align-items: center;
+	padding: 2px 8px;
+	border: 1px dashed rgba(31, 92, 67, 0.38);
+	border-radius: 8px;
+	background: var(--pa-white);
+	font-family: "Inter", sans-serif;
+	font-size: 12.5px;
+	font-weight: 500;
+	line-height: 1.45;
+	color: var(--pa-muted);
+}
+
+.pa-footer-note {
+	margin: 10px 0 8px !important;
+	padding: 0;
+	font-family: "Inter", sans-serif;
+	font-size: 13px;
+	font-weight: 400;
+	line-height: 1.5;
+	color: var(--pa-muted);
+}
+
+body.elementor-kit-7 a.pa-footer-cta,
+.pa-footer-cta {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	padding: 2px 0;
+	border-bottom: 1px solid transparent;
+	font-family: "Inter", sans-serif;
+	font-size: 14px;
+	font-weight: 600;
+	line-height: 1.35;
+	color: var(--pa-green) !important;
+	text-decoration: none !important;
+	transition: border-color 0.2s ease, gap 0.2s ease;
+}
+
+body.elementor-kit-7 a.pa-footer-cta:hover,
+body.elementor-kit-7 a.pa-footer-cta:focus-visible,
+.pa-footer-cta:hover,
+.pa-footer-cta:focus-visible {
+	gap: 10px;
+	border-bottom-color: var(--pa-green);
+	color: var(--pa-green-dark) !important;
+	outline: none;
+}
+
+.pa-footer-bottom {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 6px 24px;
+	margin-top: 24px;
+	padding: 14px 0 16px;
+	border-top: 1px solid rgba(31, 92, 67, 0.10);
+}
+
+.pa-footer-copy,
+.pa-footer-meta {
+	margin: 0 !important;
+	padding: 0;
+	font-family: "Inter", sans-serif;
+	font-size: 12.5px;
+	font-weight: 400;
+	line-height: 1.5;
+	color: var(--pa-muted);
+}
+
+/* =========================================================================
+   Responsive — tablet and mobile
+   ========================================================================= */
+@media (max-width: 1024px) {
+	.pa-category-grid {
+		gap: 16px;
+	}
+
+	.pa-category-more {
+		padding: 24px;
+	}
+
+	.pa-footer-grid {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: 26px 28px;
+	}
+}
+
+@media (max-width: 900px) {
+	.pa-category-grid {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: 18px;
+	}
+
+	.pa-trust-grid {
+		grid-template-columns: 1fr;
+		gap: 12px;
+	}
+
+	.pa-trust-item {
+		padding: 20px 20px;
+	}
+
+	.pa-product-grid {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: 18px;
+	}
+
+	.pa-promo-card {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	.pa-promo-media {
+		order: -1;
+		min-height: 0;
+		height: 280px;
+	}
+
+	.pa-promo-copy {
+		padding: 36px 32px 40px;
+	}
+
+	.pa-promo-text {
+		max-width: 560px;
+	}
+}
+
+@media (max-width: 767px) {
+	body.elementor-kit-7 .pa-home-section {
+		padding: 48px 20px !important;
+	}
+
+	.pa-section-head {
+		margin-bottom: 28px;
+	}
+
+	.pa-section-title {
+		font-size: clamp(1.55rem, 6.6vw, 1.95rem) !important;
+	}
+
+	.pa-section-sub {
+		margin-top: 10px !important;
+		font-size: 15px;
+	}
+
+	.pa-section-head--row {
+		align-items: center;
+	}
+
+	body.elementor-kit-7 a.pa-section-link,
+	.pa-section-link {
+		font-size: 14px;
+	}
+
+	.pa-trust-item {
+		gap: 14px;
+		padding: 18px 16px;
+		border-radius: 18px;
+	}
+
+	.pa-trust-icon {
+		flex-basis: 46px;
+		width: 46px;
+		height: 46px;
+		border-radius: 14px;
+	}
+
+	.pa-trust-icon svg {
+		width: 23px;
+		height: 23px;
+	}
+
+	.pa-trust-title {
+		font-size: 15.5px;
+	}
+
+	.pa-trust-text {
+		font-size: 13.5px;
+	}
+
+	.pa-category-layout {
+		gap: 20px;
+	}
+
+	.pa-category-grid {
+		gap: 12px;
+	}
+
+	.pa-category-media {
+		aspect-ratio: 4 / 3;
+	}
+
+	body.elementor-kit-7 a.pa-category-card,
+	.pa-category-card {
+		border-radius: 16px;
+	}
+
+	body.elementor-kit-7 a.pa-category-card:hover,
+	body.elementor-kit-7 a.pa-category-card:focus-visible,
+	.pa-category-card:hover,
+	.pa-category-card:focus-visible {
+		transform: translateY(-2px);
+	}
+
+	.pa-category-name {
+		min-height: 52px;
+		padding: 11px 10px;
+		font-size: 14px;
+	}
+
+	.pa-category-more {
+		padding: 20px 16px;
+		border-radius: 20px;
+	}
+
+	.pa-category-more-head {
+		align-items: flex-start;
+		gap: 4px 16px;
+		margin-bottom: 14px;
+	}
+
+	.pa-category-more-title {
+		font-size: 18px;
+	}
+
+	.pa-category-more-text {
+		font-size: 13.5px;
+	}
+
+	.pa-category-links {
+		grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+		gap: 10px;
+	}
+
+	body.elementor-kit-7 a.pa-category-link,
+	.pa-category-link {
+		min-height: 48px;
+		padding: 10px 12px;
+		border-radius: 12px;
+		font-size: 13.5px;
+	}
+
+	.pa-product-grid {
+		gap: 14px;
+	}
+
+	.pa-product-body {
+		padding: 16px 14px 16px;
+	}
+
+	.pa-product-cat {
+		margin-bottom: 6px !important;
+		font-size: 12px;
+		letter-spacing: 0.08em;
+	}
+
+	body.elementor-kit-7 .pa-product-title,
+	.pa-product-title {
+		margin-bottom: 8px !important;
+		font-size: 15.5px !important;
+		line-height: 1.35 !important;
+	}
+
+	.pa-product-price {
+		margin-bottom: 14px;
+		font-size: 14.5px;
+	}
+
+	body.elementor-kit-7 .pa-product-btn,
+	.pa-product-btn {
+		min-height: 44px;
+		padding: 10px 8px;
+		border-radius: 11px;
+		font-size: 13px !important;
+	}
+
+	.pa-promo-card {
+		border-radius: 22px;
+	}
+
+	.pa-promo-media {
+		height: 220px;
+	}
+
+	.pa-promo-copy {
+		padding: 28px 22px 32px;
+	}
+
+	body.elementor-kit-7 .pa-promo-title,
+	.pa-promo-title {
+		margin-bottom: 12px !important;
+		font-size: 1.65rem !important;
+	}
+
+	.pa-promo-text {
+		margin-bottom: 24px !important;
+		font-size: 15px;
+	}
+
+	.pa-promo-actions {
+		width: 100%;
+		gap: 10px;
+	}
+
+	body.elementor-kit-7 a.pa-btn,
+	.pa-btn {
+		flex: 1 1 100%;
+		min-height: 48px;
+		padding: 12px 20px;
+		font-size: 14.5px !important;
+	}
+
+	body.elementor-kit-7 .pa-footer,
+	.pa-footer {
+		padding: 32px 20px 0;
+	}
+
+	.pa-footer-grid {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: 18px 24px;
+	}
+
+	.pa-footer-brand,
+	.pa-footer-contact-col {
+		grid-column: 1 / -1;
+	}
+
+	.pa-footer-about {
+		max-width: 100%;
+	}
+
+	body.elementor-kit-7 .pa-footer-menu a,
+	body.elementor-kit-7 .pa-footer-list a,
+	.pa-footer-menu a,
+	.pa-footer-list a {
+		min-height: 26px;
+		font-size: 14.5px;
+	}
+
+	.pa-footer-contact li {
+		flex-direction: row;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 4px 8px;
+		margin-bottom: 7px;
+	}
+
+	.pa-footer-bottom {
+		flex-direction: column;
+		align-items: flex-start;
+		margin-top: 22px;
+		padding: 12px 0 16px;
+		gap: 4px;
+	}
+}
+
+/* =========================================================================
+   Home page — Elementor-editable sections (free widgets)
+   Trust bar, category heading and promo banner now use native Elementor
+   containers, Text Editor, Heading, Image and Button widgets. These rules
+   keep their original typography, spacing and colours identical.
+   ========================================================================= */
+
+body.elementor-kit-7 .elementor-element.pa-section-inner {
+	display: flex !important;
+	flex-direction: column !important;
+	align-items: stretch !important;
+	gap: 0 !important;
+	width: 100% !important;
+	max-width: 1200px !important;
+	margin: 0 auto !important;
+	padding: 0 !important;
+	box-sizing: border-box;
+}
+
+/* Shared section heading widgets */
+body.elementor-kit-7 .elementor-element.pa-section-head {
+	display: flex !important;
+	flex-direction: column !important;
+	align-items: flex-start !important;
+	gap: 0 !important;
+	width: 100% !important;
+	max-width: none !important;
+	margin: 0 0 40px !important;
+	padding: 0 !important;
+	box-sizing: border-box;
+}
+
+body.elementor-kit-7 .elementor-element.pa-section-head--center {
+	align-items: center !important;
+	text-align: center;
+}
+
+body.elementor-kit-7 .elementor-element.pa-section-head-copy {
+	display: flex !important;
+	flex-direction: column !important;
+	align-items: flex-start !important;
+	gap: 0 !important;
+	width: 100% !important;
+	max-width: none !important;
+	margin: 0 !important;
+	padding: 0 !important;
+	box-sizing: border-box;
+}
+
+body.elementor-kit-7 .elementor-element.pa-section-head--center .pa-section-head-copy {
+	align-items: center !important;
+}
+
+body.elementor-kit-7 .elementor-widget.pa-section-eyebrow {
+	width: auto !important;
+	max-width: none !important;
+	margin: 0 0 10px !important;
+	padding: 0 !important;
+	box-sizing: border-box;
+}
+
+body.elementor-kit-7 .pa-section-eyebrow p {
+	margin: 0 !important;
+	padding: 0 !important;
+	font-family: "Inter", sans-serif !important;
+	font-size: 12px !important;
+	font-weight: 600 !important;
+	line-height: 1.4 !important;
+	letter-spacing: 0.16em !important;
+	text-transform: uppercase !important;
+	color: var(--pa-green) !important;
+}
+
+body.elementor-kit-7 .elementor-widget.pa-section-title {
+	width: auto !important;
+	max-width: none !important;
+	margin: 0 !important;
+	padding: 0 !important;
+	box-sizing: border-box;
+}
+
+body.elementor-kit-7 .elementor-widget.pa-section-title .elementor-heading-title {
+	margin: 0 !important;
+	padding: 0 !important;
+	font-family: "Poppins", sans-serif !important;
+	font-size: clamp(1.75rem, 2.6vw, 2.25rem) !important;
+	font-weight: 600 !important;
+	line-height: 1.2 !important;
+	letter-spacing: -0.025em;
+	color: var(--pa-ink) !important;
+	text-align: inherit;
+}
+
+body.elementor-kit-7 .elementor-widget.pa-section-sub {
+	width: auto !important;
+	max-width: 560px !important;
+	margin: 12px 0 0 !important;
+	padding: 0 !important;
+	box-sizing: border-box;
+}
+
+body.elementor-kit-7 .pa-section-sub p {
+	margin: 0 !important;
+	padding: 0 !important;
+	font-family: "Inter", sans-serif !important;
+	font-size: 16px !important;
+	font-weight: 400 !important;
+	line-height: 1.7 !important;
+	color: var(--pa-muted) !important;
+}
+
+body.elementor-kit-7 .elementor-element.pa-section-head--center .elementor-widget.pa-section-eyebrow,
+body.elementor-kit-7 .elementor-element.pa-section-head--center .elementor-widget.pa-section-title,
+body.elementor-kit-7 .elementor-element.pa-section-head--center .elementor-widget.pa-section-sub {
+	text-align: center;
+}
+
+/* Trust bar */
+body.elementor-kit-7 .elementor-element.pa-trust-grid {
+	display: grid !important;
+	grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+	align-items: stretch !important;
+	gap: 20px !important;
+	width: 100% !important;
+	max-width: none !important;
+	margin: 0 !important;
+	padding: 0 !important;
+	box-sizing: border-box;
+}
+
+body.elementor-kit-7 .elementor-element.pa-trust-item {
+	display: flex !important;
+	flex-direction: row !important;
+	flex-wrap: nowrap !important;
+	align-items: center !important;
+	justify-content: flex-start !important;
+	align-self: stretch !important;
+	gap: 16px !important;
+	width: 100% !important;
+	max-width: none !important;
+	min-height: 100% !important;
+	height: auto !important;
+	margin: 0 !important;
+	padding: 24px 22px !important;
+	background: var(--pa-white) !important;
+	border: 1px solid var(--pa-line) !important;
+	border-radius: 20px !important;
+	box-shadow: 0 10px 30px rgba(28, 37, 33, 0.05) !important;
+	box-sizing: border-box !important;
+}
+
+body.elementor-kit-7 .elementor-widget.pa-trust-icon {
+	display: inline-flex !important;
+	flex: 0 0 52px !important;
+	align-items: center !important;
+	justify-content: center !important;
+	width: 52px !important;
+	height: 52px !important;
+	max-width: none !important;
+	margin: 0 !important;
+	padding: 0 !important;
+	border-radius: 16px !important;
+	background: var(--pa-mint) !important;
+	color: var(--pa-green) !important;
+	overflow: hidden;
+	box-sizing: border-box !important;
+}
+
+body.elementor-kit-7 .pa-trust-icon .elementor-widget-container {
+	display: flex !important;
+	align-items: center !important;
+	justify-content: center !important;
+	width: 100% !important;
+	height: 100% !important;
+	margin: 0 !important;
+	padding: 0 !important;
+	line-height: 0;
+}
+
+body.elementor-kit-7 .pa-trust-icon img {
+	display: block !important;
+	width: 26px !important;
+	height: 26px !important;
+	max-width: none !important;
+	margin: 0 !important;
+	padding: 0 !important;
+}
+
+body.elementor-kit-7 .elementor-element.pa-trust-content {
+	display: flex !important;
+	flex-direction: column !important;
+	align-items: flex-start !important;
+	justify-content: center !important;
+	flex: 1 1 0% !important;
+	gap: 0 !important;
+	width: auto !important;
+	max-width: none !important;
+	min-width: 0 !important;
+	margin: 0 !important;
+	padding: 0 !important;
+	box-sizing: border-box;
+}
+
+body.elementor-kit-7 .elementor-widget.pa-trust-title {
+	width: 100% !important;
+	max-width: none !important;
+	margin: 0 0 4px !important;
+	padding: 0 !important;
+	box-sizing: border-box;
+}
+
+body.elementor-kit-7 .pa-trust-title p {
+	margin: 0 !important;
+	padding: 0 !important;
+	font-family: "Poppins", sans-serif !important;
+	font-size: 16px !important;
+	font-weight: 600 !important;
+	line-height: 1.35 !important;
+	color: var(--pa-ink) !important;
+}
+
+body.elementor-kit-7 .elementor-widget.pa-trust-text {
+	width: 100% !important;
+	max-width: none !important;
+	margin: 0 !important;
+	padding: 0 !important;
+	box-sizing: border-box;
+}
+
+body.elementor-kit-7 .pa-trust-text p {
+	margin: 0 !important;
+	padding: 0 !important;
+	font-family: "Inter", sans-serif !important;
+	font-size: 14px !important;
+	font-weight: 400 !important;
+	line-height: 1.6 !important;
+	color: var(--pa-muted) !important;
+}
+
+/* Promo banner */
+body.elementor-kit-7 .elementor-element.pa-promo-card {
+	display: grid !important;
+	grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr) !important;
+	align-items: center !important;
+	justify-content: stretch !important;
+	gap: 0 !important;
+	width: 100% !important;
+	max-width: none !important;
+	margin: 0 !important;
+	padding: 0 !important;
+	overflow: hidden;
+	border: 1px solid rgba(31, 92, 67, 0.08) !important;
+	border-radius: 28px !important;
+	background: linear-gradient(135deg, #eaf5ef 0%, var(--pa-mint) 55%, #f7f4ee 100%) !important;
+	box-shadow: 0 20px 50px rgba(31, 92, 67, 0.10) !important;
+	box-sizing: border-box !important;
+}
+
+body.elementor-kit-7 .elementor-element.pa-promo-copy {
+	display: flex !important;
+	flex-direction: column !important;
+	align-items: flex-start !important;
+	justify-content: flex-start !important;
+	gap: 0 !important;
+	width: 100% !important;
+	max-width: none !important;
+	min-width: 0 !important;
+	margin: 0 !important;
+	padding: 56px 24px 56px 56px !important;
+	box-sizing: border-box !important;
+}
+
+body.elementor-kit-7 .elementor-widget.pa-promo-title {
+	width: auto !important;
+	max-width: none !important;
+	margin: 0 0 16px !important;
+	padding: 0 !important;
+	box-sizing: border-box;
+}
+
+body.elementor-kit-7 .elementor-widget.pa-promo-title .elementor-heading-title {
+	margin: 0 !important;
+	padding: 0 !important;
+	font-family: "Poppins", sans-serif !important;
+	font-size: clamp(1.75rem, 2.5vw, 2.2rem) !important;
+	font-weight: 600 !important;
+	line-height: 1.18 !important;
+	letter-spacing: -0.025em;
+	color: var(--pa-ink) !important;
+	text-align: left;
+}
+
+body.elementor-kit-7 .elementor-widget.pa-promo-text {
+	width: auto !important;
+	max-width: 500px !important;
+	margin: 0 0 28px !important;
+	padding: 0 !important;
+	box-sizing: border-box;
+}
+
+body.elementor-kit-7 .pa-promo-text p {
+	margin: 0 !important;
+	padding: 0 !important;
+	font-family: "Inter", sans-serif !important;
+	font-size: 16px !important;
+	font-weight: 400 !important;
+	line-height: 1.72 !important;
+	color: var(--pa-muted) !important;
+}
+
+body.elementor-kit-7 .elementor-element.pa-promo-actions {
+	display: flex !important;
+	flex-direction: row !important;
+	flex-wrap: wrap !important;
+	align-items: center !important;
+	justify-content: flex-start !important;
+	gap: 12px !important;
+	width: auto !important;
+	max-width: 100% !important;
+	margin: 0 !important;
+	padding: 0 !important;
+	box-sizing: border-box;
+}
+
+body.elementor-kit-7 .pa-promo-actions .elementor-widget-button {
+	flex: 0 0 auto !important;
+	width: auto !important;
+	max-width: none !important;
+	margin: 0 !important;
+	padding: 0 !important;
+	box-sizing: border-box;
+}
+
+body.elementor-kit-7 .pa-promo-actions .elementor-widget-button .elementor-widget-container {
+	margin: 0 !important;
+	padding: 0 !important;
+}
+
+body.elementor-kit-7 .pa-promo-actions .elementor-button,
+.pa-promo-actions .elementor-button {
+	display: inline-flex !important;
+	align-items: center !important;
+	justify-content: center !important;
+	min-height: 50px !important;
+	padding: 13px 24px !important;
+	box-sizing: border-box !important;
+	border: 1px solid var(--pa-green) !important;
+	border-radius: 999px !important;
+	background: var(--pa-green) !important;
+	box-shadow: 0 12px 26px rgba(31, 92, 67, 0.18) !important;
+	color: var(--pa-white) !important;
+	font-family: "Inter", sans-serif !important;
+	font-size: 15px !important;
+	font-weight: 600 !important;
+	line-height: 1.2 !important;
+	letter-spacing: -0.01em;
+	text-decoration: none !important;
+	white-space: nowrap;
+	transition: transform 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+body.elementor-kit-7 .pa-promo-actions .elementor-button:hover,
+body.elementor-kit-7 .pa-promo-actions .elementor-button:focus-visible,
+.pa-promo-actions .elementor-button:hover,
+.pa-promo-actions .elementor-button:focus-visible {
+	background: var(--pa-green-dark) !important;
+	border-color: var(--pa-green-dark) !important;
+	box-shadow: 0 16px 30px rgba(31, 92, 67, 0.22) !important;
+	color: var(--pa-white) !important;
+	transform: translateY(-1px);
+	outline: none;
+}
+
+body.elementor-kit-7 .pa-promo-actions .pa-promo-btn--ghost .elementor-button {
+	background: var(--pa-white) !important;
+	border-color: rgba(31, 92, 67, 0.20) !important;
+	box-shadow: 0 8px 20px rgba(31, 92, 67, 0.06) !important;
+	color: var(--pa-green) !important;
+}
+
+body.elementor-kit-7 .pa-promo-actions .pa-promo-btn--ghost .elementor-button:hover,
+body.elementor-kit-7 .pa-promo-actions .pa-promo-btn--ghost .elementor-button:focus-visible {
+	background: var(--pa-cream) !important;
+	border-color: rgba(31, 92, 67, 0.34) !important;
+	color: var(--pa-green) !important;
+}
+
+body.elementor-kit-7 .elementor-widget.pa-promo-media {
+	position: relative !important;
+	align-self: stretch !important;
+	width: 100% !important;
+	max-width: none !important;
+	min-height: 420px !important;
+	height: auto !important;
+	margin: 0 !important;
+	padding: 0 !important;
+	overflow: hidden !important;
+	background: #efe8df !important;
+	box-sizing: border-box !important;
+}
+
+body.elementor-kit-7 .pa-promo-media .elementor-widget-container {
+	width: 100% !important;
+	height: 100% !important;
+	margin: 0 !important;
+	padding: 0 !important;
+}
+
+body.elementor-kit-7 .pa-promo-media img {
+	position: absolute !important;
+	inset: 0 !important;
+	display: block !important;
+	width: 100% !important;
+	height: 100% !important;
+	max-width: none !important;
+	object-fit: cover !important;
+	object-position: center 52% !important;
+}
+
+@media (max-width: 900px) {
+	body.elementor-kit-7 .elementor-element.pa-trust-grid {
+		grid-template-columns: 1fr !important;
+		gap: 12px !important;
+	}
+
+	body.elementor-kit-7 .elementor-element.pa-trust-item {
+		padding: 20px 20px !important;
+	}
+
+	body.elementor-kit-7 .elementor-element.pa-promo-card {
+		grid-template-columns: minmax(0, 1fr) !important;
+	}
+
+	body.elementor-kit-7 .elementor-widget.pa-promo-media {
+		order: -1 !important;
+		min-height: 0 !important;
+		height: 280px !important;
+	}
+
+	body.elementor-kit-7 .elementor-element.pa-promo-copy {
+		padding: 36px 32px 40px !important;
+	}
+
+	body.elementor-kit-7 .elementor-widget.pa-promo-text {
+		max-width: 560px !important;
+	}
+}
+
+@media (max-width: 767px) {
+	body.elementor-kit-7 .elementor-element.pa-section-head {
+		margin-bottom: 28px !important;
+	}
+
+	body.elementor-kit-7 .elementor-widget.pa-section-sub {
+		margin-top: 10px !important;
+	}
+
+	body.elementor-kit-7 .pa-section-sub p {
+		font-size: 15px !important;
+	}
+
+	body.elementor-kit-7 .elementor-element.pa-trust-item {
+		gap: 14px !important;
+		padding: 18px 16px !important;
+		border-radius: 18px !important;
+	}
+
+	body.elementor-kit-7 .elementor-widget.pa-trust-icon {
+		flex-basis: 46px !important;
+		width: 46px !important;
+		height: 46px !important;
+		border-radius: 14px !important;
+	}
+
+	body.elementor-kit-7 .pa-trust-icon img {
+		width: 23px !important;
+		height: 23px !important;
+	}
+
+	body.elementor-kit-7 .pa-trust-title p {
+		font-size: 15.5px !important;
+	}
+
+	body.elementor-kit-7 .pa-trust-text p {
+		font-size: 13.5px !important;
+	}
+
+	body.elementor-kit-7 .elementor-element.pa-promo-card {
+		border-radius: 22px !important;
+	}
+
+	body.elementor-kit-7 .elementor-widget.pa-promo-media {
+		height: 220px !important;
+	}
+
+	body.elementor-kit-7 .elementor-element.pa-promo-copy {
+		padding: 28px 22px 32px !important;
+	}
+
+	body.elementor-kit-7 .elementor-widget.pa-promo-title {
+		margin-bottom: 12px !important;
+	}
+
+	body.elementor-kit-7 .elementor-widget.pa-promo-title .elementor-heading-title {
+		font-size: 1.65rem !important;
+	}
+
+	body.elementor-kit-7 .elementor-widget.pa-promo-text {
+		margin-bottom: 24px !important;
+	}
+
+	body.elementor-kit-7 .pa-promo-text p {
+		font-size: 15px !important;
+	}
+
+	body.elementor-kit-7 .elementor-element.pa-promo-actions {
+		width: 100% !important;
+		gap: 10px !important;
+	}
+
+	body.elementor-kit-7 .pa-promo-actions .elementor-widget-button {
+		flex: 1 1 100% !important;
+		width: 100% !important;
+	}
+
+	body.elementor-kit-7 .pa-promo-actions .elementor-button {
+		flex: 1 1 100% !important;
+		width: 100% !important;
+		min-height: 48px !important;
+		padding: 12px 20px !important;
+		font-size: 14.5px !important;
+	}
+}
+
+/* =========================================================================
+   About & Contact pages
+   Native Elementor containers/widgets styled with the Home design system:
+   soft mint/cream gradients, white rounded cards, deep green accents.
+   No flat green hero blocks.
+   ========================================================================= */
+
+/* ---------- About hero (reuses the Home hero two-column grid) ---------- */
+body.elementor-kit-7 .elementor-element.pa-about-hero {
+	position: relative;
+	overflow: hidden;
+	overflow: clip;
+	width: 100% !important;
+	max-width: none !important;
+	background: linear-gradient(135deg, #eaf5ef 0%, var(--pa-mint) 48%, #faf8f4 100%) !important;
+}
+
+body.elementor-kit-7 .elementor-element.pa-about-hero-inner {
+	padding: 80px 24px !important;
+}
+
+body.elementor-kit-7 .elementor-element.pa-about-hero-copy {
+	gap: 0 !important;
+}
+
+body.elementor-kit-7 .elementor-widget.pa-about-title {
+	max-width: 560px !important;
+}
+
+body.elementor-kit-7 .pa-about-title .elementor-heading-title {
+	text-wrap: balance;
+}
+
+body.elementor-kit-7 .elementor-widget.pa-about-lead {
+	max-width: 540px !important;
+	margin-bottom: 24px !important;
+}
+
+/* Quick reassurance points under the intro */
+body.elementor-kit-7 .elementor-element.pa-about-points {
+	display: flex !important;
+	flex-direction: row !important;
+	flex-wrap: wrap !important;
+	align-items: center !important;
+	justify-content: flex-start !important;
+	gap: 6px 6px !important;
+	width: 100% !important;
+	max-width: 600px !important;
+	margin: 0 0 28px !important;
+	padding: 0 !important;
+	box-sizing: border-box;
+}
+
+body.elementor-kit-7 .elementor-widget.pa-about-point {
+	display: inline-flex !important;
+	width: auto !important;
+	max-width: 100% !important;
+	margin: 0 !important;
+	padding: 0 !important;
+}
+
+body.elementor-kit-7 .elementor-widget.pa-about-point .elementor-widget-container {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	padding: 7px 9px 7px 8px;
+	background: rgba(255, 255, 255, 0.8);
+	border: 1px solid rgba(31, 92, 67, 0.12);
+	border-radius: 999px;
+	box-shadow: 0 4px 14px rgba(31, 92, 67, 0.05);
+	box-sizing: border-box;
+}
+
+body.elementor-kit-7 .elementor-widget.pa-about-point .elementor-widget-container::before {
+	content: "✓";
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	flex: 0 0 16px;
+	width: 16px;
+	height: 16px;
+	border-radius: 50%;
+	background: var(--pa-mint);
+	color: var(--pa-green);
+	font-family: "Inter", sans-serif;
+	font-size: 10px;
+	font-weight: 700;
+	line-height: 1;
+}
+
+body.elementor-kit-7 .pa-about-point p {
+	margin: 0 !important;
+	padding: 0 !important;
+	font-family: "Inter", sans-serif !important;
+	font-size: 12px !important;
+	font-weight: 600 !important;
+	line-height: 1.3 !important;
+	color: var(--pa-green-dark) !important;
+	white-space: nowrap;
+}
+
+body.elementor-kit-7 .elementor-element.pa-about-actions {
+	width: 100% !important;
+	margin: 0 !important;
+	padding: 0 !important;
+}
+
+/* Portrait photo + floating payment badge */
+body.elementor-kit-7 .elementor-element.pa-about-hero-media {
+	position: relative !important;
+}
+
+body.elementor-kit-7 .pa-about-hero-image img {
+	height: clamp(420px, 38vw, 520px) !important;
+	max-height: 520px !important;
+	object-position: center 28% !important;
+}
+
+body.elementor-kit-7 .elementor-element.pa-about-badge {
+	position: absolute !important;
+	left: -22px !important;
+	bottom: 26px !important;
+	z-index: 2;
+	display: flex !important;
+	flex-direction: row !important;
+	align-items: center !important;
+	justify-content: flex-start !important;
+	gap: 12px !important;
+	width: auto !important;
+	max-width: calc(100% - 20px) !important;
+	margin: 0 !important;
+	padding: 12px 18px 12px 12px !important;
+	background: var(--pa-white) !important;
+	border: 1px solid rgba(31, 92, 67, 0.10) !important;
+	border-radius: 18px !important;
+	box-shadow: 0 18px 40px rgba(22, 68, 49, 0.18) !important;
+	box-sizing: border-box !important;
+}
+
+body.elementor-kit-7 .elementor-widget.pa-about-badge-icon {
+	display: inline-flex !important;
+	align-items: center !important;
+	justify-content: center !important;
+	flex: 0 0 44px !important;
+	width: 44px !important;
+	height: 44px !important;
+	max-width: none !important;
+	margin: 0 !important;
+	padding: 0 !important;
+	border-radius: 14px !important;
+	background: var(--pa-mint) !important;
+	overflow: hidden;
+}
+
+body.elementor-kit-7 .pa-about-badge-icon .elementor-widget-container {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 100%;
+	height: 100%;
+	margin: 0;
+	padding: 0;
+	line-height: 0;
+}
+
+body.elementor-kit-7 .pa-about-badge-icon img {
+	display: block !important;
+	width: 24px !important;
+	height: 24px !important;
+	max-width: none !important;
+	object-fit: contain;
+}
+
+body.elementor-kit-7 .elementor-element.pa-about-badge-copy {
+	display: flex !important;
+	flex-direction: column !important;
+	align-items: flex-start !important;
+	justify-content: center !important;
+	gap: 1px !important;
+	width: auto !important;
+	min-width: 0 !important;
+	margin: 0 !important;
+	padding: 0 !important;
+}
+
+body.elementor-kit-7 .elementor-widget.pa-about-badge-title,
+body.elementor-kit-7 .elementor-widget.pa-about-badge-text {
+	width: auto !important;
+	max-width: none !important;
+	margin: 0 !important;
+	padding: 0 !important;
+}
+
+body.elementor-kit-7 .pa-about-badge-title p {
+	margin: 0 !important;
+	font-family: "Poppins", sans-serif !important;
+	font-size: 13.5px !important;
+	font-weight: 600 !important;
+	line-height: 1.35 !important;
+	color: var(--pa-ink) !important;
+	white-space: nowrap;
+}
+
+body.elementor-kit-7 .pa-about-badge-text p {
+	margin: 0 !important;
+	font-family: "Inter", sans-serif !important;
+	font-size: 12.5px !important;
+	font-weight: 400 !important;
+	line-height: 1.4 !important;
+	color: var(--pa-muted) !important;
+	white-space: nowrap;
+}
+
+/* ---------- About values: three cards ---------- */
+body.elementor-kit-7 .elementor-element.pa-about-values {
+	background: var(--pa-cream) !important;
+}
+
+body.elementor-kit-7 .elementor-element.pa-about-values-grid {
+	display: grid !important;
+	grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+	align-items: stretch !important;
+	gap: 24px !important;
+	width: 100% !important;
+	max-width: none !important;
+	margin: 0 !important;
+	padding: 0 !important;
+	box-sizing: border-box;
+}
+
+body.elementor-kit-7 .elementor-element.pa-value-card {
+	position: relative;
+	display: flex !important;
+	flex-direction: column !important;
+	align-items: flex-start !important;
+	justify-content: flex-start !important;
+	gap: 0 !important;
+	align-self: stretch !important;
+	width: 100% !important;
+	max-width: none !important;
+	min-height: 100% !important;
+	height: auto !important;
+	margin: 0 !important;
+	padding: 28px 28px 30px !important;
+	overflow: hidden;
+	overflow: clip;
+	background: var(--pa-white) !important;
+	border: 1px solid rgba(31, 92, 67, 0.09) !important;
+	border-radius: 24px !important;
+	box-shadow: 0 14px 36px rgba(28, 37, 33, 0.06) !important;
+	box-sizing: border-box !important;
+}
+
+body.elementor-kit-7 .elementor-element.pa-value-card::after {
+	content: "";
+	position: absolute;
+	top: -46px;
+	right: -46px;
+	width: 128px;
+	height: 128px;
+	border-radius: 50%;
+	background: radial-gradient(circle at 35% 35%, rgba(238, 247, 242, 0.95), rgba(238, 247, 242, 0) 70%);
+	pointer-events: none;
+}
+
+body.elementor-kit-7 .elementor-element.pa-value-card-top {
+	position: relative;
+	z-index: 1;
+	display: flex !important;
+	flex-direction: row !important;
+	align-items: center !important;
+	justify-content: space-between !important;
+	gap: 12px !important;
+	width: 100% !important;
+	max-width: none !important;
+	margin: 0 0 22px !important;
+	padding: 0 !important;
+	box-sizing: border-box;
+}
+
+body.elementor-kit-7 .elementor-widget.pa-value-icon {
+	display: inline-flex !important;
+	align-items: center !important;
+	justify-content: center !important;
+	flex: 0 0 56px !important;
+	width: 56px !important;
+	height: 56px !important;
+	max-width: none !important;
+	margin: 0 !important;
+	padding: 0 !important;
+	border-radius: 18px !important;
+	background: var(--pa-mint) !important;
+	overflow: hidden;
+}
+
+body.elementor-kit-7 .pa-value-icon .elementor-widget-container {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 100%;
+	height: 100%;
+	margin: 0;
+	padding: 0;
+	line-height: 0;
+}
+
+body.elementor-kit-7 .pa-value-icon img {
+	display: block !important;
+	width: 28px !important;
+	height: 28px !important;
+	max-width: none !important;
+	object-fit: contain;
+}
+
+body.elementor-kit-7 .elementor-widget.pa-value-num {
+	width: auto !important;
+	max-width: none !important;
+	margin: 0 !important;
+	padding: 0 !important;
+}
+
+body.elementor-kit-7 .pa-value-num p {
+	margin: 0 !important;
+	padding: 0 !important;
+	font-family: "Poppins", sans-serif !important;
+	font-size: 30px !important;
+	font-weight: 600 !important;
+	line-height: 1 !important;
+	letter-spacing: -0.02em;
+	color: rgba(31, 92, 67, 0.16) !important;
+}
+
+body.elementor-kit-7 .elementor-widget.pa-value-title {
+	position: relative;
+	z-index: 1;
+	width: 100% !important;
+	max-width: none !important;
+	margin: 0 0 10px !important;
+	padding: 0 !important;
+}
+
+body.elementor-kit-7 .pa-value-title .elementor-heading-title {
+	margin: 0 !important;
+	padding: 0 !important;
+	font-family: "Poppins", sans-serif !important;
+	font-size: 19px !important;
+	font-weight: 600 !important;
+	line-height: 1.3 !important;
+	letter-spacing: -0.015em;
+	color: var(--pa-ink) !important;
+	text-align: left;
+}
+
+body.elementor-kit-7 .elementor-widget.pa-value-text {
+	position: relative;
+	z-index: 1;
+	width: 100% !important;
+	max-width: none !important;
+	margin: 0 !important;
+	padding: 0 !important;
+}
+
+body.elementor-kit-7 .pa-value-text p {
+	margin: 0 !important;
+	padding: 0 !important;
+	font-family: "Inter", sans-serif !important;
+	font-size: 14.5px !important;
+	font-weight: 400 !important;
+	line-height: 1.68 !important;
+	color: var(--pa-muted) !important;
+}
+
+/* ---------- About call to action ---------- */
+body.elementor-kit-7 .elementor-element.pa-about-cta {
+	background: var(--pa-white) !important;
+}
+
+body.elementor-kit-7 .elementor-element.pa-about-cta-card {
+	position: relative;
+	display: flex !important;
+	flex-direction: column !important;
+	align-items: center !important;
+	justify-content: center !important;
+	gap: 0 !important;
+	width: 100% !important;
+	max-width: none !important;
+	margin: 0 !important;
+	padding: 64px 48px !important;
+	overflow: hidden;
+	overflow: clip;
+	background: linear-gradient(135deg, #eaf5ef 0%, var(--pa-mint) 52%, #f7f3ea 100%) !important;
+	border: 1px solid rgba(31, 92, 67, 0.08) !important;
+	border-radius: 28px !important;
+	box-shadow: 0 20px 50px rgba(31, 92, 67, 0.10) !important;
+	box-sizing: border-box !important;
+}
+
+body.elementor-kit-7 .elementor-element.pa-about-cta-card::before {
+	content: "";
+	position: absolute;
+	top: -140px;
+	right: -100px;
+	width: 340px;
+	height: 340px;
+	border-radius: 50%;
+	background: radial-gradient(circle, rgba(255, 255, 255, 0.85) 0%, rgba(255, 255, 255, 0) 70%);
+	pointer-events: none;
+}
+
+body.elementor-kit-7 .elementor-element.pa-about-cta-card::after {
+	content: "";
+	position: absolute;
+	bottom: -150px;
+	left: -90px;
+	width: 280px;
+	height: 280px;
+	border: 1px solid rgba(31, 92, 67, 0.08);
+	border-radius: 50%;
+	pointer-events: none;
+}
+
+body.elementor-kit-7 .elementor-element.pa-about-cta-copy {
+	position: relative;
+	z-index: 1;
+	display: flex !important;
+	flex-direction: column !important;
+	align-items: center !important;
+	justify-content: center !important;
+	gap: 0 !important;
+	width: 100% !important;
+	max-width: 760px !important;
+	margin: 0 auto !important;
+	padding: 0 !important;
+	text-align: center;
+	box-sizing: border-box;
+}
+
+body.elementor-kit-7 .elementor-element.pa-about-cta-copy .elementor-widget.pa-section-eyebrow {
+	margin: 0 0 10px !important;
+	text-align: center;
+}
+
+body.elementor-kit-7 .elementor-widget.pa-about-cta-title {
+	width: 100% !important;
+	max-width: none !important;
+	margin: 0 0 14px !important;
+	padding: 0 !important;
+}
+
+body.elementor-kit-7 .pa-about-cta-title .elementor-heading-title {
+	margin: 0 !important;
+	padding: 0 !important;
+	font-family: "Poppins", sans-serif !important;
+	font-size: clamp(1.75rem, 2.8vw, 2.35rem) !important;
+	font-weight: 600 !important;
+	line-height: 1.18 !important;
+	letter-spacing: -0.025em;
+	color: var(--pa-ink) !important;
+	text-align: center;
+	text-wrap: balance;
+}
+
+body.elementor-kit-7 .elementor-widget.pa-about-cta-text {
+	width: 100% !important;
+	max-width: 560px !important;
+	margin: 0 0 28px !important;
+	padding: 0 !important;
+}
+
+body.elementor-kit-7 .pa-about-cta-text p {
+	margin: 0 !important;
+	padding: 0 !important;
+	font-family: "Inter", sans-serif !important;
+	font-size: 16px !important;
+	font-weight: 400 !important;
+	line-height: 1.7 !important;
+	color: var(--pa-muted) !important;
+	text-align: center;
+}
+
+body.elementor-kit-7 .elementor-element.pa-about-cta-actions {
+	justify-content: center !important;
+	width: 100% !important;
+	margin: 0 !important;
+	padding: 0 !important;
+}
+
+/* =========================================================================
+   Contact page
+   ========================================================================= */
+
+/* ---------- Contact hero ---------- */
+body.elementor-kit-7 .elementor-element.pa-contact-hero {
+	position: relative;
+	overflow: hidden;
+	overflow: clip;
+	width: 100% !important;
+	max-width: none !important;
+	padding: 0 !important;
+	background: linear-gradient(135deg, #eaf5ef 0%, var(--pa-mint) 55%, #f8fbf9 100%) !important;
+}
+
+body.elementor-kit-7 .elementor-element.pa-contact-hero::before {
+	content: "";
+	position: absolute;
+	top: -190px;
+	right: -120px;
+	width: 460px;
+	height: 460px;
+	border-radius: 50%;
+	background: radial-gradient(circle, rgba(255, 255, 255, 0.8) 0%, rgba(255, 255, 255, 0) 70%);
+	pointer-events: none;
+}
+
+body.elementor-kit-7 .elementor-element.pa-contact-hero::after {
+	content: "";
+	position: absolute;
+	bottom: -170px;
+	left: -110px;
+	width: 320px;
+	height: 320px;
+	border: 1px solid rgba(31, 92, 67, 0.08);
+	border-radius: 50%;
+	pointer-events: none;
+}
+
+body.elementor-kit-7 .elementor-element.pa-contact-hero-inner {
+	position: relative;
+	z-index: 1;
+	display: flex !important;
+	flex-direction: column !important;
+	align-items: center !important;
+	justify-content: center !important;
+	gap: 0 !important;
+	width: 100% !important;
+	max-width: 900px !important;
+	margin: 0 auto !important;
+	padding: 80px 24px 56px !important;
+	box-sizing: border-box !important;
+	text-align: center;
+}
+
+body.elementor-kit-7 .elementor-widget.pa-contact-eyebrow {
+	margin: 0 0 16px !important;
+	text-align: center;
+}
+
+body.elementor-kit-7 .elementor-widget.pa-contact-title {
+	width: 100% !important;
+	max-width: 760px !important;
+	margin: 0 auto 18px !important;
+	padding: 0 !important;
+}
+
+body.elementor-kit-7 .pa-contact-title .elementor-heading-title {
+	text-align: center !important;
+	text-wrap: balance;
+}
+
+body.elementor-kit-7 .elementor-widget.pa-contact-lead {
+	width: 100% !important;
+	max-width: 640px !important;
+	margin: 0 auto !important;
+	padding: 0 !important;
+}
+
+body.elementor-kit-7 .pa-contact-lead p {
+	margin: 0 !important;
+	padding: 0 !important;
+	text-align: center;
+}
+
+/* ---------- Contact two-column main ---------- */
+body.elementor-kit-7 .elementor-element.pa-contact-main {
+	width: 100% !important;
+	max-width: none !important;
+	margin: 0 !important;
+	padding: 0 24px 80px !important;
+	background: var(--pa-white) !important;
+	box-sizing: border-box;
+}
+
+body.elementor-kit-7 .elementor-element.pa-contact-grid {
+	display: grid !important;
+	grid-template-columns: minmax(0, 0.88fr) minmax(0, 1.12fr) !important;
+	align-items: stretch !important;
+	gap: 28px !important;
+	width: 100% !important;
+	max-width: 1200px !important;
+	margin: 0 auto !important;
+	padding: 0 !important;
+	box-sizing: border-box;
+}
+
+/* Info card */
+body.elementor-kit-7 .elementor-element.pa-contact-info {
+	position: relative;
+	display: flex !important;
+	flex-direction: column !important;
+	align-items: flex-start !important;
+	justify-content: flex-start !important;
+	gap: 0 !important;
+	width: 100% !important;
+	max-width: none !important;
+	height: 100% !important;
+	margin: 0 !important;
+	padding: 36px 32px 32px !important;
+	overflow: hidden;
+	overflow: clip;
+	background: linear-gradient(160deg, #f6fbf8 0%, #eef7f2 58%, #f8f4ec 100%) !important;
+	border: 1px solid rgba(31, 92, 67, 0.10) !important;
+	border-radius: 28px !important;
+	box-shadow: 0 16px 40px rgba(31, 92, 67, 0.07) !important;
+	box-sizing: border-box !important;
+}
+
+body.elementor-kit-7 .elementor-element.pa-contact-info::before {
+	content: "";
+	position: absolute;
+	top: -110px;
+	right: -90px;
+	width: 260px;
+	height: 260px;
+	border-radius: 50%;
+	background: radial-gradient(circle, rgba(255, 255, 255, 0.9) 0%, rgba(255, 255, 255, 0) 70%);
+	pointer-events: none;
+}
+
+body.elementor-kit-7 .elementor-element.pa-contact-info > .elementor-element {
+	position: relative;
+	z-index: 1;
+}
+
+/* Form card */
+body.elementor-kit-7 .elementor-element.pa-contact-form-card {
+	display: flex !important;
+	flex-direction: column !important;
+	align-items: flex-start !important;
+	justify-content: flex-start !important;
+	gap: 0 !important;
+	width: 100% !important;
+	max-width: none !important;
+	height: 100% !important;
+	margin: 0 !important;
+	padding: 36px 36px 34px !important;
+	background: var(--pa-white) !important;
+	border: 1px solid rgba(31, 92, 67, 0.10) !important;
+	border-radius: 28px !important;
+	box-shadow: 0 16px 40px rgba(28, 37, 33, 0.07) !important;
+	box-sizing: border-box !important;
+}
+
+/* Shared card typography */
+body.elementor-kit-7 .elementor-widget.pa-contact-card-eyebrow {
+	width: auto !important;
+	max-width: none !important;
+	margin: 0 0 10px !important;
+	padding: 0 !important;
+}
+
+body.elementor-kit-7 .pa-contact-card-eyebrow p {
+	margin: 0 !important;
+	padding: 0 !important;
+	font-family: "Inter", sans-serif !important;
+	font-size: 12px !important;
+	font-weight: 600 !important;
+	line-height: 1.4 !important;
+	letter-spacing: 0.16em !important;
+	text-transform: uppercase;
+	color: var(--pa-green) !important;
+}
+
+body.elementor-kit-7 .elementor-widget.pa-contact-card-title {
+	width: 100% !important;
+	max-width: none !important;
+	margin: 0 0 12px !important;
+	padding: 0 !important;
+}
+
+body.elementor-kit-7 .pa-contact-card-title .elementor-heading-title {
+	margin: 0 !important;
+	padding: 0 !important;
+	font-family: "Poppins", sans-serif !important;
+	font-size: clamp(1.55rem, 2.2vw, 1.95rem) !important;
+	font-weight: 600 !important;
+	line-height: 1.2 !important;
+	letter-spacing: -0.02em;
+	color: var(--pa-ink) !important;
+	text-align: left;
+}
+
+body.elementor-kit-7 .elementor-widget.pa-contact-card-text {
+	width: 100% !important;
+	max-width: 520px !important;
+	margin: 0 0 26px !important;
+	padding: 0 !important;
+}
+
+body.elementor-kit-7 .pa-contact-card-text p {
+	margin: 0 !important;
+	padding: 0 !important;
+	font-family: "Inter", sans-serif !important;
+	font-size: 15.5px !important;
+	font-weight: 400 !important;
+	line-height: 1.68 !important;
+	color: var(--pa-muted) !important;
+}
+
+/* Info list */
+body.elementor-kit-7 .elementor-element.pa-contact-info-list {
+	display: flex !important;
+	flex-direction: column !important;
+	align-items: stretch !important;
+	gap: 0 !important;
+	width: 100% !important;
+	max-width: none !important;
+	margin: 0 0 20px !important;
+	padding: 0 !important;
+	border-top: 1px solid rgba(31, 92, 67, 0.10) !important;
+	box-sizing: border-box;
+}
+
+body.elementor-kit-7 .elementor-element.pa-contact-info-item {
+	display: flex !important;
+	flex-direction: row !important;
+	align-items: flex-start !important;
+	justify-content: flex-start !important;
+	gap: 14px !important;
+	width: 100% !important;
+	max-width: none !important;
+	margin: 0 !important;
+	padding: 15px 0 !important;
+	background: transparent !important;
+	border-bottom: 1px solid rgba(31, 92, 67, 0.10) !important;
+	box-sizing: border-box !important;
+}
+
+body.elementor-kit-7 .elementor-widget.pa-contact-info-icon {
+	display: inline-flex !important;
+	align-items: center !important;
+	justify-content: center !important;
+	flex: 0 0 44px !important;
+	width: 44px !important;
+	height: 44px !important;
+	max-width: none !important;
+	margin: 0 !important;
+	padding: 10px !important;
+	background: var(--pa-white) !important;
+	border: 1px solid rgba(31, 92, 67, 0.10) !important;
+	border-radius: 14px !important;
+	box-shadow: 0 6px 14px rgba(31, 92, 67, 0.06) !important;
+	overflow: hidden;
+	box-sizing: border-box !important;
+}
+
+body.elementor-kit-7 .pa-contact-info-icon .elementor-widget-container {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 100%;
+	height: 100%;
+	margin: 0;
+	padding: 0;
+	line-height: 0;
+}
+
+body.elementor-kit-7 .pa-contact-info-icon img {
+	display: block !important;
+	width: 22px !important;
+	height: 22px !important;
+	max-width: none !important;
+	object-fit: contain;
+}
+
+body.elementor-kit-7 .elementor-element.pa-contact-info-copy {
+	display: flex !important;
+	flex-direction: column !important;
+	align-items: flex-start !important;
+	justify-content: center !important;
+	gap: 0 !important;
+	flex: 1 1 0% !important;
+	min-width: 0 !important;
+	width: auto !important;
+	max-width: none !important;
+	margin: 0 !important;
+	padding: 2px 0 0 !important;
+	box-sizing: border-box;
+}
+
+body.elementor-kit-7 .elementor-widget.pa-contact-info-text {
+	width: 100% !important;
+	max-width: none !important;
+	margin: 0 !important;
+	padding: 0 !important;
+}
+
+body.elementor-kit-7 .pa-contact-info-text p {
+	margin: 0 !important;
+	padding: 0 !important;
+}
+
+body.elementor-kit-7 .pa-contact-info-text p.pa-contact-info-label {
+	margin: 0 0 5px !important;
+	font-family: "Inter", sans-serif !important;
+	font-size: 11.5px !important;
+	font-weight: 600 !important;
+	line-height: 1.4 !important;
+	letter-spacing: 0.12em !important;
+	text-transform: uppercase;
+	color: var(--pa-muted) !important;
+}
+
+body.elementor-kit-7 .pa-contact-info-text p.pa-contact-info-value {
+	margin: 0 !important;
+	font-family: "Inter", sans-serif !important;
+	font-size: 15.5px !important;
+	font-weight: 500 !important;
+	line-height: 1.5 !important;
+	color: var(--pa-ink) !important;
+}
+
+body.elementor-kit-7 .pa-contact-info-text .pa-placeholder {
+	display: inline-flex;
+	align-items: center;
+	margin: 0;
+	padding: 4px 10px;
+	border: 1px dashed rgba(31, 92, 67, 0.34);
+	border-radius: 9px;
+	background: rgba(255, 255, 255, 0.86);
+	font-family: "Inter", sans-serif;
+	font-size: 13px;
+	font-weight: 500;
+	line-height: 1.45;
+	color: var(--pa-muted);
+	white-space: normal;
+}
+
+body.elementor-kit-7 .elementor-widget.pa-contact-info-note {
+	width: 100% !important;
+	max-width: none !important;
+	margin: 0 0 20px !important;
+	padding: 12px 14px !important;
+	background: rgba(255, 255, 255, 0.72) !important;
+	border: 1px dashed rgba(31, 92, 67, 0.26) !important;
+	border-radius: 14px !important;
+	box-sizing: border-box !important;
+}
+
+body.elementor-kit-7 .pa-contact-info-note p {
+	margin: 0 !important;
+	padding: 0 !important;
+	font-family: "Inter", sans-serif !important;
+	font-size: 12.5px !important;
+	font-weight: 400 !important;
+	line-height: 1.55 !important;
+	color: var(--pa-muted) !important;
+}
+
+body.elementor-kit-7 .pa-contact-info-note em {
+	font-style: normal;
+}
+
+/* Payment reminder at bottom of the info card */
+body.elementor-kit-7 .elementor-element.pa-contact-reassure {
+	display: flex !important;
+	flex-direction: row !important;
+	align-items: center !important;
+	justify-content: flex-start !important;
+	gap: 12px !important;
+	width: 100% !important;
+	max-width: none !important;
+	margin: auto 0 0 !important;
+	padding: 14px 16px !important;
+	background: var(--pa-white) !important;
+	border: 1px solid rgba(31, 92, 67, 0.10) !important;
+	border-radius: 18px !important;
+	box-shadow: 0 10px 24px rgba(31, 92, 67, 0.07) !important;
+	box-sizing: border-box !important;
+}
+
+body.elementor-kit-7 .elementor-widget.pa-contact-reassure-icon {
+	display: inline-flex !important;
+	align-items: center !important;
+	justify-content: center !important;
+	flex: 0 0 42px !important;
+	width: 42px !important;
+	height: 42px !important;
+	max-width: none !important;
+	margin: 0 !important;
+	padding: 0 !important;
+	border-radius: 13px !important;
+	background: var(--pa-mint) !important;
+	overflow: hidden;
+}
+
+body.elementor-kit-7 .pa-contact-reassure-icon .elementor-widget-container {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 100%;
+	height: 100%;
+	margin: 0;
+	padding: 0;
+	line-height: 0;
+}
+
+body.elementor-kit-7 .pa-contact-reassure-icon img {
+	display: block !important;
+	width: 22px !important;
+	height: 22px !important;
+	max-width: none !important;
+	object-fit: contain;
+}
+
+body.elementor-kit-7 .elementor-element.pa-contact-reassure-copy {
+	display: flex !important;
+	flex-direction: column !important;
+	align-items: flex-start !important;
+	justify-content: center !important;
+	gap: 2px !important;
+	flex: 1 1 0% !important;
+	min-width: 0 !important;
+	width: auto !important;
+	max-width: none !important;
+	margin: 0 !important;
+	padding: 0 !important;
+}
+
+body.elementor-kit-7 .elementor-widget.pa-contact-reassure-title,
+body.elementor-kit-7 .elementor-widget.pa-contact-reassure-text {
+	width: auto !important;
+	max-width: none !important;
+	margin: 0 !important;
+	padding: 0 !important;
+}
+
+body.elementor-kit-7 .pa-contact-reassure-title p {
+	margin: 0 !important;
+	padding: 0 !important;
+	font-family: "Poppins", sans-serif !important;
+	font-size: 14px !important;
+	font-weight: 600 !important;
+	line-height: 1.35 !important;
+	color: var(--pa-ink) !important;
+}
+
+body.elementor-kit-7 .pa-contact-reassure-text p {
+	margin: 0 !important;
+	padding: 0 !important;
+	font-family: "Inter", sans-serif !important;
+	font-size: 12.5px !important;
+	font-weight: 400 !important;
+	line-height: 1.5 !important;
+	color: var(--pa-muted) !important;
+}
+
+/* ---------- Contact form (Contact Form 7 inside Shortcode widget) ---------- */
+body.elementor-kit-7 .elementor-widget.pa-contact-form-widget {
+	width: 100% !important;
+	max-width: none !important;
+	margin: 0 !important;
+	padding: 0 !important;
+}
+
+body.elementor-kit-7 .pa-contact-form-widget .elementor-widget-container,
+body.elementor-kit-7 .pa-contact-form-widget .wpcf7 {
+	width: 100%;
+	margin: 0;
+	padding: 0;
+}
+
+body.elementor-kit-7 .pa-contact-form .pa-form-grid {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 16px;
+	width: 100%;
+	margin: 0;
+}
+
+body.elementor-kit-7 .pa-contact-form .pa-form-field {
+	min-width: 0;
+	margin: 0;
+	padding: 0;
+}
+
+body.elementor-kit-7 .pa-contact-form .pa-form-field--full {
+	grid-column: 1 / -1;
+}
+
+body.elementor-kit-7 .pa-contact-form .pa-form-field > p {
+	margin: 0 !important;
+	padding: 0 !important;
+}
+
+body.elementor-kit-7 .pa-contact-form .pa-form-field br {
+	display: none;
+}
+
+body.elementor-kit-7 .pa-contact-form .pa-form-field label {
+	display: block;
+	margin: 0 0 8px;
+	font-family: "Inter", sans-serif;
+	font-size: 13.5px;
+	font-weight: 600;
+	line-height: 1.4;
+	letter-spacing: -0.005em;
+	color: var(--pa-ink);
+}
+
+body.elementor-kit-7 .pa-contact-form .pa-required {
+	color: var(--pa-green);
+	font-weight: 600;
+}
+
+body.elementor-kit-7 .pa-contact-form .wpcf7-form-control-wrap {
+	display: block;
+	width: 100%;
+}
+
+body.elementor-kit-7 .pa-contact-form .pa-input {
+	display: block;
+	width: 100% !important;
+	max-width: 100% !important;
+	box-sizing: border-box !important;
+	margin: 0 !important;
+	padding: 13px 15px !important;
+	background: var(--pa-mint-soft) !important;
+	border: 1px solid rgba(31, 92, 67, 0.18) !important;
+	border-radius: 14px !important;
+	box-shadow: none !important;
+	outline: none;
+	font-family: "Inter", sans-serif !important;
+	font-size: 15px !important;
+	font-weight: 400 !important;
+	line-height: 1.5 !important;
+	color: var(--pa-ink) !important;
+	transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+	-webkit-appearance: none;
+	appearance: none;
+}
+
+body.elementor-kit-7 .pa-contact-form input.pa-input {
+	height: 52px;
+}
+
+body.elementor-kit-7 .pa-contact-form textarea.pa-input {
+	min-height: 144px;
+	height: auto;
+	resize: vertical;
+	padding: 13px 15px !important;
+}
+
+body.elementor-kit-7 .pa-contact-form .pa-input::placeholder {
+	color: #78877f;
+	opacity: 1;
+	font-size: 14px;
+}
+
+body.elementor-kit-7 .pa-contact-form .pa-input:hover {
+	border-color: rgba(31, 92, 67, 0.30) !important;
+}
+
+body.elementor-kit-7 .pa-contact-form .pa-input:focus {
+	background: var(--pa-white) !important;
+	border-color: var(--pa-green) !important;
+	box-shadow: 0 0 0 4px rgba(31, 92, 67, 0.10) !important;
+	outline: none;
+}
+
+body.elementor-kit-7 .pa-contact-form .pa-input[aria-invalid="true"] {
+	background: var(--pa-white) !important;
+	border-color: #b4554b !important;
+}
+
+body.elementor-kit-7 .pa-contact-form .pa-input[aria-invalid="true"]:focus {
+	box-shadow: 0 0 0 4px rgba(180, 85, 75, 0.12) !important;
+}
+
+body.elementor-kit-7 .pa-contact-form .wpcf7-not-valid-tip {
+	display: block;
+	margin: 6px 0 0;
+	font-family: "Inter", sans-serif;
+	font-size: 12.5px;
+	font-weight: 400;
+	line-height: 1.45;
+	color: #a6443b;
+}
+
+body.elementor-kit-7 .pa-contact-form > p {
+	margin: 20px 0 0 !important;
+	padding: 0 !important;
+}
+
+body.elementor-kit-7 .pa-contact-form .wpcf7-submit {
+	display: inline-flex !important;
+	align-items: center !important;
+	justify-content: center !important;
+	width: auto !important;
+	min-width: 210px;
+	min-height: 52px;
+	margin: 0 !important;
+	padding: 14px 28px !important;
+	background: var(--pa-green) !important;
+	background-color: var(--pa-green) !important;
+	border: 1px solid var(--pa-green) !important;
+	border-radius: 999px !important;
+	box-shadow: 0 12px 26px rgba(31, 92, 67, 0.20) !important;
+	color: var(--pa-white) !important;
+	-webkit-text-fill-color: var(--pa-white);
+	font-family: "Inter", sans-serif !important;
+	font-size: 15px !important;
+	font-weight: 600 !important;
+	line-height: 1.2 !important;
+	letter-spacing: -0.01em;
+	text-transform: none;
+	cursor: pointer;
+	transition: transform 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+body.elementor-kit-7 .pa-contact-form .wpcf7-submit:hover,
+body.elementor-kit-7 .pa-contact-form .wpcf7-submit:focus-visible {
+	background: var(--pa-green-dark) !important;
+	background-color: var(--pa-green-dark) !important;
+	border-color: var(--pa-green-dark) !important;
+	box-shadow: 0 16px 30px rgba(31, 92, 67, 0.24) !important;
+	color: var(--pa-white) !important;
+	-webkit-text-fill-color: var(--pa-white);
+	transform: translateY(-1px);
+	outline: none;
+}
+
+body.elementor-kit-7 .pa-contact-form .wpcf7-spinner {
+	margin: 0 0 0 10px;
+}
+
+body.elementor-kit-7 .pa-contact-form .wpcf7-response-output {
+	margin: 16px 0 0 !important;
+	padding: 13px 16px !important;
+	background: var(--pa-mint) !important;
+	border: 1px solid rgba(31, 92, 67, 0.22) !important;
+	border-radius: 14px !important;
+	color: var(--pa-green-dark) !important;
+	font-family: "Inter", sans-serif !important;
+	font-size: 14px !important;
+	font-weight: 400 !important;
+	line-height: 1.55 !important;
+}
+
+body.elementor-kit-7 .pa-contact-form.init .wpcf7-response-output,
+body.elementor-kit-7 .pa-contact-form.resetting .wpcf7-response-output,
+body.elementor-kit-7 .pa-contact-form.submitting .wpcf7-response-output {
+	display: none !important;
+}
+
+body.elementor-kit-7 .pa-contact-form.sent .wpcf7-response-output {
+	background: var(--pa-mint) !important;
+	border-color: rgba(31, 92, 67, 0.28) !important;
+	color: var(--pa-green-dark) !important;
+}
+
+/* Quick links under the form to balance the two-column card heights */
+body.elementor-kit-7 .elementor-element.pa-contact-form-extra {
+	display: flex !important;
+	flex-direction: column !important;
+	align-items: flex-start !important;
+	justify-content: flex-start !important;
+	gap: 0 !important;
+	width: 100% !important;
+	max-width: none !important;
+	margin: 28px 0 0 !important;
+	padding: 22px 0 0 !important;
+	border-top: 1px solid rgba(31, 92, 67, 0.10) !important;
+	box-sizing: border-box !important;
+}
+
+body.elementor-kit-7 .elementor-widget.pa-contact-form-extra-text {
+	width: 100% !important;
+	max-width: none !important;
+	margin: 0 0 14px !important;
+	padding: 0 !important;
+}
+
+body.elementor-kit-7 .pa-contact-form-extra-text p {
+	margin: 0 !important;
+	padding: 0 !important;
+	font-family: "Inter", sans-serif !important;
+	font-size: 13.5px !important;
+	font-weight: 400 !important;
+	line-height: 1.6 !important;
+	color: var(--pa-muted) !important;
+}
+
+body.elementor-kit-7 .elementor-element.pa-contact-form-links {
+	display: flex !important;
+	flex-direction: row !important;
+	flex-wrap: wrap !important;
+	align-items: center !important;
+	justify-content: flex-start !important;
+	gap: 10px !important;
+	width: auto !important;
+	max-width: 100% !important;
+	margin: 0 !important;
+	padding: 0 !important;
+}
+
+body.elementor-kit-7 .pa-contact-form-links .elementor-widget-button {
+	width: auto !important;
+	flex: 0 0 auto !important;
+	margin: 0 !important;
+	padding: 0 !important;
+}
+
+body.elementor-kit-7 .pa-contact-form-links .elementor-button {
+	min-height: 44px !important;
+	padding: 10px 18px !important;
+	font-size: 14px !important;
+}
+
+body.elementor-kit-7 .pa-contact-form.invalid .wpcf7-response-output,
+body.elementor-kit-7 .pa-contact-form.failed .wpcf7-response-output,
+body.elementor-kit-7 .pa-contact-form.spam .wpcf7-response-output,
+body.elementor-kit-7 .pa-contact-form.aborted .wpcf7-response-output,
+body.elementor-kit-7 .pa-contact-form.unaccepted .wpcf7-response-output {
+	background: #fbf3f1 !important;
+	border-color: #e0b8b2 !important;
+	color: #8a372e !important;
+}
+
+/* =========================================================================
+   About & Contact responsive
+   ========================================================================= */
+@media (max-width: 1000px) {
+	body.elementor-kit-7 .elementor-element.pa-contact-hero-inner {
+		padding: 64px 24px 48px !important;
+	}
+
+	body.elementor-kit-7 .elementor-element.pa-contact-grid {
+		grid-template-columns: minmax(0, 1fr) !important;
+		gap: 20px !important;
+	}
+
+	body.elementor-kit-7 .elementor-element.pa-contact-info,
+	body.elementor-kit-7 .elementor-element.pa-contact-form-card {
+		height: auto !important;
+	}
+
+	body.elementor-kit-7 .elementor-element.pa-contact-reassure {
+		margin-top: 0 !important;
+	}
+}
+
+@media (max-width: 900px) {
+	body.elementor-kit-7 .elementor-element.pa-about-hero-inner {
+		gap: 40px !important;
+		padding: 56px 24px !important;
+	}
+
+	body.elementor-kit-7 .elementor-widget.pa-about-title {
+		max-width: 680px !important;
+	}
+
+	body.elementor-kit-7 .pa-about-hero-image img {
+		height: clamp(360px, 62vw, 460px) !important;
+		max-height: 460px !important;
+		object-position: center 26% !important;
+	}
+
+	body.elementor-kit-7 .elementor-element.pa-about-badge {
+		left: 50% !important;
+		bottom: 18px !important;
+		transform: translateX(-50%) !important;
+	}
+
+	body.elementor-kit-7 .elementor-element.pa-about-values-grid {
+		grid-template-columns: minmax(0, 1fr) !important;
+		gap: 14px !important;
+	}
+
+	body.elementor-kit-7 .elementor-widget.pa-value-text {
+		max-width: 640px !important;
+	}
+
+	body.elementor-kit-7 .elementor-element.pa-about-cta-card {
+		padding: 48px 32px !important;
+	}
+
+	body.elementor-kit-7 .elementor-element.pa-about-cta-copy {
+		max-width: 600px !important;
+	}
+}
+
+@media (max-width: 767px) {
+	body.elementor-kit-7 .elementor-element.pa-about-hero-inner {
+		gap: 32px !important;
+		padding: 48px 20px !important;
+	}
+
+	body.elementor-kit-7 .elementor-widget.pa-about-title {
+		max-width: 100% !important;
+	}
+
+	body.elementor-kit-7 .elementor-widget.pa-about-lead {
+		max-width: 100% !important;
+		margin-bottom: 22px !important;
+	}
+
+	body.elementor-kit-7 .elementor-element.pa-about-points {
+		gap: 8px !important;
+		margin-bottom: 24px !important;
+	}
+
+	body.elementor-kit-7 .elementor-widget.pa-about-point .elementor-widget-container {
+		padding: 6px 11px 6px 8px;
+	}
+
+	body.elementor-kit-7 .pa-about-point p {
+		font-size: 12px !important;
+	}
+
+	body.elementor-kit-7 .pa-about-hero-image img {
+		height: 360px !important;
+		max-height: 360px !important;
+		border-radius: 22px !important;
+		object-position: center 24% !important;
+	}
+
+	body.elementor-kit-7 .elementor-element.pa-about-badge {
+		bottom: 12px !important;
+		gap: 10px !important;
+		max-width: calc(100% - 16px) !important;
+		padding: 10px 14px 10px 10px !important;
+		border-radius: 16px !important;
+	}
+
+	body.elementor-kit-7 .elementor-widget.pa-about-badge-icon {
+		flex-basis: 40px !important;
+		width: 40px !important;
+		height: 40px !important;
+		border-radius: 12px !important;
+	}
+
+	body.elementor-kit-7 .pa-about-badge-icon img {
+		width: 22px !important;
+		height: 22px !important;
+	}
+
+	body.elementor-kit-7 .pa-about-badge-title p {
+		font-size: 13px !important;
+	}
+
+	body.elementor-kit-7 .pa-about-badge-text p {
+		font-size: 12px !important;
+	}
+
+	body.elementor-kit-7 .elementor-element.pa-value-card {
+		padding: 22px 20px 24px !important;
+		border-radius: 20px !important;
+	}
+
+	body.elementor-kit-7 .elementor-element.pa-value-card-top {
+		margin-bottom: 18px !important;
+	}
+
+	body.elementor-kit-7 .elementor-widget.pa-value-icon {
+		flex-basis: 48px !important;
+		width: 48px !important;
+		height: 48px !important;
+		border-radius: 15px !important;
+	}
+
+	body.elementor-kit-7 .pa-value-icon img {
+		width: 24px !important;
+		height: 24px !important;
+	}
+
+	body.elementor-kit-7 .pa-value-num p {
+		font-size: 26px !important;
+	}
+
+	body.elementor-kit-7 .pa-value-title .elementor-heading-title {
+		font-size: 18px !important;
+	}
+
+	body.elementor-kit-7 .pa-value-text p {
+		font-size: 14px !important;
+	}
+
+	body.elementor-kit-7 .elementor-element.pa-about-cta-card {
+		padding: 38px 22px !important;
+		border-radius: 22px !important;
+	}
+
+	body.elementor-kit-7 .pa-about-cta-title .elementor-heading-title {
+		font-size: clamp(1.55rem, 7vw, 1.9rem) !important;
+	}
+
+	body.elementor-kit-7 .pa-about-cta-text p {
+		font-size: 15px !important;
+	}
+
+	body.elementor-kit-7 .elementor-widget.pa-about-cta-text {
+		margin-bottom: 24px !important;
+	}
+
+	body.elementor-kit-7 .elementor-element.pa-contact-hero-inner {
+		padding: 48px 20px 36px !important;
+	}
+
+	body.elementor-kit-7 .elementor-widget.pa-contact-title {
+		max-width: 100% !important;
+		margin-bottom: 16px !important;
+	}
+
+	body.elementor-kit-7 .elementor-widget.pa-contact-lead {
+		max-width: 100% !important;
+	}
+
+	body.elementor-kit-7 .elementor-element.pa-contact-main {
+		padding: 0 20px 48px !important;
+	}
+
+	body.elementor-kit-7 .elementor-element.pa-contact-info,
+	body.elementor-kit-7 .elementor-element.pa-contact-form-card {
+		padding: 26px 20px 24px !important;
+		border-radius: 22px !important;
+	}
+
+	body.elementor-kit-7 .elementor-widget.pa-contact-card-text {
+		margin-bottom: 22px !important;
+	}
+
+	body.elementor-kit-7 .pa-contact-card-text p {
+		font-size: 15px !important;
+	}
+
+	body.elementor-kit-7 .elementor-element.pa-contact-info-item {
+		gap: 12px !important;
+		padding: 13px 0 !important;
+	}
+
+	body.elementor-kit-7 .elementor-widget.pa-contact-info-icon {
+		flex-basis: 40px !important;
+		width: 40px !important;
+		height: 40px !important;
+		padding: 9px !important;
+		border-radius: 13px !important;
+	}
+
+	body.elementor-kit-7 .pa-contact-info-icon img {
+		width: 20px !important;
+		height: 20px !important;
+	}
+
+	body.elementor-kit-7 .pa-contact-info-text p.pa-contact-info-value {
+		font-size: 14.5px !important;
+	}
+
+	body.elementor-kit-7 .pa-contact-info-text .pa-placeholder {
+		padding: 3px 9px;
+		font-size: 12.5px;
+	}
+
+	body.elementor-kit-7 .elementor-widget.pa-contact-info-note {
+		margin-bottom: 18px !important;
+		padding: 11px 13px !important;
+	}
+
+	body.elementor-kit-7 .elementor-element.pa-contact-reassure {
+		padding: 12px 14px !important;
+		border-radius: 16px !important;
+	}
+
+	body.elementor-kit-7 .elementor-widget.pa-contact-reassure-icon {
+		flex-basis: 40px !important;
+		width: 40px !important;
+		height: 40px !important;
+	}
+
+	body.elementor-kit-7 .elementor-element.pa-contact-form-card {
+		padding-top: 26px !important;
+	}
+
+	body.elementor-kit-7 .pa-contact-form .pa-form-grid {
+		grid-template-columns: minmax(0, 1fr);
+		gap: 14px;
+	}
+
+	body.elementor-kit-7 .pa-contact-form .pa-input {
+		font-size: 16px !important;
+	}
+
+	body.elementor-kit-7 .pa-contact-form .pa-input::placeholder {
+		font-size: 13.5px;
+	}
+
+	body.elementor-kit-7 .pa-contact-form textarea.pa-input {
+		min-height: 136px;
+	}
+
+	body.elementor-kit-7 .pa-contact-form > p {
+		margin-top: 16px !important;
+	}
+
+	body.elementor-kit-7 .pa-contact-form .wpcf7-submit {
+		width: 100% !important;
+		min-width: 0;
+	}
+
+	body.elementor-kit-7 .elementor-element.pa-contact-form-extra {
+		margin-top: 24px !important;
+		padding-top: 18px !important;
+	}
+
+	body.elementor-kit-7 .pa-contact-form-extra-text p {
+		font-size: 13px !important;
+	}
+
+	body.elementor-kit-7 .elementor-element.pa-contact-form-links {
+		flex-direction: row !important;
+		align-items: center !important;
+		gap: 8px !important;
+		width: 100% !important;
+	}
+
+	body.elementor-kit-7 .pa-contact-form-links .elementor-widget-button {
+		width: auto !important;
+		flex: 0 1 auto !important;
+	}
+
+	body.elementor-kit-7 .pa-contact-form-links .elementor-button {
+		width: auto !important;
+		min-height: 42px !important;
+		padding: 9px 16px !important;
+		font-size: 13.5px !important;
+	}
+}
