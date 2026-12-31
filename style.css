@@ -3,7 +3,7 @@ Theme Name: ParaAtlas
 Description: Thème enfant Hello Elementor pour la refonte ParaAtlas (en-tête et page d’accueil).
 Author: ParaAtlas
 Template: hello-elementor
-Version: 1.7.6
+Version: 1.8.0
 Text Domain: paraatlas
 */
 
@@ -1388,6 +1388,24 @@ body.elementor-kit-7 .pa-footer,
 	grid-template-columns: 1.55fr 0.85fr 0.95fr 1.35fr;
 	gap: 28px 40px;
 	align-items: start;
+}
+
+@media (min-width: 768px) {
+	.pa-footer-grid.pa-footer-grid--cols-1 {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	.pa-footer-grid.pa-footer-grid--cols-2 {
+		grid-template-columns: 1.55fr 1.35fr;
+	}
+
+	.pa-footer-grid.pa-footer-grid--cols-3 {
+		grid-template-columns: 1.55fr 1fr 1.35fr;
+	}
+
+	.pa-footer-grid.pa-footer-grid--cols-1 .pa-footer-about {
+		max-width: 560px;
+	}
 }
 
 .pa-footer-col {

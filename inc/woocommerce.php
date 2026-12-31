@@ -355,29 +355,9 @@ function paraatlas_shop_archive_open() {
 		$intro = 'Six univers essentiels pour prendre soin de vous et de votre famille, au quotidien.';
 	}
 
-	$shop_url = wc_get_page_permalink( 'shop' );
-	$crumbs   = array(
-		array(
-			'label' => 'Accueil',
-			'url'   => home_url( '/' ),
-		),
-	);
-
-	if ( $is_category ) {
-		$crumbs[] = array(
-			'label' => 'Boutique',
-			'url'   => $shop_url,
-		);
-	}
-
-	$crumbs[] = array(
-		'label' => $title,
-		'url'   => '',
-	);
 	?>
 	<section class="pa-shop-hero" aria-labelledby="pa-shop-title">
 		<div class="pa-shop-container">
-			<?php paraatlas_breadcrumb( $crumbs ); ?>
 			<p class="pa-shop-eyebrow"><?php echo esc_html( $eyebrow ); ?></p>
 			<h1 class="pa-shop-title" id="pa-shop-title"><?php echo esc_html( $title ); ?></h1>
 			<?php if ( $intro ) : ?>

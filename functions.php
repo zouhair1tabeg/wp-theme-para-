@@ -29,9 +29,6 @@ function paraatlas_enqueue_assets() {
 		$version
 	);
 
-	// Add Customizer color variables inline
-	paraatlas_enqueue_customizer_css();
-
 	wp_enqueue_script(
 		'paraatlas-header',
 		get_stylesheet_directory_uri() . '/assets/js/header.js',
@@ -49,8 +46,8 @@ function paraatlas_customizer_data_attributes() {
 	?>
 	<script>
 	(function( document ) {
-		document.documentElement.dataset.currentYear = <?php echo gmdate( 'Y' ); ?>;
-		document.documentElement.dataset.siteName = '<?php echo get_bloginfo( 'name' ); ?>';
+		document.documentElement.dataset.currentYear = <?php echo wp_json_encode( gmdate( 'Y' ) ); ?>;
+		document.documentElement.dataset.siteName = <?php echo wp_json_encode( paraatlas_get_brand_text() ); ?>;
 	})( document );
 	</script>
 	<?php
