@@ -112,7 +112,7 @@ function paraatlas_register_woocommerce_hooks() {
 	// The custom receipt card replaces the default order-details table on the thank-you page.
 	remove_action( 'woocommerce_thankyou', 'woocommerce_order_details_table', 10 );
 	add_filter( 'wpo_wcpdf_myaccount_button_text', function( $text ) {
-		return 'Télécharger mon reçu (PDF)';
+		return esc_html__( 'Télécharger mon reçu (PDF)', 'paraatlas' );
 	} );
 }
 add_action( 'init', 'paraatlas_register_woocommerce_hooks', 20 );
@@ -166,41 +166,41 @@ function paraatlas_order_received_receipt( $order_id ) {
 				<span class="pa-receipt-brand-name">ParaAtlas</span>
 			</div>
 			<div class="pa-receipt-title">
-				<p class="pa-receipt-eyebrow">Confirmation de commande</p>
-				<h2>Reçu de commande</h2>
-				<p class="pa-receipt-number">Commande n° <?php echo esc_html( $order->get_order_number() ); ?></p>
+				<p class="pa-receipt-eyebrow"><?php echo esc_html__( 'Confirmation de commande', 'paraatlas' ); ?></p>
+				<h2><?php echo esc_html__( 'Reçu de commande', 'paraatlas' ); ?></h2>
+				<p class="pa-receipt-number"><?php echo esc_html( sprintf( __( 'Commande n° %s', 'paraatlas' ), $order->get_order_number() ) ); ?></p>
 			</div>
 		</div>
 
 		<div class="pa-receipt-body">
 			<div class="pa-receipt-meta">
 				<div class="pa-receipt-meta-item">
-					<span>Date</span>
+					<span><?php echo esc_html__( 'Date', 'paraatlas' ); ?></span>
 					<strong><?php echo esc_html( $order_date ); ?></strong>
 				</div>
 				<div class="pa-receipt-meta-item">
-					<span>Statut</span>
+					<span><?php echo esc_html__( 'Statut', 'paraatlas' ); ?></span>
 					<strong><?php echo esc_html( wc_get_order_status_name( $order->get_status() ) ); ?></strong>
 				</div>
 				<div class="pa-receipt-meta-item">
-					<span>Paiement</span>
-					<strong>Paiement à la livraison</strong>
+					<span><?php echo esc_html__( 'Paiement', 'paraatlas' ); ?></span>
+					<strong><?php echo esc_html__( 'Paiement à la livraison', 'paraatlas' ); ?></strong>
 				</div>
 			</div>
 
 			<div class="pa-receipt-customer">
-				<h3>Informations client</h3>
+				<h3><?php echo esc_html__( 'Informations client', 'paraatlas' ); ?></h3>
 				<?php if ( '' !== $customer ) : ?>
-					<p><strong>Nom :</strong> <?php echo esc_html( $customer ); ?></p>
+					<p><strong><?php echo esc_html__( 'Nom :', 'paraatlas' ); ?></strong> <?php echo esc_html( $customer ); ?></p>
 				<?php endif; ?>
 				<?php if ( $email ) : ?>
-					<p><strong>E-mail :</strong> <?php echo esc_html( $email ); ?></p>
+					<p><strong><?php echo esc_html__( 'E-mail :', 'paraatlas' ); ?></strong> <?php echo esc_html( $email ); ?></p>
 				<?php endif; ?>
 				<?php if ( $phone ) : ?>
-					<p><strong>Téléphone :</strong> <?php echo esc_html( $phone ); ?></p>
+					<p><strong><?php echo esc_html__( 'Téléphone :', 'paraatlas' ); ?></strong> <?php echo esc_html( $phone ); ?></p>
 				<?php endif; ?>
 				<?php if ( ! empty( $address ) ) : ?>
-					<p><strong>Adresse :</strong><br><?php echo wp_kses_post( $address ); ?></p>
+					<p><strong><?php echo esc_html__( 'Adresse :', 'paraatlas' ); ?></strong><br><?php echo wp_kses_post( $address ); ?></p>
 				<?php endif; ?>
 			</div>
 
@@ -208,9 +208,9 @@ function paraatlas_order_received_receipt( $order_id ) {
 				<table>
 					<thead>
 						<tr>
-							<th>Produit</th>
-							<th class="pa-col-qty">Quantité</th>
-							<th class="pa-col-price">Total</th>
+							<th><?php echo esc_html__( 'Produit', 'paraatlas' ); ?></th>
+							<th class="pa-col-qty"><?php echo esc_html__( 'Quantité', 'paraatlas' ); ?></th>
+							<th class="pa-col-price"><?php echo esc_html__( 'Total', 'paraatlas' ); ?></th>
 						</tr>
 					</thead>
 					<tbody>
@@ -246,15 +246,15 @@ function paraatlas_order_received_receipt( $order_id ) {
 				<table>
 					<tbody>
 						<tr>
-							<th>Sous-total</th>
+							<th><?php echo esc_html__( 'Sous-total', 'paraatlas' ); ?></th>
 							<td><?php echo wp_kses_post( wc_price( (float) $order->get_subtotal() ) ); ?></td>
 						</tr>
 						<tr>
-							<th>Livraison</th>
+							<th><?php echo esc_html__( 'Livraison', 'paraatlas' ); ?></th>
 							<td><?php echo wp_kses_post( wc_price( (float) $order->get_shipping_total() ) ); ?></td>
 						</tr>
 						<tr class="pa-receipt-total">
-							<th>Total</th>
+							<th><?php echo esc_html__( 'Total', 'paraatlas' ); ?></th>
 							<td><?php echo wp_kses_post( wc_price( (float) $order->get_total() ) ); ?></td>
 						</tr>
 					</tbody>
@@ -263,8 +263,8 @@ function paraatlas_order_received_receipt( $order_id ) {
 		</div>
 
 		<div class="pa-receipt-footer">
-			<p class="pa-receipt-payment-note">Paiement à la livraison</p>
-			<a href="<?php echo esc_url( $pdf_url ); ?>" class="pa-receipt-btn" target="_blank" rel="noopener">Télécharger mon reçu (PDF)</a>
+			<p class="pa-receipt-payment-note"><?php echo esc_html__( 'Paiement à la livraison', 'paraatlas' ); ?></p>
+			<a href="<?php echo esc_url( $pdf_url ); ?>" class="pa-receipt-btn" target="_blank" rel="noopener"><?php echo esc_html__( 'Télécharger mon reçu (PDF)', 'paraatlas' ); ?></a>
 		</div>
 	</div>
 	<?php

@@ -80,6 +80,17 @@ $has_header_menu = $header_menu_id || has_nav_menu( 'menu-1' );
 		</nav>
 
 		<div class="pa-header-actions">
+			<div class="pa-prefs" role="group" aria-label="<?php esc_attr_e( 'Langue et devise', 'paraatlas' ); ?>">
+				<?php
+				if ( function_exists( 'paraatlas_render_language_switcher' ) ) {
+					paraatlas_render_language_switcher();
+				}
+				if ( function_exists( 'paraatlas_render_currency_switcher' ) ) {
+					paraatlas_render_currency_switcher();
+				}
+				?>
+			</div>
+
 			<?php if ( '' !== $header_cta_text ) : ?>
 				<a class="pa-header-cta" href="<?php echo esc_url( $header_cta_url ); ?>"><?php echo esc_html( $header_cta_text ); ?></a>
 			<?php endif; ?>

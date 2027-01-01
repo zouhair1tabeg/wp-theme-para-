@@ -1,0 +1,1315 @@
+/**
+ * ParaAtlas order management admin UI.
+ * Loaded only on WooCommerce > Commandes.
+ */
+
+/* ---------------------------------------------------------------
+ * Status pills (list table + order edit screen)
+ * ------------------------------------------------------------- */
+.wc-orders-list-table .order-status,
+.post-type-shop_order .order-status,
+.wp-list-table .order-status {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	padding: 4px 10px;
+	border: 1px solid transparent;
+	border-radius: 999px;
+	font-size: 12px;
+	font-weight: 700;
+	line-height: 1.4;
+	white-space: nowrap;
+	background: #f0f0f1;
+	color: #3c434a;
+}
+
+.wp-list-table .order-status::before {
+	content: "";
+	width: 7px;
+	height: 7px;
+	border-radius: 50%;
+	background: currentColor;
+	opacity: 0.85;
+}
+
+.order-status > span {
+	margin: 0;
+	overflow: visible;
+	text-overflow: clip;
+}
+
+.wp-list-table .order-status.status-pending,
+.order-status.status-pending {
+	background: #e0f2fe;
+	border-color: #7dd3fc;
+	color: #075985;
+}
+
+.wp-list-table .order-status.status-processing,
+.order-status.status-processing {
+	background: #fef3c7;
+	border-color: #fcd34d;
+	color: #92400e;
+}
+
+.wp-list-table .order-status.status-en-livraison,
+.order-status.status-en-livraison {
+	background: #ede9fe;
+	border-color: #c4b5fd;
+	color: #5b21b6;
+}
+
+.wp-list-table .order-status.status-completed,
+.order-status.status-completed {
+	background: #dcfce7;
+	border-color: #86efac;
+	color: #166534;
+}
+
+.wp-list-table .order-status.status-cancelled,
+.order-status.status-cancelled {
+	background: #fee2e2;
+	border-color: #fca5a5;
+	color: #991b1b;
+}
+
+.wp-list-table .order-status.status-retour,
+.order-status.status-retour {
+	background: #ffedd5;
+	border-color: #fdba74;
+	color: #9a3412;
+}
+
+.wp-list-table .order-status.status-on-hold,
+.order-status.status-on-hold {
+	background: #f1f5f9;
+	border-color: #cbd5e1;
+	color: #475569;
+}
+
+.wp-list-table .order-status.status-refunded,
+.order-status.status-refunded {
+	background: #fce7f3;
+	border-color: #f9a8d4;
+	color: #9d174d;
+}
+
+.wp-list-table .order-status.status-failed,
+.order-status.status-failed {
+	background: #fee2e2;
+	border-color: #fca5a5;
+	color: #7f1d1d;
+}
+
+.wp-list-table .order-status.status-trash,
+.order-status.status-trash {
+	background: #f3f4f6;
+	border-color: #d1d5db;
+	color: #4b5563;
+}
+
+/* ---------------------------------------------------------------
+ * Status filter links (views)
+ * ------------------------------------------------------------- */
+.wc-orders-list-table .subsubsub,
+.woocommerce_page_wc-orders .subsubsub {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px;
+	margin: 8px 0 12px;
+	padding: 0;
+	float: none;
+	width: 100%;
+}
+
+.wc-orders-list-table .subsubsub li,
+.woocommerce_page_wc-orders .subsubsub li {
+	margin: 0;
+}
+
+.wc-orders-list-table .subsubsub li a,
+.woocommerce_page_wc-orders .subsubsub li a {
+	display: inline-flex;
+	align-items: center;
+	gap: 5px;
+	padding: 4px 10px;
+	border: 1px solid #dcdcde;
+	border-radius: 999px;
+	background: #fff;
+	color: #1d2327;
+	font-size: 12px;
+	font-weight: 600;
+	line-height: 1.5;
+	text-decoration: none;
+}
+
+.wc-orders-list-table .subsubsub li a:hover,
+.wc-orders-list-table .subsubsub li a:focus,
+.woocommerce_page_wc-orders .subsubsub li a:hover,
+.woocommerce_page_wc-orders .subsubsub li a:focus {
+	border-color: #8c8f94;
+	color: #1d2327;
+	box-shadow: none;
+}
+
+.wc-orders-list-table .subsubsub li a.current,
+.woocommerce_page_wc-orders .subsubsub li a.current {
+	background: #1f2937;
+	border-color: #1f2937;
+	color: #fff;
+}
+
+.wc-orders-list-table .subsubsub li a .count,
+.woocommerce_page_wc-orders .subsubsub li a .count {
+	color: inherit;
+	opacity: 0.75;
+	font-weight: 500;
+}
+
+.wc-orders-list-table .subsubsub li.wc-pending a:not(.current),
+.woocommerce_page_wc-orders .subsubsub li.wc-pending a:not(.current) {
+	border-color: #7dd3fc;
+	background: #f0f9ff;
+	color: #075985;
+}
+
+.wc-orders-list-table .subsubsub li.wc-processing a:not(.current),
+.woocommerce_page_wc-orders .subsubsub li.wc-processing a:not(.current) {
+	border-color: #fcd34d;
+	background: #fffbeb;
+	color: #92400e;
+}
+
+.wc-orders-list-table .subsubsub li.wc-en-livraison a:not(.current),
+.woocommerce_page_wc-orders .subsubsub li.wc-en-livraison a:not(.current) {
+	border-color: #c4b5fd;
+	background: #f5f3ff;
+	color: #5b21b6;
+}
+
+.wc-orders-list-table .subsubsub li.wc-completed a:not(.current),
+.woocommerce_page_wc-orders .subsubsub li.wc-completed a:not(.current) {
+	border-color: #86efac;
+	background: #f0fdf4;
+	color: #166534;
+}
+
+.wc-orders-list-table .subsubsub li.wc-cancelled a:not(.current),
+.woocommerce_page_wc-orders .subsubsub li.wc-cancelled a:not(.current) {
+	border-color: #fca5a5;
+	background: #fef2f2;
+	color: #991b1b;
+}
+
+.wc-orders-list-table .subsubsub li.wc-retour a:not(.current),
+.woocommerce_page_wc-orders .subsubsub li.wc-retour a:not(.current) {
+	border-color: #fdba74;
+	background: #fff7ed;
+	color: #9a3412;
+}
+
+.wc-orders-list-table .subsubsub li.wc-refunded a:not(.current),
+.woocommerce_page_wc-orders .subsubsub li.wc-refunded a:not(.current) {
+	border-color: #f9a8d4;
+	background: #fdf2f8;
+	color: #9d174d;
+}
+
+.wc-orders-list-table .subsubsub li.trash a:not(.current),
+.woocommerce_page_wc-orders .subsubsub li.trash a:not(.current) {
+	border-color: #d1d5db;
+	background: #f9fafb;
+	color: #4b5563;
+}
+
+/* ---------------------------------------------------------------
+ * Orders list table
+ * ------------------------------------------------------------- */
+/* Desktop/tablet landscape: fit all requested columns inside the content area. */
+@media screen and (min-width: 1181px) {
+	.woocommerce_page_wc-orders .wp-list-table.wc-orders-list-table {
+		table-layout: fixed;
+		width: 100%;
+	}
+
+	.woocommerce_page_wc-orders .wp-list-table.wc-orders-list-table .column-cb,
+	.woocommerce_page_wc-orders .wp-list-table.wc-orders-list-table .check-column {
+		width: 2.5%;
+		padding-left: 4px;
+		padding-right: 0;
+	}
+
+	.woocommerce_page_wc-orders .wp-list-table.wc-orders-list-table .column-order_number {
+		width: 9%;
+	}
+
+	.woocommerce_page_wc-orders .wp-list-table.wc-orders-list-table .column-order_date {
+		width: 7%;
+	}
+
+	.woocommerce_page_wc-orders .wp-list-table.wc-orders-list-table .column-customer_name {
+		width: 8.5%;
+	}
+
+	.woocommerce_page_wc-orders .wp-list-table.wc-orders-list-table .column-customer_phone {
+		width: 9%;
+	}
+
+	.woocommerce_page_wc-orders .wp-list-table.wc-orders-list-table .column-customer_city {
+		width: 8%;
+	}
+
+	.woocommerce_page_wc-orders .wp-list-table.wc-orders-list-table .column-order_products {
+		width: 13%;
+	}
+
+	.woocommerce_page_wc-orders .wp-list-table.wc-orders-list-table .column-order_total {
+		width: 7.3%;
+	}
+
+	.woocommerce_page_wc-orders .wp-list-table.wc-orders-list-table .column-order_payment {
+		width: 8.2%;
+	}
+
+	.woocommerce_page_wc-orders .wp-list-table.wc-orders-list-table .column-pa_order_status {
+		width: 10.5%;
+	}
+
+	.woocommerce_page_wc-orders .wp-list-table.wc-orders-list-table .column-order_quick_actions {
+		width: 17%;
+	}
+
+	.woocommerce_page_wc-orders .wp-list-table.wc-orders-list-table th,
+	.woocommerce_page_wc-orders .wp-list-table.wc-orders-list-table td {
+		box-sizing: border-box;
+		padding-left: 6px;
+		padding-right: 6px;
+	}
+}
+
+.wc-orders-list-table td.column-order_products {
+	vertical-align: top;
+}
+
+.pa-order-products {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.pa-order-products li {
+	display: flex;
+	justify-content: space-between;
+	gap: 8px;
+	padding: 1px 0;
+	font-size: 12px;
+	line-height: 1.5;
+}
+
+.pa-order-products .pa-product-name {
+	font-weight: 500;
+}
+
+.pa-order-products .pa-product-qty {
+	flex: 0 0 auto;
+	color: #50575e;
+	white-space: nowrap;
+}
+
+.pa-phone-link {
+	font-weight: 600;
+	white-space: nowrap;
+}
+
+.pa-quick-actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 4px;
+	align-items: center;
+}
+
+.pa-quick-actions .pa-quick-btn {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	padding: 4px 8px;
+	border: 1px solid #c3c4c7;
+	border-radius: 6px;
+	background: #fff;
+	color: #1d2327;
+	font-size: 12px;
+	font-weight: 600;
+	line-height: 1.4;
+	text-decoration: none;
+	white-space: nowrap;
+	cursor: pointer;
+}
+
+.pa-quick-actions .pa-quick-btn:hover,
+.pa-quick-actions .pa-quick-btn:focus {
+	border-color: #1f2937;
+	color: #1f2937;
+	box-shadow: none;
+}
+
+.pa-quick-actions .pa-status-processing,
+.pa-quick-actions .pa-status-confirm {
+	border-color: #f59e0b;
+	background: #fffbeb;
+	color: #92400e;
+}
+
+.pa-quick-actions .pa-status-en-livraison {
+	border-color: #8b5cf6;
+	background: #f5f3ff;
+	color: #5b21b6;
+}
+
+.pa-quick-actions .pa-status-completed {
+	border-color: #22c55e;
+	background: #f0fdf4;
+	color: #166534;
+}
+
+.pa-quick-actions .pa-status-cancelled {
+	border-color: #ef4444;
+	background: #fef2f2;
+	color: #991b1b;
+}
+
+.pa-quick-actions .pa-status-retour {
+	border-color: #f97316;
+	background: #fff7ed;
+	color: #9a3412;
+}
+
+.pa-quick-actions .pa-status-pending {
+	border-color: #0ea5e9;
+	background: #f0f9ff;
+	color: #075985;
+}
+
+.pa-quick-actions .pa-edit-btn {
+	border-color: #1f2937;
+	background: #1f2937;
+	color: #fff;
+}
+
+.pa-quick-actions .pa-edit-btn:hover,
+.pa-quick-actions .pa-edit-btn:focus {
+	border-color: #111827;
+	background: #111827;
+	color: #fff;
+}
+
+.pa-quick-actions .pa-pdf-btn {
+	border-color: #0f766e;
+	background: #ccfbf1;
+	color: #115e59;
+}
+
+.pa-quick-actions .pa-pdf-btn:hover,
+.pa-quick-actions .pa-pdf-btn:focus {
+	border-color: #115e59;
+	color: #134e4a;
+}
+
+/* Keep the orders screen focused. */
+.paraatlas-order-manager .notice:not(.notice-error),
+.paraatlas-order-manager .update-nag {
+	display: none;
+}
+
+/* ---------------------------------------------------------------
+ * Phone-friendly card layout
+ * ------------------------------------------------------------- */
+@media screen and (max-width: 1180px) {
+	.woocommerce_page_wc-orders .wp-heading-inline {
+		font-size: 22px;
+	}
+
+	.wc-orders-list-table {
+		border: 0;
+		background: transparent;
+		box-shadow: none;
+	}
+
+	.wc-orders-list-table thead {
+		display: none;
+	}
+
+	.wc-orders-list-table tbody {
+		display: block;
+	}
+
+	.wc-orders-list-table tbody tr {
+		display: block;
+		margin-bottom: 12px;
+		padding: 10px 12px;
+		border: 1px solid #dcdcde;
+		border-radius: 12px;
+		background: #fff;
+		box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+	}
+
+	.wc-orders-list-table tbody tr.status-pending {
+		border-left: 4px solid #0ea5e9;
+	}
+
+	.wc-orders-list-table tbody tr.status-processing {
+		border-left: 4px solid #f59e0b;
+	}
+
+	.wc-orders-list-table tbody tr.status-en-livraison {
+		border-left: 4px solid #8b5cf6;
+	}
+
+	.wc-orders-list-table tbody tr.status-completed {
+		border-left: 4px solid #22c55e;
+	}
+
+	.wc-orders-list-table tbody tr.status-cancelled {
+		border-left: 4px solid #ef4444;
+	}
+
+	.wc-orders-list-table tbody tr.status-retour {
+		border-left: 4px solid #f97316;
+	}
+
+	/*
+	 * WordPress core collapses non-primary columns at <=782px with fairly
+	 * specific selectors. Keep every cell visible as a labelled card row.
+	 */
+	.wp-list-table.wc-orders-list-table > tbody > tr > td {
+		display: flex !important;
+		width: auto !important;
+		position: relative;
+		align-items: flex-start;
+		justify-content: space-between;
+		gap: 12px;
+		padding: 7px 0 !important;
+		border: 0;
+		border-bottom: 1px solid #f0f0f1;
+		text-align: right;
+		vertical-align: top;
+	}
+
+	.wp-list-table.wc-orders-list-table > tbody > tr > td:last-child {
+		border-bottom: 0;
+		padding-bottom: 0 !important;
+	}
+
+	.wp-list-table.wc-orders-list-table > tbody > tr > td::before {
+		content: attr(data-label) !important;
+		position: static !important;
+		display: block;
+		flex: 0 0 34%;
+		width: auto;
+		max-width: 34%;
+		overflow: visible;
+		color: #646970;
+		font-size: 11px;
+		font-weight: 700;
+		letter-spacing: 0.02em;
+		text-align: left;
+		text-transform: uppercase;
+		white-space: normal;
+	}
+
+	.wp-list-table.wc-orders-list-table > tbody > tr > td > * {
+		min-width: 0;
+	}
+
+	.wp-list-table.wc-orders-list-table > tbody > tr > th.column-primary {
+		display: block;
+		flex: none;
+		width: auto;
+		margin: 0 0 4px;
+		padding: 0 0 6px;
+		border-bottom: 1px solid #f0f0f1;
+		font-size: 15px;
+		line-height: 1.4;
+	}
+
+	.wp-list-table.wc-orders-list-table .column-primary .toggle-row,
+	.wp-list-table.wc-orders-list-table .column-primary .order-preview,
+	.wp-list-table.wc-orders-list-table .column-primary .small-screen-only,
+	.wp-list-table.wc-orders-list-table .column-primary .row-actions {
+		display: none !important;
+	}
+
+	.wp-list-table.wc-orders-list-table > tbody > tr > td.column-order_products,
+	.wp-list-table.wc-orders-list-table > tbody > tr > td.column-order_quick_actions {
+		display: block !important;
+		text-align: left;
+	}
+
+	.wp-list-table.wc-orders-list-table > tbody > tr > td.column-order_products::before,
+	.wp-list-table.wc-orders-list-table > tbody > tr > td.column-order_quick_actions::before {
+		display: block !important;
+		flex: none;
+		max-width: none;
+		margin-bottom: 5px;
+	}
+
+	.wc-orders-list-table tbody td.column-order_quick_actions {
+		padding-top: 9px !important;
+	}
+
+	.wc-orders-list-table tbody td.column-order_quick_actions .pa-quick-actions {
+		justify-content: flex-start;
+		gap: 6px;
+	}
+
+	.wc-orders-list-table tbody td.column-order_quick_actions .pa-quick-btn {
+		padding: 7px 10px;
+		font-size: 13px;
+	}
+
+	.wp-list-table.wc-orders-list-table > tbody > tr > td.column-cb {
+		padding: 0 0 6px !important;
+		border-bottom: 1px solid #f0f0f1;
+	}
+
+	.wp-list-table.wc-orders-list-table > tbody > tr > td.column-cb::before {
+		content: "" !important;
+		display: none !important;
+	}
+
+	.wc-orders-list-table tbody td.column-cb input {
+		margin: 0;
+	}
+
+	.wc-orders-list-table tbody td .pa-order-products {
+		width: 100%;
+	}
+
+	.wc-orders-list-table tbody td .pa-order-products li {
+		padding: 2px 0;
+		font-size: 13px;
+	}
+
+	.woocommerce_page_wc-orders .tablenav.top .actions {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 6px;
+		align-items: center;
+	}
+
+	.woocommerce_page_wc-orders .tablenav .actions select {
+		max-width: 100%;
+	}
+}
+
+/* ---------------------------------------------------------------
+ * Single order edit screen (order manager role)
+ * ------------------------------------------------------------- */
+.paraatlas-order-edit .wp-heading-inline,
+.paraatlas-order-edit .page-title-action {
+	display: none !important;
+}
+
+.pa-order-screen {
+	max-width: 1280px;
+	margin: 0 auto 18px;
+	color: #1d2327;
+	font-size: 14px;
+}
+
+.pa-order-top {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: flex-start;
+	justify-content: space-between;
+	gap: 16px;
+	margin-bottom: 16px;
+	padding: 18px 20px;
+	border: 1px solid #dcdcde;
+	border-radius: 14px;
+	background: #fff;
+	box-shadow: 0 1px 2px rgba( 0, 0, 0, 0.04 );
+}
+
+.pa-order-top-main {
+	min-width: 0;
+}
+
+.pa-back-link {
+	display: inline-block;
+	margin-bottom: 8px;
+	color: #50575e;
+	font-size: 13px;
+	font-weight: 600;
+	text-decoration: none;
+}
+
+.pa-back-link:hover,
+.pa-back-link:focus {
+	color: #1d2327;
+}
+
+.pa-order-title-row {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 10px;
+}
+
+.pa-order-title {
+	margin: 0;
+	padding: 0;
+	font-size: 26px;
+	font-weight: 700;
+	line-height: 1.2;
+	color: #1d2327;
+}
+
+.pa-order-title span {
+	color: #50575e;
+}
+
+.pa-order-top .order-status.pa-status-pill {
+	padding: 5px 12px;
+	font-size: 13px;
+}
+
+.pa-order-meta {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 6px 14px;
+	margin-top: 8px;
+	color: #646970;
+	font-size: 13px;
+}
+
+.pa-order-meta .pa-order-total {
+	color: #1d2327;
+	font-weight: 700;
+}
+
+.pa-order-top-actions {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px;
+}
+
+.pa-order-action-btn {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	min-height: 44px;
+	padding: 10px 16px;
+	border: 1px solid #c3c4c7;
+	border-radius: 10px;
+	background: #fff;
+	color: #1d2327;
+	font-size: 14px;
+	font-weight: 700;
+	line-height: 1.2;
+	text-decoration: none;
+	white-space: nowrap;
+	cursor: pointer;
+	transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease;
+}
+
+.pa-order-action-btn:hover,
+.pa-order-action-btn:focus {
+	border-color: #1f2937;
+	color: #1f2937;
+	box-shadow: none;
+}
+
+.pa-order-action-btn.pa-status-processing {
+	border-color: #f59e0b;
+	background: #fffbeb;
+	color: #92400e;
+}
+
+.pa-order-action-btn.pa-status-en-livraison {
+	border-color: #8b5cf6;
+	background: #f5f3ff;
+	color: #5b21b6;
+}
+
+.pa-order-action-btn.pa-status-completed {
+	border-color: #22c55e;
+	background: #f0fdf4;
+	color: #166534;
+}
+
+.pa-order-action-btn.pa-status-cancelled {
+	border-color: #ef4444;
+	background: #fef2f2;
+	color: #991b1b;
+}
+
+.pa-order-action-btn.pa-status-retour {
+	border-color: #f97316;
+	background: #fff7ed;
+	color: #9a3412;
+}
+
+.pa-order-action-btn.pa-status-pending {
+	border-color: #0ea5e9;
+	background: #f0f9ff;
+	color: #075985;
+}
+
+.pa-order-action-btn.pa-order-pdf-btn {
+	border-color: #0f766e;
+	background: #ccfbf1;
+	color: #115e59;
+}
+
+.pa-order-action-btn.pa-order-pdf-btn:hover,
+.pa-order-action-btn.pa-order-pdf-btn:focus {
+	border-color: #115e59;
+	color: #134e4a;
+}
+
+.pa-order-grid {
+	display: grid;
+	grid-template-columns: minmax( 280px, 0.9fr ) minmax( 0, 1.6fr );
+	gap: 16px;
+	align-items: start;
+}
+
+.pa-card {
+	box-sizing: border-box;
+	min-width: 0;
+	padding: 18px 20px;
+	border: 1px solid #dcdcde;
+	border-radius: 14px;
+	background: #fff;
+	box-shadow: 0 1px 2px rgba( 0, 0, 0, 0.04 );
+}
+
+.pa-card-head {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 12px;
+	margin-bottom: 14px;
+}
+
+.pa-card-head h2 {
+	margin: 0;
+	padding: 0;
+	color: #50575e;
+	font-size: 14px;
+	font-weight: 700;
+	letter-spacing: 0.03em;
+	line-height: 1.3;
+	text-transform: uppercase;
+}
+
+.pa-card-label {
+	display: block;
+	margin-bottom: 4px;
+	color: #646970;
+	font-size: 11px;
+	font-weight: 700;
+	letter-spacing: 0.04em;
+	text-transform: uppercase;
+}
+
+.pa-muted {
+	color: #646970;
+	font-size: 13px;
+}
+
+.pa-customer-name {
+	margin-bottom: 10px;
+	font-size: 20px;
+	font-weight: 700;
+	line-height: 1.3;
+}
+
+.pa-customer-phone-row {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px;
+	margin-bottom: 10px;
+}
+
+.pa-customer-phone {
+	font-weight: 700;
+}
+
+.pa-phone-actions {
+	display: inline-flex;
+	flex-wrap: wrap;
+	gap: 6px;
+}
+
+.pa-phone-btn {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	padding: 7px 12px;
+	border: 1px solid transparent;
+	border-radius: 8px;
+	font-size: 13px;
+	font-weight: 700;
+	line-height: 1.2;
+	text-decoration: none;
+}
+
+.pa-call-btn {
+	border-color: #93c5fd;
+	background: #eff6ff;
+	color: #1d4ed8;
+}
+
+.pa-call-btn:hover,
+.pa-call-btn:focus {
+	border-color: #3b82f6;
+	color: #1e3a8a;
+}
+
+.pa-whatsapp-btn {
+	border-color: #6ee7b7;
+	background: #ecfdf5;
+	color: #047857;
+}
+
+.pa-whatsapp-btn:hover,
+.pa-whatsapp-btn:focus {
+	border-color: #10b981;
+	color: #064e3b;
+}
+
+.pa-customer-email {
+	margin-bottom: 4px;
+	font-size: 13px;
+	overflow-wrap: anywhere;
+}
+
+.pa-customer-address {
+	margin-top: 12px;
+	padding-top: 12px;
+	border-top: 1px solid #f0f0f1;
+}
+
+.pa-customer-address address {
+	margin: 0;
+	color: #1d2327;
+	font-style: normal;
+	line-height: 1.6;
+}
+
+.pa-customer-address address span {
+	display: block;
+}
+
+.pa-customer-edit {
+	margin-top: 16px;
+	padding-top: 16px;
+	border-top: 1px solid #f0f0f1;
+}
+
+.pa-customer-edit h3 {
+	margin: 0 0 12px;
+	font-size: 15px;
+	line-height: 1.3;
+}
+
+.pa-edit-grid {
+	display: grid;
+	grid-template-columns: 1fr;
+	gap: 12px;
+}
+
+.pa-edit-address {
+	display: grid;
+	grid-template-columns: repeat( 2, minmax( 0, 1fr ) );
+	gap: 8px 12px;
+	margin: 0;
+	padding: 12px;
+	border: 1px solid #f0f0f1;
+	border-radius: 10px;
+	background: #fafafa;
+}
+
+.pa-edit-address legend {
+	padding: 0 4px;
+	font-size: 12px;
+	font-weight: 700;
+	text-transform: uppercase;
+	color: #50575e;
+}
+
+.pa-edit-address .pa-field {
+	margin: 0;
+}
+
+.pa-edit-address .pa-field-address_1,
+.pa-edit-address .pa-field-address_2,
+.pa-edit-address .pa-field-email,
+.pa-edit-address .pa-field-phone {
+	grid-column: 1 / -1;
+}
+
+.pa-edit-address .pa-field label {
+	display: block;
+	margin-bottom: 3px;
+	color: #50575e;
+	font-size: 12px;
+	font-weight: 600;
+}
+
+.pa-edit-address .pa-field input {
+	box-sizing: border-box;
+	width: 100%;
+	border-radius: 6px;
+}
+
+.pa-edit-actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+	margin-top: 14px;
+}
+
+.pa-edit-actions .button {
+	border-radius: 8px;
+}
+
+.pa-product-count {
+	color: #646970;
+	font-size: 12px;
+	font-weight: 600;
+}
+
+.pa-product-list {
+	display: flex;
+	flex-direction: column;
+}
+
+.pa-product-row {
+	display: grid;
+	grid-template-columns: 56px minmax( 0, 1fr ) 48px 104px 104px;
+	align-items: center;
+	gap: 10px;
+	padding: 10px 0;
+	border-bottom: 1px solid #f0f0f1;
+}
+
+.pa-product-row:first-child {
+	padding-top: 0;
+}
+
+.pa-product-row:last-child {
+	border-bottom: 0;
+}
+
+.pa-product-media {
+	display: block;
+}
+
+.pa-product-thumb {
+	display: block;
+	width: 56px;
+	height: 56px;
+	border: 1px solid #f0f0f1;
+	border-radius: 8px;
+	object-fit: cover;
+}
+
+.pa-product-name {
+	font-weight: 600;
+	line-height: 1.4;
+}
+
+.pa-product-sku {
+	margin-top: 2px;
+	color: #646970;
+	font-size: 12px;
+	line-height: 1.4;
+}
+
+.pa-product-qty,
+.pa-product-unit,
+.pa-product-line-total {
+	text-align: right;
+}
+
+.pa-label {
+	display: block;
+	margin-bottom: 2px;
+	color: #8c8f94;
+	font-size: 10px;
+	font-weight: 700;
+	letter-spacing: 0.03em;
+	line-height: 1.3;
+	text-transform: uppercase;
+}
+
+.pa-product-qty .pa-label,
+.pa-product-unit .pa-label,
+.pa-product-line-total .pa-label {
+	margin-bottom: 2px;
+	color: #8c8f94;
+	font-size: 10px;
+}
+
+.pa-product-qty .pa-value,
+.pa-product-unit .pa-value,
+.pa-product-line-total .pa-value {
+	font-weight: 600;
+	white-space: nowrap;
+}
+
+.pa-order-summary {
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+	margin-top: 14px;
+	margin-left: auto;
+	padding-top: 12px;
+	border-top: 1px solid #f0f0f1;
+	max-width: 340px;
+}
+
+.pa-summary-row {
+	display: flex;
+	justify-content: space-between;
+	gap: 16px;
+	color: #50575e;
+	font-size: 13px;
+}
+
+.pa-summary-row.pa-summary-total {
+	padding-top: 8px;
+	border-top: 1px solid #f0f0f1;
+	color: #1d2327;
+	font-size: 16px;
+	font-weight: 700;
+}
+
+/* Notes metabox becomes the full-width Notes card below the custom cards. */
+.paraatlas-order-edit #poststuff {
+	max-width: 1280px;
+	margin: 0 auto;
+	padding-top: 0;
+}
+
+.paraatlas-order-edit #post-body {
+	display: block;
+	margin: 0;
+}
+
+.paraatlas-order-edit #poststuff #post-body.columns-2 {
+	margin-right: 0 !important;
+}
+
+.paraatlas-order-edit #poststuff #post-body.columns-2 #postbox-container-1 {
+	float: none !important;
+	width: 100% !important;
+	margin-right: 0 !important;
+}
+
+.paraatlas-order-edit #poststuff #postbox-container-1 .meta-box-sortables {
+	width: 100% !important;
+}
+
+.paraatlas-order-edit #poststuff #postbox-container-1 #woocommerce-order-notes {
+	box-sizing: border-box;
+	width: 100% !important;
+	max-width: none !important;
+	margin-right: 0 !important;
+}
+
+.paraatlas-order-edit #postbox-container-2,
+.paraatlas-order-edit #post-body-content {
+	display: none;
+}
+
+.paraatlas-order-edit #woocommerce-order-notes {
+	overflow: hidden;
+	margin: 0 0 20px;
+	border: 1px solid #dcdcde;
+	border-radius: 14px;
+	background: #fff;
+	box-shadow: 0 1px 2px rgba( 0, 0, 0, 0.04 );
+}
+
+.paraatlas-order-edit #woocommerce-order-notes .postbox-header {
+	padding: 14px 20px;
+	border-bottom: 1px solid #f0f0f1;
+}
+
+.paraatlas-order-edit #woocommerce-order-notes .postbox-header h2 {
+	margin: 0;
+	padding: 0;
+	color: #50575e;
+	font-size: 14px;
+	font-weight: 700;
+	letter-spacing: 0.03em;
+	line-height: 1.3;
+	text-transform: uppercase;
+}
+
+.paraatlas-order-edit #woocommerce-order-notes .handle-actions {
+	display: none;
+}
+
+.paraatlas-order-edit #woocommerce-order-notes .inside {
+	margin: 0;
+	padding: 18px 20px;
+}
+
+.paraatlas-order-edit #woocommerce-order-notes .add_note {
+	margin-bottom: 18px;
+	padding-bottom: 16px;
+	border-bottom: 1px solid #f0f0f1;
+}
+
+.paraatlas-order-edit #woocommerce-order-notes .add_note label {
+	display: block;
+	margin-bottom: 4px;
+	color: #50575e;
+	font-size: 12px;
+	font-weight: 600;
+}
+
+.paraatlas-order-edit #woocommerce-order-notes .add_note textarea {
+	box-sizing: border-box;
+	width: 100%;
+	min-height: 84px;
+	border-radius: 8px;
+}
+
+.paraatlas-order-edit #woocommerce-order-notes .add_note select {
+	border-radius: 6px;
+}
+
+.paraatlas-order-edit #woocommerce-order-notes .add_note .button {
+	border-radius: 8px;
+}
+
+.paraatlas-order-edit #woocommerce-order-notes .order_notes {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.paraatlas-order-edit #woocommerce-order-notes .order_notes li.note {
+	margin: 0 0 10px;
+	padding: 12px;
+	border: 1px solid #f0f0f1;
+	border-radius: 10px;
+	background: #fafafa;
+}
+
+.paraatlas-order-edit #woocommerce-order-notes .order_notes li.note:last-child {
+	margin-bottom: 0;
+}
+
+.paraatlas-order-edit #woocommerce-order-notes .order_notes .note_content {
+	color: #1d2327;
+	line-height: 1.55;
+}
+
+.paraatlas-order-edit #woocommerce-order-notes .order_notes .note_content p {
+	margin: 0 0 6px;
+}
+
+.paraatlas-order-edit #woocommerce-order-notes .order_notes .note_content p:last-child {
+	margin-bottom: 0;
+}
+
+.paraatlas-order-edit #woocommerce-order-notes .order_notes .meta {
+	margin: 8px 0 0;
+	color: #646970;
+	font-size: 12px;
+}
+
+.paraatlas-order-edit #woocommerce-order-notes .order_notes .meta .delete_note {
+	float: right;
+	color: #b32d2e;
+}
+
+.paraatlas-order-edit #woocommerce-order-notes .order_notes li.no-items {
+	color: #646970;
+	font-size: 13px;
+}
+
+@media screen and (max-width: 960px) {
+	.pa-order-grid {
+		grid-template-columns: 1fr;
+	}
+}
+
+@media screen and (max-width: 782px) {
+	.pa-order-top {
+		flex-direction: column;
+		padding: 16px;
+	}
+
+	.pa-order-top-actions {
+		width: 100%;
+	}
+
+	.pa-order-action-btn {
+		flex: 1 1 auto;
+		padding: 10px 12px;
+	}
+
+	.pa-order-title {
+		font-size: 22px;
+	}
+
+	.pa-card {
+		padding: 16px;
+	}
+
+	.pa-product-row {
+		grid-template-columns: 56px minmax( 0, 1fr );
+		align-items: start;
+		gap: 6px 10px;
+	}
+
+	.pa-product-media {
+		grid-row: 1 / span 4;
+	}
+
+	.pa-product-main {
+		grid-column: 2;
+	}
+
+	.pa-product-qty,
+	.pa-product-unit,
+	.pa-product-line-total {
+		grid-column: 2;
+		display: flex;
+		align-items: baseline;
+		justify-content: space-between;
+		gap: 12px;
+		text-align: left;
+	}
+
+	.pa-product-qty .pa-label,
+	.pa-product-unit .pa-label,
+	.pa-product-line-total .pa-label {
+		margin: 0;
+		font-size: 11px;
+	}
+
+	.pa-order-summary {
+		max-width: none;
+	}
+}
+
+@media screen and (max-width: 600px) {
+	.pa-edit-address {
+		grid-template-columns: 1fr;
+	}
+
+	.pa-edit-address .pa-field {
+		grid-column: 1 / -1;
+	}
+}

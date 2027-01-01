@@ -52,6 +52,9 @@ function paraatlas_customizer_defaults() {
 		'paraatlas_footer_cta_url'         => '/contact/',
 		'paraatlas_footer_copyright'       => '© {year} {site}. Tous droits réservés.',
 		'paraatlas_footer_meta'            => 'Parapharmacie en ligne · Maroc',
+		// Currency (display-only conversion; orders always stay in MAD).
+		'paraatlas_rate_eur'               => '0.092',
+		'paraatlas_rate_usd'               => '0.1',
 	);
 }
 
@@ -779,6 +782,65 @@ function paraatlas_customize_register( $wp_customize ) {
 			'section'     => 'paraatlas_footer',
 			'type'        => 'text',
 			'priority'    => 160,
+		)
+	);
+
+	/* ---------------------------------------------------------------
+	 * Currency section (display-only rates, 1 MAD = X)
+	 * -------------------------------------------------------------- */
+	$wp_customize->add_section(
+		'paraatlas_currency',
+		array(
+			'title'       => __( 'Devises', 'paraatlas' ),
+			'description' => __( 'Taux indicatifs utilisés pour l’affichage en EUR et USD (1 MAD = taux). Les commandes, e-mails et reçus restent en MAD.', 'paraatlas' ),
+			'panel'       => 'paraatlas_panel',
+			'priority'    => 40,
+		)
+	);
+
+	$wp_customize->add_setting(
+		'paraatlas_rate_eur',
+		array(
+			'default'           => $defaults['paraatlas_rate_eur'],
+			'sanitize_callback' => 'paraatlas_sanitize_rate',
+			'transport'         => 'refresh',
+		)
+	);
+	$wp_customize->add_control(
+		'paraatlas_rate_eur',
+		array(
+			'label'       => __( 'Taux EUR (1 MAD = ? EUR)', 'paraatlas' ),
+			'description' => __( 'Exemple : 0,092. Utilisé uniquement pour l’affichage indicatif.', 'paraatlas' ),
+			'section'     => 'paraatlas_currency',
+			'type'        => 'number',
+			'input_attrs' => array(
+				'min'  => '0.000001',
+				'step' => '0.001',
+			),
+			'priority'    => 10,
+		)
+	);
+
+	$wp_customize->add_setting(
+		'paraatlas_rate_usd',
+		array(
+			'default'           => $defaults['paraatlas_rate_usd'],
+			'sanitize_callback' => 'paraatlas_sanitize_rate',
+			'transport'         => 'refresh',
+		)
+	);
+	$wp_customize->add_control(
+		'paraatlas_rate_usd',
+		array(
+			'label'       => __( 'Taux USD (1 MAD = ? USD)', 'paraatlas' ),
+			'description' => __( 'Exemple : 0,10. Utilisé uniquement pour l’affichage indicatif.', 'paraatlas' ),
+			'section'     => 'paraatlas_currency',
+			'type'        => 'number',
+			'input_attrs' => array(
+				'min'  => '0.000001',
+				'step' => '0.001',
+			),
+			'priority'    => 20,
 		)
 	);
 }
