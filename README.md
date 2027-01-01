@@ -11,10 +11,11 @@ The theme is self-contained, has no build step, and does not modify WordPress co
 | `main` | `1.7.6` | `v1.7.6` | Baseline theme before the Customizer and UI updates. |
 | `feat/customizer-and-ui` | `1.8.0` | `v1.8.0` | Customizer controls, footer wiring, hidden archive breadcrumbs and UI polish. |
 | `feat/customizer-and-ui` | `1.9.0` | — | First-visit language/currency popup, header switchers, Arabic RTL (TranslatePress) and display-only EUR/USD prices. |
+| `feat/customizer-and-ui` | `1.10.0` | — | Order manager role, French order workflow statuses with stock handling, enriched and phone-friendly orders list. |
 
 ```bash
 git checkout main                 # baseline v1.7.6
-git checkout feat/customizer-and-ui # latest v1.9.0
+git checkout feat/customizer-and-ui # latest v1.10.0
 ```
 
 ## Key UI Features
@@ -28,6 +29,21 @@ git checkout feat/customizer-and-ui # latest v1.9.0
 - **Language & currency chooser** — a first-visit popup (Français/العربية, MAD/EUR/USD; closing keeps French + MAD) and compact header switchers on desktop and mobile. The choice is remembered in cookies/localStorage.
 - **Arabic translation & RTL** — TranslatePress (free) provides French (default) and Arabic under `/ar/` with RTL layout and the Cairo font; no real flags are used for Arabic.
 - **Display-only EUR/USD** — prices in shop, cart and checkout can be shown in EUR or USD using editable rates, while carts, orders, emails and receipts remain in MAD with a clear notice on cart/checkout.
+- **Order management for employees** — a dedicated « Gestionnaire de commandes » role limited to orders, with clear French workflow statuses, stock-aware transitions, quick actions, filters and a phone-friendly card layout.
+
+## Order Management (« Gestionnaire de commandes »)
+
+Implemented in `inc/order-manager.php`, `assets/css/admin-orders.css` and `assets/js/admin-orders.js`; no WordPress or WooCommerce core files are modified.
+
+- **Role** — `paraatlas_order_manager`, labelled « Gestionnaire de commandes », is created automatically by the theme. It can view, search and edit orders, change their status and add private notes. It has no capability to delete orders, issue refunds, or manage products, settings, plugins, users, themes, Elementor, EMCP or MCP.
+- **Admin access** — after login the employee lands directly on **Commandes**. Only the Commandes menu is shown. Direct URLs to any other admin screen return `403`, and the same applies to order trash/delete/refund actions. Bulk actions are limited to status changes.
+- **REST & AJAX** — a strict allowlist permits only order-related operations and the receipt PDF endpoint. Sensitive REST namespaces (`/wc/v3`, `/wc-admin`, `/wp/v2/users|plugins|themes|settings`, Elementor, EMCP/MCP, etc.) return `403` for authenticated employees.
+- **Workflow statuses** — the six main statuses are `Nouvelle` (`wc-pending`), `Confirmée` (`wc-processing`), `En livraison` (`wc-en-livraison`), `Livrée` (`wc-completed`), `Annulée` (`wc-cancelled`) and `Retour` (`wc-retour`). On hold and failed remain available; the refunded status is hidden from employees.
+- **Stock handling** — new cash-on-delivery orders start as `Nouvelle` (pending) without reserving stock. Stock is reduced when an order becomes `Confirmée` or `En livraison`, and restored when it becomes `Annulée` or `Retour`. WooCommerce's `_order_stock_reduced` flag keeps the helpers idempotent, so switching statuses repeatedly never double-adjusts stock.
+- **Orders list** — columns show order number/date, client, clickable phone (`tel:`), city, products with quantities, total, payment method, a coloured status pill and quick actions (next workflow status, **Modifier**, **Reçu PDF**). Status filters have matching colours.
+- **Phone-friendly list** — at `1180px` and below each order becomes a labelled card with full-width values and tappable action buttons; no horizontal page scroll is required.
+
+To create an employee, go to **Utilisateurs > Ajouter un utilisateur** and choose the role **Gestionnaire de commandes**.
 
 ## Customizer Overview
 
@@ -84,16 +100,20 @@ paraatlas/
 ├── footer.php                 # Customizer-driven compact footer
 ├── style.css                  # Theme header (version) + design system & layout
 ├── assets/
-│   ├── css/woocommerce.css    # Shop, category, product, cart, checkout styles
+│   ├── css/
+│   │   ├── woocommerce.css    # Shop, category, product, cart, checkout styles
+│   │   └── admin-orders.css   # Order manager list, status pills, phone cards
 │   └── js/
 │       ├── header.js          # Mobile menu, scroll state, cart count sync
 │       ├── shop.js            # Active category pill centering
 │       ├── preferences.js     # First-visit popup, language/currency switchers
+│       ├── admin-orders.js    # Order card labels and cancel/return confirmations
 │       └── customizer-preview.js
 ├── inc/
 │   ├── currency.php           # Display-only EUR/USD conversion, notices, Store API
 │   ├── customizer.php         # Panel, 31 settings/controls, sanitization, CSS vars
 │   ├── home-sections.php      # Home trust bar, categories split, sections
+│   ├── order-manager.php      # Order manager role, statuses, stock, admin/REST guard
 │   ├── preferences.php        # Switcher markup, popup, preference cookies
 │   └── woocommerce.php        # Shop hero, pills, archive/product hooks, receipt card
 └── woocommerce/pdf/custom/    # Custom receipt PDF template and styles
@@ -107,7 +127,7 @@ No database migration is required. To return to the previous baseline or switch 
 cd wp-content/themes/paraatlas
 
 git checkout main                  # rollback to v1.7.6 baseline
-git checkout feat/customizer-and-ui # return to v1.9.0
+git checkout feat/customizer-and-ui # return to v1.10.0
 ```
 
 If you are on `feat/customizer-and-ui` and only want to restore the files without switching branch:

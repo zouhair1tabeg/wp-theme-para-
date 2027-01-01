@@ -129,3 +129,4 @@ require_once get_stylesheet_directory() . '/inc/woocommerce.php';
 require_once get_stylesheet_directory() . '/inc/customizer.php';
 require_once get_stylesheet_directory() . '/inc/currency.php';
 require_once get_stylesheet_directory() . '/inc/preferences.php';
+require_once get_stylesheet_directory() . '/inc/order-manager.php';
