@@ -13,10 +13,12 @@ The theme is self-contained, has no build step, and does not modify WordPress co
 | `feat/customizer-and-ui` | `1.9.0` | — | First-visit language/currency popup, header switchers, Arabic RTL (TranslatePress) and display-only EUR/USD prices. |
 | `feat/customizer-and-ui` | `1.10.0` | — | Order manager role, French order workflow statuses with stock handling, enriched and phone-friendly orders list. |
 | `feat/customizer-and-ui` | `1.11.0` | — | Redesigned single order screen for the order manager role, with simplified customer/products/notes cards and hidden sensitive metaboxes. |
+| `feat/customizer-and-ui` | `1.11.1` | — | Stock is now reserved immediately when an order is placed (`Nouvelle`) and restored on `Annulée` or `Retour`, without ever reducing twice. |
+| `feat/customizer-and-ui` | `1.11.2` | — | `Nouvelle` orders only offer **Confirmer** and **Annuler**; **En livraison** appears after confirmation. |
 
 ```bash
 git checkout main                 # baseline v1.7.6
-git checkout feat/customizer-and-ui # latest v1.11.0
+git checkout feat/customizer-and-ui # latest v1.11.2
 ```
 
 ## Key UI Features
@@ -40,7 +42,7 @@ Implemented in `inc/order-manager.php`, `assets/css/admin-orders.css` and `asset
 - **Admin access** — after login the employee lands directly on **Commandes**. Only the Commandes menu is shown. Direct URLs to any other admin screen return `403`, and the same applies to order trash/delete/refund actions. Bulk actions are limited to status changes.
 - **REST & AJAX** — a strict allowlist permits only order-related operations and the receipt PDF endpoint. Sensitive REST namespaces (`/wc/v3`, `/wc-admin`, `/wp/v2/users|plugins|themes|settings`, Elementor, EMCP/MCP, etc.) return `403` for authenticated employees.
 - **Workflow statuses** — the six main statuses are `Nouvelle` (`wc-pending`), `Confirmée` (`wc-processing`), `En livraison` (`wc-en-livraison`), `Livrée` (`wc-completed`), `Annulée` (`wc-cancelled`) and `Retour` (`wc-retour`). On hold and failed remain available; the refunded status is hidden from employees.
-- **Stock handling** — new cash-on-delivery orders start as `Nouvelle` (pending) without reserving stock. Stock is reduced when an order becomes `Confirmée` or `En livraison`, and restored when it becomes `Annulée` or `Retour`. WooCommerce's `_order_stock_reduced` flag keeps the helpers idempotent, so switching statuses repeatedly never double-adjusts stock.
+- **Stock handling** — new cash-on-delivery orders start as `Nouvelle` (pending) and immediately reserve stock when placed. Stock is restored when an order becomes `Annulée` or `Retour`. WooCommerce's `_order_stock_reduced` flag and per-item `_reduced_stock` meta keep the helpers idempotent, so confirming, moving to delivery or switching statuses repeatedly never reduces stock twice.
 - **Orders list** — columns show order number/date, client, clickable phone (`tel:`), city, products with quantities, total, payment method, a coloured status pill and quick actions (next workflow status, **Modifier**, **Reçu PDF**). Status filters have matching colours.
 - **Phone-friendly list** — at `1180px` and below each order becomes a labelled card with full-width values and tappable action buttons; no horizontal page scroll is required.
 - **Single order screen** — for the order manager role the edit page uses the same visual language: a header with order number, date, status badge, large next-status buttons (including **Confirmer** for new orders) and **Reçu PDF**; a customer card with converted `+212` phone links for **Appeler**/WhatsApp; a products card with image, name, SKU, quantity, unit price and line total; and a full-width notes card with the private note form and history. Customer details are edited only after clicking **Modifier**. Custom fields, attribution, customer history, PDF document data, email sender and refunds are hidden for this role; administrators keep the standard WooCommerce metaboxes. The cards stack in one column on mobile.
@@ -129,7 +131,7 @@ No database migration is required. To return to the previous baseline or switch 
 cd wp-content/themes/paraatlas
 
 git checkout main                  # rollback to v1.7.6 baseline
-git checkout feat/customizer-and-ui # return to v1.11.0
+git checkout feat/customizer-and-ui # return to v1.11.2
 ```
 
 If you are on `feat/customizer-and-ui` and only want to restore the files without switching branch:

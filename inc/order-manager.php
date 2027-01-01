@@ -184,17 +184,50 @@ function paraatlas_filter_order_status_labels( $statuses ) {
 add_filter( 'wc_order_statuses', 'paraatlas_filter_order_status_labels', 20 );
 
 /**
- * Keep stock in sync for the custom workflow statuses.
+ * Keep stock in sync with the order workflow.
  *
- * "En livraison" should reserve stock (if not already reserved) and "Retour"
- * should restock an order. WooCommerce's stock helpers are idempotent and use
- * the order's _order_stock_reduced flag, so no double adjustments occur.
+ * Stock is reserved as soon as an order is placed ("Nouvelle" / pending), and
+ * restored when the order is cancelled ("Annulée") or returned ("Retour").
+ * WooCommerce's stock helpers are idempotent and use the _order_stock_reduced
+ * flag and per-item _reduced_stock meta, so repeated status changes until the
+ * stock is restored never reduce it twice.
  */
 function paraatlas_order_manager_stock_hooks() {
-	add_action( 'woocommerce_order_status_en-livraison', 'wc_maybe_reduce_stock_levels' );
-	add_action( 'woocommerce_order_status_retour', 'wc_maybe_increase_stock_levels' );
+	if ( function_exists( 'wc_maybe_reduce_stock_levels' ) ) {
+		// Pending means "stock reserved" in this workflow. WooCommerce's default
+		// pending handler restores stock; replace it with the reduction handler.
+		remove_action( 'woocommerce_order_status_pending', 'wc_maybe_increase_stock_levels' );
+		add_action( 'woocommerce_order_status_pending', 'wc_maybe_reduce_stock_levels' );
+		add_action( 'woocommerce_order_status_en-livraison', 'wc_maybe_reduce_stock_levels' );
+	}
+
+	if ( function_exists( 'wc_maybe_increase_stock_levels' ) ) {
+		add_action( 'woocommerce_order_status_retour', 'wc_maybe_increase_stock_levels' );
+	}
+
+	// A brand new order can be saved directly as pending without a status
+	// transition firing, so reduce once the checkout order exists (before payment).
+	add_action( 'woocommerce_checkout_order_processed', 'paraatlas_reduce_stock_for_pending_checkout_order', 20, 1 );
+	add_action( 'woocommerce_store_api_checkout_order_processed', 'paraatlas_reduce_stock_for_pending_checkout_order', 20, 1 );
 }
 add_action( 'init', 'paraatlas_order_manager_stock_hooks', 20 );
+
+/**
+ * Reserve stock for a newly placed order that is still "Nouvelle" (pending).
+ *
+ * @param int|WC_Order $order Order ID or object passed by the checkout hook.
+ */
+function paraatlas_reduce_stock_for_pending_checkout_order( $order ) {
+	if ( is_numeric( $order ) ) {
+		$order = wc_get_order( (int) $order );
+	}
+
+	if ( ! $order instanceof WC_Order || ! $order->has_status( 'pending' ) ) {
+		return;
+	}
+
+	wc_maybe_reduce_stock_levels( $order->get_id() );
+}
 
 /**
  * New cash-on-delivery orders start as "Nouvelle" until an employee confirms them.
@@ -733,9 +766,8 @@ function paraatlas_get_order_next_status_actions( $order ) {
 
 	$map = array(
 		'pending'      => array(
-			'processing'   => array( 'label' => __( 'Confirmer', 'paraatlas' ), 'class' => 'confirm' ),
-			'en-livraison' => array( 'label' => __( 'En livraison', 'paraatlas' ), 'class' => 'ship' ),
-			'cancelled'    => array( 'label' => __( 'Annuler', 'paraatlas' ), 'class' => 'cancel', 'confirm' => __( 'Annuler cette commande ? Le stock sera remis à jour si nécessaire.', 'paraatlas' ) ),
+			'processing' => array( 'label' => __( 'Confirmer', 'paraatlas' ), 'class' => 'confirm' ),
+			'cancelled'  => array( 'label' => __( 'Annuler', 'paraatlas' ), 'class' => 'cancel', 'confirm' => __( 'Annuler cette commande ? Le stock sera remis à jour si nécessaire.', 'paraatlas' ) ),
 		),
 		'on-hold'      => array(
 			'processing' => array( 'label' => __( 'Confirmer', 'paraatlas' ), 'class' => 'confirm' ),
