@@ -4,7 +4,7 @@ if ( ! defined( 'ABSPATH' ) ) exit;
 // Filter the document title: this is a receipt, not an invoice.
 add_filter( 'wpo_wcpdf_document_title', function( $title, $document ) {
 	if ( $document && is_callable( array( $document, 'get_type' ) ) && 'invoice' === $document->get_type() ) {
-		return 'Reçu de commande';
+		return __( 'Reçu de commande', 'paraatlas' );
 	}
 
 	return $title;
@@ -13,7 +13,7 @@ add_filter( 'wpo_wcpdf_document_title', function( $title, $document ) {
 // Filter the plural title for consistency.
 add_filter( 'wpo_wcpdf_document_plural_title', function( $title, $document ) {
 	if ( $document && is_callable( array( $document, 'get_type' ) ) && 'invoice' === $document->get_type() ) {
-		return 'Reçus de commande';
+		return __( 'Reçus de commande', 'paraatlas' );
 	}
 
 	return $title;

@@ -9,39 +9,39 @@
 		</td>
 		<td class="shop-info">
 			<h3><?php bloginfo('name'); ?></h3>
-			<div class="shop-address">[Adresse à compléter]</div>
-			<div class="shop-phone-number">[Téléphone à compléter]</div>
+			<div class="shop-address"><?php echo esc_html__( '[Adresse à compléter]', 'paraatlas' ); ?></div>
+			<div class="shop-phone-number"><?php echo esc_html__( '[Téléphone à compléter]', 'paraatlas' ); ?></div>
 		</td>
 	</tr>
 </table>
 
-<h1 class="document-type-label">Reçu de commande</h1>
+<h1 class="document-type-label"><?php echo esc_html__( 'Reçu de commande', 'paraatlas' ); ?></h1>
 
 <table class="order-data-addresses">
 	<tr>
 		<td class="address billing-address">
-			<h3>Facturation</h3>
+			<h3><?php echo esc_html__( 'Facturation', 'paraatlas' ); ?></h3>
 			<p><?php $this->billing_address(); ?></p>
 		</td>
 		<td class="address shipping-address">
 			<?php if ( $this->show_shipping_address() ) : ?>
-				<h3>Expédition</h3>
+				<h3><?php echo esc_html__( 'Expédition', 'paraatlas' ); ?></h3>
 				<p><?php $this->shipping_address(); ?></p>
 			<?php endif; ?>
 		</td>
 		<td class="order-data">
 			<table>
 				<tr class="order-number">
-					<th>Commande n°</th>
+					<th><?php echo esc_html__( 'Commande n°', 'paraatlas' ); ?></th>
 					<td><?php $this->order_number(); ?></td>
 				</tr>
 				<tr class="order-date">
-					<th>Date</th>
+					<th><?php echo esc_html__( 'Date', 'paraatlas' ); ?></th>
 					<td><?php echo esc_html( date_i18n( 'j F Y', $this->order->get_date_created()->getTimestamp() ) ); ?></td>
 				</tr>
 				<tr class="payment-method">
-					<th>Mode de paiement</th>
-					<td>Paiement à la livraison</td>
+					<th><?php echo esc_html__( 'Mode de paiement', 'paraatlas' ); ?></th>
+					<td><?php echo esc_html__( 'Paiement à la livraison', 'paraatlas' ); ?></td>
 				</tr>
 			</table>
 		</td>
@@ -51,9 +51,9 @@
 <table class="order-details">
 	<thead>
 		<tr>
-			<th class="product">Produit</th>
-			<th class="quantity">Quantité</th>
-			<th class="price">Prix</th>
+			<th class="product"><?php echo esc_html__( 'Produit', 'paraatlas' ); ?></th>
+			<th class="quantity"><?php echo esc_html__( 'Quantité', 'paraatlas' ); ?></th>
+			<th class="price"><?php echo esc_html__( 'Prix', 'paraatlas' ); ?></th>
 		</tr>
 	</thead>
 	<tbody>
@@ -100,7 +100,7 @@
 
 				if ( 'cart_subtotal' === $key ) {
 					$totals_with_shipping['shipping'] = array(
-						'label' => 'Livraison',
+						'label' => __( 'Livraison', 'paraatlas' ),
 						'value' => wc_price( (float) $this->order->get_shipping_total() ),
 					);
 				}

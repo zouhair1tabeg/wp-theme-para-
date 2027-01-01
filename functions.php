@@ -17,7 +17,7 @@ function paraatlas_enqueue_assets() {
 
 	wp_enqueue_style(
 		'paraatlas-fonts',
-		'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700&display=swap',
+		'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700&family=Cairo:wght@400;500;600;700&display=swap',
 		array(),
 		null
 	);
@@ -32,6 +32,14 @@ function paraatlas_enqueue_assets() {
 	wp_enqueue_script(
 		'paraatlas-header',
 		get_stylesheet_directory_uri() . '/assets/js/header.js',
+		array(),
+		$version,
+		true
+	);
+
+	wp_enqueue_script(
+		'paraatlas-preferences',
+		get_stylesheet_directory_uri() . '/assets/js/preferences.js',
 		array(),
 		$version,
 		true
@@ -119,3 +127,5 @@ add_filter( 'upload_mimes', 'paraatlas_allow_svg_mimes' );
 require_once get_stylesheet_directory() . '/inc/home-sections.php';
 require_once get_stylesheet_directory() . '/inc/woocommerce.php';
 require_once get_stylesheet_directory() . '/inc/customizer.php';
+require_once get_stylesheet_directory() . '/inc/currency.php';
+require_once get_stylesheet_directory() . '/inc/preferences.php';

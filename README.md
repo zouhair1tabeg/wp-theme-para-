@@ -1,6 +1,6 @@
 # ParaAtlas — WordPress / WooCommerce Theme
 
-Custom child theme for **Hello Elementor**, built for the **ParaAtlas** online parapharmacy in Morocco (Local WP development site). It provides a complete storefront: custom header and footer, redesigned home page, simplified shop and category archives, a redesigned cart/checkout experience, and a branded order receipt with PDF export.
+Custom child theme for **Hello Elementor**, built for the **ParaAtlas** online parapharmacy in Morocco (Local WP development site). It provides a complete storefront: custom header and footer, redesigned home page, simplified shop and category archives, a redesigned cart/checkout experience, a branded order receipt with PDF export, and a French/Arabic language and display-currency switcher.
 
 The theme is self-contained, has no build step, and does not modify WordPress core or plugin files.
 
@@ -10,10 +10,11 @@ The theme is self-contained, has no build step, and does not modify WordPress co
 | --- | --- | --- | --- |
 | `main` | `1.7.6` | `v1.7.6` | Baseline theme before the Customizer and UI updates. |
 | `feat/customizer-and-ui` | `1.8.0` | `v1.8.0` | Customizer controls, footer wiring, hidden archive breadcrumbs and UI polish. |
+| `feat/customizer-and-ui` | `1.9.0` | — | First-visit language/currency popup, header switchers, Arabic RTL (TranslatePress) and display-only EUR/USD prices. |
 
 ```bash
 git checkout main                 # baseline v1.7.6
-git checkout feat/customizer-and-ui # latest v1.8.0
+git checkout feat/customizer-and-ui # latest v1.9.0
 ```
 
 ## Key UI Features
@@ -24,16 +25,20 @@ git checkout feat/customizer-and-ui # latest v1.8.0
 - **Home categories** — categories with a thumbnail render as visual cards; categories without one render as compact specialty links.
 - **Order receipt & PDF** — a white receipt card with the ParaAtlas logo, customer and order details, product images, prices in `139,00 DH` format and dates such as `30 décembre 2026`; downloadable PDF (`recu-de-commande-{id}.pdf`) with guest access secured by the order key.
 - **Responsive & accessible header** — sticky-ready header, mobile menu toggle with `aria-expanded`, Escape/outside-click closing, and a live cart counter synced with the WooCommerce Store API.
+- **Language & currency chooser** — a first-visit popup (Français/العربية, MAD/EUR/USD; closing keeps French + MAD) and compact header switchers on desktop and mobile. The choice is remembered in cookies/localStorage.
+- **Arabic translation & RTL** — TranslatePress (free) provides French (default) and Arabic under `/ar/` with RTL layout and the Cairo font; no real flags are used for Arabic.
+- **Display-only EUR/USD** — prices in shop, cart and checkout can be shown in EUR or USD using editable rates, while carts, orders, emails and receipts remain in MAD with a clear notice on cart/checkout.
 
 ## Customizer Overview
 
-All theme settings are available in **Apparence > Personnaliser > Réglages ParaAtlas** (Appearance > Customize > ParaAtlas Settings). The panel contains **29 controls** across three sections:
+All theme settings are available in **Apparence > Personnaliser > Réglages ParaAtlas** (Appearance > Customize > ParaAtlas Settings). The panel contains **31 controls** across four sections:
 
 | Section | Controls | Settings |
 | --- | --- | --- |
 | **Couleurs** (Colors) | 7 | Primary green, accent, soft background, cream background, main background, main text, secondary text. Each color falls back to the theme default, is sanitized with `sanitize_hex_color`, and feeds the `:root` CSS custom properties. The dark green and line tint are derived automatically from the primary color. |
 | **En-tête** (Header) | 6 | Brand text (falls back to the site title), custom logo image, navigation menu, header CTA text and URL, cart icon toggle. |
 | **Pied de page** (Footer) | 16 | Description under the logo, Navigation column toggle/title/menu, Categories column toggle/title/count (1–12), Contact column toggle/title, address, phone, payment/delivery note, “Nous écrire” CTA text and URL, copyright with `{year}` / `{site}` placeholders, and the right-hand bottom note. |
+| **Devises** (Currencies) | 2 | Display-only exchange rates for EUR and USD (`1 MAD = rate`). Sanitized with `paraatlas_sanitize_rate`; defaults `0.092` and `0.1`. |
 
 Safety details:
 
@@ -55,7 +60,7 @@ Safety details:
    For an existing Local WP installation, place the repository content in `wp-content/themes/paraatlas`.
 3. Make sure the parent theme **Hello Elementor** is installed (the theme declares `Template: hello-elementor`).
 4. In **Apparence > Thèmes**, activate **ParaAtlas**.
-5. Required plugins: **WooCommerce**. Optional: **PDF Invoices & Packing Slips for WooCommerce** for the custom receipt PDF templates under `woocommerce/pdf/custom/`.
+5. Required plugins: **WooCommerce** and **TranslatePress Multilingual** (free) for the French/Arabic switcher. Optional: **PDF Invoices & Packing Slips for WooCommerce** for the custom receipt PDF templates under `woocommerce/pdf/custom/`. Arabic uses the bundled Cairo webfont; no currency plugin is required (the theme handles display-only conversion).
 6. No build step is required: styles and scripts are enqueued directly from `style.css` and `assets/`.
 
 ### Pages & endpoints used by the theme
@@ -83,10 +88,13 @@ paraatlas/
 │   └── js/
 │       ├── header.js          # Mobile menu, scroll state, cart count sync
 │       ├── shop.js            # Active category pill centering
+│       ├── preferences.js     # First-visit popup, language/currency switchers
 │       └── customizer-preview.js
 ├── inc/
-│   ├── customizer.php         # Panel, 29 settings/controls, sanitization, CSS vars
+│   ├── currency.php           # Display-only EUR/USD conversion, notices, Store API
+│   ├── customizer.php         # Panel, 31 settings/controls, sanitization, CSS vars
 │   ├── home-sections.php      # Home trust bar, categories split, sections
+│   ├── preferences.php        # Switcher markup, popup, preference cookies
 │   └── woocommerce.php        # Shop hero, pills, archive/product hooks, receipt card
 └── woocommerce/pdf/custom/    # Custom receipt PDF template and styles
 ```
@@ -99,7 +107,7 @@ No database migration is required. To return to the previous baseline or switch 
 cd wp-content/themes/paraatlas
 
 git checkout main                  # rollback to v1.7.6 baseline
-git checkout feat/customizer-and-ui # return to v1.8.0
+git checkout feat/customizer-and-ui # return to v1.9.0
 ```
 
 If you are on `feat/customizer-and-ui` and only want to restore the files without switching branch:
