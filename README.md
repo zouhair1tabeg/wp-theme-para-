@@ -1,0 +1,122 @@
+# ParaAtlas — WordPress / WooCommerce Theme
+
+Custom child theme for **Hello Elementor**, built for the **ParaAtlas** online parapharmacy in Morocco (Local WP development site). It provides a complete storefront: custom header and footer, redesigned home page, simplified shop and category archives, a redesigned cart/checkout experience, and a branded order receipt with PDF export.
+
+The theme is self-contained, has no build step, and does not modify WordPress core or plugin files.
+
+## Branches & Releases
+
+| Branch | Version | Tag | Description |
+| --- | --- | --- | --- |
+| `main` | `1.7.6` | `v1.7.6` | Baseline theme before the Customizer and UI updates. |
+| `feat/customizer-and-ui` | `1.8.0` | `v1.8.0` | Customizer controls, footer wiring, hidden archive breadcrumbs and UI polish. |
+
+```bash
+git checkout main                 # baseline v1.7.6
+git checkout feat/customizer-and-ui # latest v1.8.0
+```
+
+## Key UI Features
+
+- **Single-row category pills** — the shop and product-category filter pills stay on one line and scroll horizontally on every viewport (`flex-wrap: nowrap`, `overflow-x: auto`, `flex-shrink: 0`), with a hidden scrollbar and a green active pill. The active pill is automatically scrolled into view on load.
+- **Hidden archive breadcrumb** — the breadcrumb (`Accueil / Boutique / [Category]`) is removed from the shop and product-category archives. Product pages keep their breadcrumb.
+- **Compact footer** — four-column footer on desktop and a compact two-column layout on mobile, with address/phone placeholders (`[Adresse à compléter]`, `[Téléphone à compléter]`), payment note and a right-hand mention.
+- **Home categories** — categories with a thumbnail render as visual cards; categories without one render as compact specialty links.
+- **Order receipt & PDF** — a white receipt card with the ParaAtlas logo, customer and order details, product images, prices in `139,00 DH` format and dates such as `30 décembre 2026`; downloadable PDF (`recu-de-commande-{id}.pdf`) with guest access secured by the order key.
+- **Responsive & accessible header** — sticky-ready header, mobile menu toggle with `aria-expanded`, Escape/outside-click closing, and a live cart counter synced with the WooCommerce Store API.
+
+## Customizer Overview
+
+All theme settings are available in **Apparence > Personnaliser > Réglages ParaAtlas** (Appearance > Customize > ParaAtlas Settings). The panel contains **29 controls** across three sections:
+
+| Section | Controls | Settings |
+| --- | --- | --- |
+| **Couleurs** (Colors) | 7 | Primary green, accent, soft background, cream background, main background, main text, secondary text. Each color falls back to the theme default, is sanitized with `sanitize_hex_color`, and feeds the `:root` CSS custom properties. The dark green and line tint are derived automatically from the primary color. |
+| **En-tête** (Header) | 6 | Brand text (falls back to the site title), custom logo image, navigation menu, header CTA text and URL, cart icon toggle. |
+| **Pied de page** (Footer) | 16 | Description under the logo, Navigation column toggle/title/menu, Categories column toggle/title/count (1–12), Contact column toggle/title, address, phone, payment/delivery note, “Nous écrire” CTA text and URL, copyright with `{year}` / `{site}` placeholders, and the right-hand bottom note. |
+
+Safety details:
+
+- Every setting has a default matching the original `1.7.6` design; an empty or invalid value falls back safely.
+- Sanitization callbacks: `sanitize_hex_color`, `sanitize_text_field`, `sanitize_textarea_field`, `esc_url_raw`, `absint`, plus theme helpers `paraatlas_sanitize_checkbox`, `paraatlas_sanitize_cats_count` and `paraatlas_sanitize_menu_id`.
+- Settings use `postMessage` live preview where possible (`assets/js/customizer-preview.js`); structural changes reload the preview.
+- Address and phone keep the dashed placeholder style until real values replace the bracketed defaults.
+
+## Local WP Installation
+
+1. Open the ParaAtlas site in **Local WP** (site URL used during development: `http://wp-code.local`).
+2. Copy or clone this repository into the theme directory:
+
+   ```bash
+   cd wp-content/themes
+   git clone https://github.com/zouhair1tabeg/wp-theme-para-.git paraatlas
+   ```
+
+   For an existing Local WP installation, place the repository content in `wp-content/themes/paraatlas`.
+3. Make sure the parent theme **Hello Elementor** is installed (the theme declares `Template: hello-elementor`).
+4. In **Apparence > Thèmes**, activate **ParaAtlas**.
+5. Required plugins: **WooCommerce**. Optional: **PDF Invoices & Packing Slips for WooCommerce** for the custom receipt PDF templates under `woocommerce/pdf/custom/`.
+6. No build step is required: styles and scripts are enqueued directly from `style.css` and `assets/`.
+
+### Pages & endpoints used by the theme
+
+| Page | URL |
+| --- | --- |
+| Home | `/` |
+| Shop | `/boutique/` |
+| Category archive | `/product-category/{slug}/` |
+| Product | `/product/{slug}/` |
+| Cart | `/panier/` |
+| Checkout | `/commande/` |
+| My account | `/mon-compte/` |
+
+## Repository Structure
+
+```
+paraatlas/
+├── functions.php              # Asset enqueue, currency/price filters, includes
+├── header.php                 # Custom header, navigation, mobile menu, cart
+├── footer.php                 # Customizer-driven compact footer
+├── style.css                  # Theme header (version) + design system & layout
+├── assets/
+│   ├── css/woocommerce.css    # Shop, category, product, cart, checkout styles
+│   └── js/
+│       ├── header.js          # Mobile menu, scroll state, cart count sync
+│       ├── shop.js            # Active category pill centering
+│       └── customizer-preview.js
+├── inc/
+│   ├── customizer.php         # Panel, 29 settings/controls, sanitization, CSS vars
+│   ├── home-sections.php      # Home trust bar, categories split, sections
+│   └── woocommerce.php        # Shop hero, pills, archive/product hooks, receipt card
+└── woocommerce/pdf/custom/    # Custom receipt PDF template and styles
+```
+
+## Rollback
+
+No database migration is required. To return to the previous baseline or switch between versions:
+
+```bash
+cd wp-content/themes/paraatlas
+
+git checkout main                  # rollback to v1.7.6 baseline
+git checkout feat/customizer-and-ui # return to v1.8.0
+```
+
+If you are on `feat/customizer-and-ui` and only want to restore the files without switching branch:
+
+```bash
+git checkout main -- .
+```
+
+Customizer values are stored in WordPress theme mods. To reset a single value from WP-CLI:
+
+```bash
+wp theme mod remove paraatlas_color_primary
+```
+
+## Development Notes
+
+- Edit only files under `wp-content/themes/paraatlas`.
+- Do not commit WordPress core, plugins, uploads, databases, archives or logs — `.gitignore` excludes them.
+- Keep the theme version in `style.css` (`Version:`) in sync with release tags.
+- After changes, run `php -l` on modified PHP files, `node --check` on modified JS files, and check `wp-content/debug.log`.
