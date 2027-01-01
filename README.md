@@ -12,10 +12,11 @@ The theme is self-contained, has no build step, and does not modify WordPress co
 | `feat/customizer-and-ui` | `1.8.0` | `v1.8.0` | Customizer controls, footer wiring, hidden archive breadcrumbs and UI polish. |
 | `feat/customizer-and-ui` | `1.9.0` | — | First-visit language/currency popup, header switchers, Arabic RTL (TranslatePress) and display-only EUR/USD prices. |
 | `feat/customizer-and-ui` | `1.10.0` | — | Order manager role, French order workflow statuses with stock handling, enriched and phone-friendly orders list. |
+| `feat/customizer-and-ui` | `1.11.0` | — | Redesigned single order screen for the order manager role, with simplified customer/products/notes cards and hidden sensitive metaboxes. |
 
 ```bash
 git checkout main                 # baseline v1.7.6
-git checkout feat/customizer-and-ui # latest v1.10.0
+git checkout feat/customizer-and-ui # latest v1.11.0
 ```
 
 ## Key UI Features
@@ -42,6 +43,7 @@ Implemented in `inc/order-manager.php`, `assets/css/admin-orders.css` and `asset
 - **Stock handling** — new cash-on-delivery orders start as `Nouvelle` (pending) without reserving stock. Stock is reduced when an order becomes `Confirmée` or `En livraison`, and restored when it becomes `Annulée` or `Retour`. WooCommerce's `_order_stock_reduced` flag keeps the helpers idempotent, so switching statuses repeatedly never double-adjusts stock.
 - **Orders list** — columns show order number/date, client, clickable phone (`tel:`), city, products with quantities, total, payment method, a coloured status pill and quick actions (next workflow status, **Modifier**, **Reçu PDF**). Status filters have matching colours.
 - **Phone-friendly list** — at `1180px` and below each order becomes a labelled card with full-width values and tappable action buttons; no horizontal page scroll is required.
+- **Single order screen** — for the order manager role the edit page uses the same visual language: a header with order number, date, status badge, large next-status buttons (including **Confirmer** for new orders) and **Reçu PDF**; a customer card with converted `+212` phone links for **Appeler**/WhatsApp; a products card with image, name, SKU, quantity, unit price and line total; and a full-width notes card with the private note form and history. Customer details are edited only after clicking **Modifier**. Custom fields, attribution, customer history, PDF document data, email sender and refunds are hidden for this role; administrators keep the standard WooCommerce metaboxes. The cards stack in one column on mobile.
 
 To create an employee, go to **Utilisateurs > Ajouter un utilisateur** and choose the role **Gestionnaire de commandes**.
 
@@ -102,12 +104,12 @@ paraatlas/
 ├── assets/
 │   ├── css/
 │   │   ├── woocommerce.css    # Shop, category, product, cart, checkout styles
-│   │   └── admin-orders.css   # Order manager list, status pills, phone cards
+│   │   └── admin-orders.css   # Order manager list, status pills, phone cards, single order screen
 │   └── js/
 │       ├── header.js          # Mobile menu, scroll state, cart count sync
 │       ├── shop.js            # Active category pill centering
 │       ├── preferences.js     # First-visit popup, language/currency switchers
-│       ├── admin-orders.js    # Order card labels and cancel/return confirmations
+│       ├── admin-orders.js    # Order card labels, customer edit toggle, cancel/return confirmations
 │       └── customizer-preview.js
 ├── inc/
 │   ├── currency.php           # Display-only EUR/USD conversion, notices, Store API
@@ -127,7 +129,7 @@ No database migration is required. To return to the previous baseline or switch 
 cd wp-content/themes/paraatlas
 
 git checkout main                  # rollback to v1.7.6 baseline
-git checkout feat/customizer-and-ui # return to v1.10.0
+git checkout feat/customizer-and-ui # return to v1.11.0
 ```
 
 If you are on `feat/customizer-and-ui` and only want to restore the files without switching branch:

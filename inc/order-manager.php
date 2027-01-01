@@ -546,6 +546,13 @@ add_filter( 'woocommerce_order_actions', 'paraatlas_order_manager_order_actions'
 function paraatlas_order_manager_admin_body_class( $classes ) {
 	if ( paraatlas_is_order_manager() ) {
 		$classes .= ' paraatlas-order-manager';
+
+		$page   = isset( $_GET['page'] ) ? sanitize_text_field( wp_unslash( $_GET['page'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+		$action = isset( $_GET['action'] ) ? sanitize_text_field( wp_unslash( $_GET['action'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+
+		if ( 'wc-orders' === $page && 'edit' === $action ) {
+			$classes .= ' paraatlas-order-edit';
+		}
 	}
 
 	return $classes;
@@ -838,6 +845,463 @@ function paraatlas_render_order_quick_actions( $order ) {
 
 	echo '</div>';
 }
+
+/**
+ * Build display/dial/WhatsApp values for a customer phone number.
+ *
+ * Local Moroccan 06/07 numbers are converted to the +212 international format.
+ *
+ * @param string $phone Raw phone number.
+ * @return array{display:string,dial:string,whatsapp:string}
+ */
+function paraatlas_order_phone_data( $phone ) {
+	$raw    = trim( (string) $phone );
+	$digits = preg_replace( '/\D+/', '', $raw );
+	$data   = array(
+		'display'  => $raw,
+		'dial'     => '',
+		'whatsapp' => '',
+	);
+
+	if ( '' === $digits ) {
+		return $data;
+	}
+
+	if ( preg_match( '/^0[67]\d{7,8}$/', $digits ) ) {
+		$dial = '+212' . substr( $digits, 1 );
+	} elseif ( preg_match( '/^212[67]\d{7,8}$/', $digits ) ) {
+		$dial = '+' . $digits;
+	} elseif ( preg_match( '/^[67]\d{7,8}$/', $digits ) ) {
+		$dial = '+212' . $digits;
+	} elseif ( 0 === strpos( $raw, '+' ) ) {
+		$dial = '+' . $digits;
+	} else {
+		$dial = $raw;
+	}
+
+	$data['dial']     = $dial;
+	$data['whatsapp'] = ltrim( $dial, '+' );
+
+	if ( preg_match( '/^\+212(\d)(\d{2})(\d{2})(\d{2})(\d{2})$/', $dial, $matches ) ) {
+		$data['display'] = '+212 ' . $matches[1] . ' ' . $matches[2] . ' ' . $matches[3] . ' ' . $matches[4] . ' ' . $matches[5];
+	} elseif ( 0 === strpos( $dial, '+212' ) && strlen( $dial ) > 4 ) {
+		$data['display'] = '+212 ' . substr( $dial, 4 );
+	}
+
+	return $data;
+}
+
+/**
+ * Build human-readable address lines for an order.
+ *
+ * @param WC_Order $order         Order.
+ * @param string   $type          Billing or shipping.
+ * @param bool     $include_name  Whether to start with the recipient name.
+ * @return string[]
+ */
+function paraatlas_order_address_lines( $order, $type = 'billing', $include_name = false ) {
+	$get = function ( $field ) use ( $order, $type ) {
+		$method = 'get_' . $type . '_' . $field;
+		return method_exists( $order, $method ) ? trim( (string) $order->$method() ) : '';
+	};
+
+	$lines = array();
+
+	if ( $include_name ) {
+		$name = trim( $get( 'first_name' ) . ' ' . $get( 'last_name' ) );
+		if ( '' !== $name ) {
+			$lines[] = $name;
+		}
+	}
+
+	foreach ( array( 'company', 'address_1', 'address_2' ) as $field ) {
+		$value = $get( $field );
+		if ( '' !== $value ) {
+			$lines[] = $value;
+		}
+	}
+
+	$city_line = trim( $get( 'postcode' ) . ' ' . $get( 'city' ) );
+	if ( '' !== $city_line ) {
+		$lines[] = $city_line;
+	}
+
+	$country = $get( 'country' );
+	$state   = $get( 'state' );
+	$region  = '';
+
+	if ( '' !== $state ) {
+		$states = WC()->countries->get_states( $country );
+		if ( is_array( $states ) ) {
+			$state_key = strtolower( $state );
+			if ( isset( $states[ $state ] ) ) {
+				$region = $states[ $state ];
+			} elseif ( isset( $states[ $state_key ] ) ) {
+				$region = $states[ $state_key ];
+			} else {
+				$region = $state;
+			}
+		} else {
+			$region = $state;
+		}
+	}
+
+	$country_name = '';
+	if ( '' !== $country ) {
+		$countries    = WC()->countries->get_countries();
+		$country_name = isset( $countries[ $country ] ) ? $countries[ $country ] : $country;
+	}
+
+	$region_line = implode( ', ', array_filter( array( $region, $country_name ) ) );
+	if ( '' !== $region_line ) {
+		$lines[] = $region_line;
+	}
+
+	return $lines;
+}
+
+/**
+ * Whether the shipping address differs from the billing address.
+ *
+ * @param WC_Order $order Order.
+ * @return bool
+ */
+function paraatlas_order_addresses_differ( $order ) {
+	foreach ( array( 'first_name', 'last_name', 'company', 'address_1', 'address_2', 'city', 'postcode', 'state', 'country' ) as $field ) {
+		$billing  = 'get_billing_' . $field;
+		$shipping = 'get_shipping_' . $field;
+
+		if ( method_exists( $order, $billing ) && method_exists( $order, $shipping ) && trim( (string) $order->$billing() ) !== trim( (string) $order->$shipping() ) ) {
+			return true;
+		}
+	}
+
+	return false;
+}
+
+/**
+ * Render one customer edit field for the order edit screen.
+ *
+ * @param WC_Order $order      Order.
+ * @param string   $type       Billing or shipping.
+ * @param string   $key        Field key.
+ * @param string   $label      Field label.
+ * @param string   $input_type HTML input type.
+ */
+function paraatlas_render_order_edit_field( $order, $type, $key, $label, $input_type = 'text' ) {
+	$method = 'get_' . $type . '_' . $key;
+	$value  = method_exists( $order, $method ) ? (string) $order->$method() : '';
+	$id     = 'pa-' . $type . '-' . $key;
+	$name   = '_' . $type . '_' . $key;
+
+	printf(
+		'<p class="pa-field pa-field-%6$s"><label for="%1$s">%2$s</label><input type="%3$s" id="%1$s" name="%4$s" value="%5$s" class="regular-text" /></p>',
+		esc_attr( $id ),
+		esc_html( $label ),
+		esc_attr( $input_type ),
+		esc_attr( $name ),
+		esc_attr( $value ),
+		esc_attr( $key )
+	);
+}
+
+/**
+ * Render the custom one-page order edit screen for order managers.
+ *
+ * The standard WooCommerce order metaboxes are removed for this role; order
+ * notes remain rendered by WooCommerce right below these cards.
+ *
+ * @param WC_Order $order Order.
+ */
+function paraatlas_render_order_manager_edit_screen( $order ) {
+	if ( ! paraatlas_is_order_manager() || ! $order instanceof WC_Order ) {
+		return;
+	}
+
+	$order_id     = $order->get_id();
+	$status       = $order->get_status( 'edit' );
+	$status_label = paraatlas_order_status_display_label( $order );
+	$actions      = paraatlas_get_order_next_status_actions( $order );
+	$pdf_url      = paraatlas_get_order_receipt_pdf_url( $order );
+	$date_created = $order->get_date_created();
+	$date_text    = $date_created ? wp_date( 'j F Y', $date_created->getTimestamp() ) : '—';
+
+	$name = trim( $order->get_billing_first_name() . ' ' . $order->get_billing_last_name() );
+	if ( '' === $name ) {
+		$name = trim( $order->get_shipping_first_name() . ' ' . $order->get_shipping_last_name() );
+	}
+	if ( '' === $name ) {
+		$name = trim( (string) $order->get_billing_company() );
+	}
+	if ( '' === $name && $order->get_customer_id() ) {
+		$user = get_userdata( $order->get_customer_id() );
+		if ( $user ) {
+			$name = $user->display_name;
+		}
+	}
+	if ( '' === $name ) {
+		$name = __( 'Client invité', 'paraatlas' );
+	}
+
+	$phone_raw = trim( (string) $order->get_billing_phone() );
+	if ( '' === $phone_raw ) {
+		$phone_raw = trim( (string) $order->get_shipping_phone() );
+	}
+	$phone  = paraatlas_order_phone_data( $phone_raw );
+	$email  = trim( (string) $order->get_billing_email() );
+	$billing_lines  = paraatlas_order_address_lines( $order, 'billing' );
+	$shipping_lines = paraatlas_order_address_lines( $order, 'shipping', true );
+	$has_shipping   = paraatlas_order_addresses_differ( $order ) && ! empty( $shipping_lines );
+
+	$date_local = $date_created ? $date_created->getOffsetTimestamp() : time();
+	$products   = $order->get_items( 'line_item' );
+	?>
+	<div class="pa-order-screen">
+		<div class="pa-order-top">
+			<div class="pa-order-top-main">
+				<a class="pa-back-link" href="<?php echo esc_url( admin_url( 'admin.php?page=wc-orders' ) ); ?>">&larr; <?php esc_html_e( 'Commandes', 'paraatlas' ); ?></a>
+				<div class="pa-order-title-row">
+					<h1 class="pa-order-title"><?php esc_html_e( 'Commande', 'paraatlas' ); ?> <span>#<?php echo esc_html( $order_id ); ?></span></h1>
+					<mark class="order-status status-<?php echo esc_attr( sanitize_html_class( $status ) ); ?> pa-status-pill"><span><?php echo esc_html( $status_label ); ?></span></mark>
+				</div>
+				<div class="pa-order-meta">
+					<span class="pa-order-date"><?php echo esc_html( $date_text ); ?></span>
+					<span class="pa-order-total"><?php echo wp_kses_post( $order->get_formatted_order_total() ); ?></span>
+					<?php if ( $order->get_payment_method_title() ) : ?>
+						<span class="pa-order-payment"><?php echo esc_html( $order->get_payment_method_title() ); ?></span>
+					<?php endif; ?>
+				</div>
+			</div>
+			<div class="pa-order-top-actions">
+				<?php foreach ( $actions as $new_status => $action ) : ?>
+					<?php
+					$url = wp_nonce_url(
+						admin_url(
+							add_query_arg(
+								array(
+									'action'   => 'woocommerce_mark_order_status',
+									'status'   => $new_status,
+									'order_id' => $order_id,
+								),
+								'admin-ajax.php'
+							)
+						),
+						'woocommerce-mark-order-status'
+					);
+					$confirm = isset( $action['confirm'] ) ? ' data-confirm="' . esc_attr( $action['confirm'] ) . '"' : '';
+					?>
+					<a class="pa-order-action-btn pa-quick-btn pa-status-<?php echo esc_attr( sanitize_html_class( $new_status ) ); ?>" href="<?php echo esc_url( $url ); ?>"<?php echo $confirm; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>><?php echo esc_html( $action['label'] ); ?></a>
+				<?php endforeach; ?>
+				<?php if ( '' !== $pdf_url ) : ?>
+					<a class="pa-order-action-btn pa-order-pdf-btn" href="<?php echo esc_url( $pdf_url ); ?>" target="_blank" rel="noopener"><?php esc_html_e( 'Reçu PDF', 'paraatlas' ); ?></a>
+				<?php endif; ?>
+			</div>
+		</div>
+
+		<div class="pa-order-grid">
+			<section class="pa-card pa-customer-card">
+				<div class="pa-card-head">
+					<h2><?php esc_html_e( 'Client', 'paraatlas' ); ?></h2>
+					<button type="button" class="button pa-edit-customer-btn" aria-expanded="false" aria-controls="pa-customer-edit"><?php esc_html_e( 'Modifier', 'paraatlas' ); ?></button>
+				</div>
+
+				<div class="pa-customer-view">
+					<div class="pa-customer-name"><?php echo esc_html( $name ); ?></div>
+
+					<div class="pa-customer-phone-row">
+						<?php if ( '' !== $phone['display'] ) : ?>
+							<span class="pa-customer-phone"><?php echo esc_html( $phone['display'] ); ?></span>
+							<span class="pa-phone-actions">
+								<a class="pa-phone-btn pa-call-btn" href="<?php echo esc_url( 'tel:' . $phone['dial'] ); ?>"><?php esc_html_e( 'Appeler', 'paraatlas' ); ?></a>
+								<a class="pa-phone-btn pa-whatsapp-btn" href="<?php echo esc_url( 'https://wa.me/' . $phone['whatsapp'] ); ?>" target="_blank" rel="noopener"><?php esc_html_e( 'WhatsApp', 'paraatlas' ); ?></a>
+							</span>
+						<?php else : ?>
+							<span class="pa-muted"><?php esc_html_e( 'Téléphone non renseigné', 'paraatlas' ); ?></span>
+						<?php endif; ?>
+					</div>
+
+					<?php if ( '' !== $email ) : ?>
+						<div class="pa-customer-email"><a href="mailto:<?php echo esc_attr( $email ); ?>"><?php echo esc_html( $email ); ?></a></div>
+					<?php endif; ?>
+
+					<div class="pa-customer-address">
+						<span class="pa-card-label"><?php esc_html_e( 'Adresse', 'paraatlas' ); ?></span>
+						<address>
+							<?php if ( ! empty( $billing_lines ) ) : ?>
+								<?php foreach ( $billing_lines as $line ) : ?>
+									<span><?php echo esc_html( $line ); ?></span>
+								<?php endforeach; ?>
+							<?php else : ?>
+								<span><?php esc_html_e( 'Adresse non renseignée', 'paraatlas' ); ?></span>
+							<?php endif; ?>
+						</address>
+					</div>
+
+					<?php if ( $has_shipping ) : ?>
+						<div class="pa-customer-address pa-shipping-address">
+							<span class="pa-card-label"><?php esc_html_e( 'Adresse de livraison', 'paraatlas' ); ?></span>
+							<address>
+								<?php foreach ( $shipping_lines as $line ) : ?>
+									<span><?php echo esc_html( $line ); ?></span>
+								<?php endforeach; ?>
+							</address>
+						</div>
+					<?php endif; ?>
+				</div>
+
+				<div class="pa-customer-edit" id="pa-customer-edit" hidden>
+					<h3><?php esc_html_e( 'Modifier les informations client', 'paraatlas' ); ?></h3>
+					<div class="pa-edit-grid">
+						<fieldset class="pa-edit-address">
+							<legend><?php esc_html_e( 'Facturation', 'paraatlas' ); ?></legend>
+							<?php
+							paraatlas_render_order_edit_field( $order, 'billing', 'first_name', __( 'Prénom', 'paraatlas' ) );
+							paraatlas_render_order_edit_field( $order, 'billing', 'last_name', __( 'Nom', 'paraatlas' ) );
+							paraatlas_render_order_edit_field( $order, 'billing', 'phone', __( 'Téléphone', 'paraatlas' ), 'tel' );
+							paraatlas_render_order_edit_field( $order, 'billing', 'email', __( 'E-mail', 'paraatlas' ), 'email' );
+							paraatlas_render_order_edit_field( $order, 'billing', 'company', __( 'Société', 'paraatlas' ) );
+							paraatlas_render_order_edit_field( $order, 'billing', 'address_1', __( 'Adresse', 'paraatlas' ) );
+							paraatlas_render_order_edit_field( $order, 'billing', 'address_2', __( 'Complément d’adresse', 'paraatlas' ) );
+							paraatlas_render_order_edit_field( $order, 'billing', 'postcode', __( 'Code postal', 'paraatlas' ) );
+							paraatlas_render_order_edit_field( $order, 'billing', 'city', __( 'Ville', 'paraatlas' ) );
+							?>
+							<input type="hidden" name="_billing_country" value="<?php echo esc_attr( $order->get_billing_country() ); ?>" />
+							<input type="hidden" name="_billing_state" value="<?php echo esc_attr( $order->get_billing_state() ); ?>" />
+						</fieldset>
+
+						<fieldset class="pa-edit-address">
+							<legend><?php esc_html_e( 'Livraison', 'paraatlas' ); ?></legend>
+							<?php
+							paraatlas_render_order_edit_field( $order, 'shipping', 'first_name', __( 'Prénom', 'paraatlas' ) );
+							paraatlas_render_order_edit_field( $order, 'shipping', 'last_name', __( 'Nom', 'paraatlas' ) );
+							paraatlas_render_order_edit_field( $order, 'shipping', 'phone', __( 'Téléphone', 'paraatlas' ), 'tel' );
+							paraatlas_render_order_edit_field( $order, 'shipping', 'company', __( 'Société', 'paraatlas' ) );
+							paraatlas_render_order_edit_field( $order, 'shipping', 'address_1', __( 'Adresse', 'paraatlas' ) );
+							paraatlas_render_order_edit_field( $order, 'shipping', 'address_2', __( 'Complément d’adresse', 'paraatlas' ) );
+							paraatlas_render_order_edit_field( $order, 'shipping', 'postcode', __( 'Code postal', 'paraatlas' ) );
+							paraatlas_render_order_edit_field( $order, 'shipping', 'city', __( 'Ville', 'paraatlas' ) );
+							?>
+							<input type="hidden" name="_shipping_country" value="<?php echo esc_attr( $order->get_shipping_country() ); ?>" />
+							<input type="hidden" name="_shipping_state" value="<?php echo esc_attr( $order->get_shipping_state() ); ?>" />
+						</fieldset>
+					</div>
+					<div class="pa-edit-actions">
+						<button type="submit" class="button button-primary" name="save" value="Update"><?php esc_html_e( 'Enregistrer les modifications', 'paraatlas' ); ?></button>
+						<button type="button" class="button pa-cancel-edit-customer"><?php esc_html_e( 'Annuler', 'paraatlas' ); ?></button>
+					</div>
+				</div>
+			</section>
+
+			<section class="pa-card pa-products-card">
+				<div class="pa-card-head">
+					<h2><?php esc_html_e( 'Produits', 'paraatlas' ); ?></h2>
+					<span class="pa-product-count">
+						<?php
+						/* translators: %d: number of ordered items */
+						echo esc_html( sprintf( _n( '%d article', '%d articles', $order->get_item_count(), 'paraatlas' ), $order->get_item_count() ) );
+						?>
+					</span>
+				</div>
+
+				<?php if ( empty( $products ) ) : ?>
+					<p class="pa-muted"><?php esc_html_e( 'Aucun produit dans cette commande.', 'paraatlas' ); ?></p>
+				<?php else : ?>
+					<div class="pa-product-list">
+						<?php foreach ( $products as $item ) : ?>
+							<?php
+							$product = $item->get_product();
+							$sku     = $product ? (string) $product->get_sku() : '';
+							if ( '' === $sku && $product && $product->get_parent_id() ) {
+								$parent = wc_get_product( $product->get_parent_id() );
+								$sku    = $parent ? (string) $parent->get_sku() : '';
+							}
+							$quantity  = max( 1, (int) $item->get_quantity() );
+							$unit_cost = (float) $item->get_subtotal() / $quantity;
+							$image     = $product
+								? $product->get_image( 'woocommerce_gallery_thumbnail', array( 'class' => 'pa-product-thumb', 'loading' => 'lazy' ) )
+								: wc_placeholder_img( 'woocommerce_gallery_thumbnail', array( 'class' => 'pa-product-thumb' ) );
+							?>
+							<div class="pa-product-row">
+								<div class="pa-product-media"><?php echo wp_kses_post( $image ); ?></div>
+								<div class="pa-product-main">
+									<div class="pa-product-name"><?php echo esc_html( $item->get_name() ); ?></div>
+									<div class="pa-product-sku"><?php echo '' !== $sku ? esc_html( sprintf( __( 'SKU : %s', 'paraatlas' ), $sku ) ) : '&mdash;'; ?></div>
+								</div>
+								<div class="pa-product-qty"><span class="pa-label"><?php esc_html_e( 'Qté', 'paraatlas' ); ?></span><span class="pa-value">&times;<?php echo esc_html( number_format_i18n( $quantity ) ); ?></span></div>
+								<div class="pa-product-unit"><span class="pa-label"><?php esc_html_e( 'Prix unitaire', 'paraatlas' ); ?></span><span class="pa-value"><?php echo wp_kses_post( wc_price( $unit_cost, array( 'currency' => $order->get_currency() ) ) ); ?></span></div>
+								<div class="pa-product-line-total"><span class="pa-label"><?php esc_html_e( 'Total', 'paraatlas' ); ?></span><span class="pa-value"><?php echo wp_kses_post( wc_price( (float) $item->get_total(), array( 'currency' => $order->get_currency() ) ) ); ?></span></div>
+							</div>
+						<?php endforeach; ?>
+					</div>
+
+					<div class="pa-order-summary">
+						<div class="pa-summary-row"><span><?php esc_html_e( 'Sous-total', 'paraatlas' ); ?></span><span><?php echo wp_kses_post( wc_price( (float) $order->get_subtotal(), array( 'currency' => $order->get_currency() ) ) ); ?></span></div>
+						<?php if ( (float) $order->get_shipping_total() > 0 ) : ?>
+							<div class="pa-summary-row"><span><?php esc_html_e( 'Livraison', 'paraatlas' ); ?></span><span><?php echo wp_kses_post( wc_price( (float) $order->get_shipping_total(), array( 'currency' => $order->get_currency() ) ) ); ?></span></div>
+						<?php endif; ?>
+						<?php if ( (float) $order->get_discount_total() > 0 ) : ?>
+							<div class="pa-summary-row"><span><?php esc_html_e( 'Remise', 'paraatlas' ); ?></span><span>&minus;<?php echo wp_kses_post( wc_price( (float) $order->get_discount_total(), array( 'currency' => $order->get_currency() ) ) ); ?></span></div>
+						<?php endif; ?>
+						<div class="pa-summary-row pa-summary-total"><span><?php esc_html_e( 'Total de la commande', 'paraatlas' ); ?></span><span><?php echo wp_kses_post( wc_price( (float) $order->get_total(), array( 'currency' => $order->get_currency() ) ) ); ?></span></div>
+					</div>
+				<?php endif; ?>
+			</section>
+		</div>
+
+		<input type="hidden" name="order_status" value="<?php echo esc_attr( 'wc-' . $status ); ?>" />
+		<input type="hidden" name="_payment_method" value="<?php echo esc_attr( $order->get_payment_method() ); ?>" />
+		<input type="hidden" name="customer_user" value="<?php echo esc_attr( $order->get_customer_id() ); ?>" />
+		<input type="hidden" name="order_date" value="<?php echo esc_attr( date_i18n( 'Y-m-d', $date_local ) ); ?>" />
+		<input type="hidden" name="order_date_hour" value="<?php echo esc_attr( date_i18n( 'H', $date_local ) ); ?>" />
+		<input type="hidden" name="order_date_minute" value="<?php echo esc_attr( date_i18n( 'i', $date_local ) ); ?>" />
+		<input type="hidden" name="order_date_second" value="<?php echo esc_attr( date_i18n( 's', $date_local ) ); ?>" />
+	</div>
+	<?php
+}
+add_action( 'order_edit_form_top', 'paraatlas_render_order_manager_edit_screen' );
+
+/**
+ * Keep only the order notes metabox for order managers on the single order screen.
+ *
+ * The custom header/customer/product cards replace all other WooCommerce and
+ * plugin metaboxes for this role. Administrators are unaffected.
+ *
+ * @param string        $screen_id Screen ID.
+ * @param WC_Order|null $order     Order being edited.
+ */
+function paraatlas_order_manager_strip_edit_meta_boxes( $screen_id, $order = null ) {
+	if ( ! paraatlas_is_order_manager() || ! is_string( $screen_id ) || '' === $screen_id ) {
+		return;
+	}
+
+	global $wp_meta_boxes;
+
+	if ( empty( $wp_meta_boxes[ $screen_id ] ) || ! is_array( $wp_meta_boxes[ $screen_id ] ) ) {
+		return;
+	}
+
+	foreach ( $wp_meta_boxes[ $screen_id ] as $context => $priorities ) {
+		foreach ( $priorities as $priority => $boxes ) {
+			foreach ( array_keys( $boxes ) as $box_id ) {
+				if ( 'woocommerce-order-notes' !== $box_id ) {
+					unset( $wp_meta_boxes[ $screen_id ][ $context ][ $priority ][ $box_id ] );
+				}
+			}
+		}
+	}
+}
+add_action( 'add_meta_boxes', 'paraatlas_order_manager_strip_edit_meta_boxes', 9999, 2 );
+
+/**
+ * Strip metaboxes after screen-specific meta boxes were registered.
+ *
+ * @param WC_Order|null $order Order object (the order-edit hook passes only the order).
+ */
+function paraatlas_order_manager_strip_edit_meta_boxes_screen( $order = null ) {
+	$screen_id = function_exists( 'wc_get_page_screen_id' ) ? wc_get_page_screen_id( 'shop-order' ) : 'woocommerce_page_wc-orders';
+	paraatlas_order_manager_strip_edit_meta_boxes( $screen_id, $order );
+}
+add_action( 'add_meta_boxes_woocommerce_page_wc-orders', 'paraatlas_order_manager_strip_edit_meta_boxes_screen', 9999, 1 );
 
 /**
  * Customize the bulk actions for order managers: status changes only, never delete/trash.

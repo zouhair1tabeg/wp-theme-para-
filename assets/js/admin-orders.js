@@ -44,6 +44,39 @@
 		} );
 	}
 
+	function bindCustomerEditor() {
+		var toggle = document.querySelector( '.pa-edit-customer-btn' );
+		var panel = document.getElementById( 'pa-customer-edit' );
+		if ( ! toggle || ! panel ) {
+			return;
+		}
+
+		var cancel = panel.querySelector( '.pa-cancel-edit-customer' );
+
+		function setOpen( open ) {
+			panel.hidden = ! open;
+			toggle.setAttribute( 'aria-expanded', open ? 'true' : 'false' );
+			toggle.textContent = open ? 'Fermer' : 'Modifier';
+			if ( open ) {
+				var firstField = panel.querySelector( 'input:not([type="hidden"])' );
+				if ( firstField ) {
+					firstField.focus();
+				}
+			}
+		}
+
+		toggle.addEventListener( 'click', function () {
+			setOpen( panel.hidden );
+		} );
+
+		if ( cancel ) {
+			cancel.addEventListener( 'click', function () {
+				setOpen( false );
+				toggle.focus();
+			} );
+		}
+	}
+
 	function bindConfirmations() {
 		document.addEventListener( 'click', function ( event ) {
 			var link = event.target.closest( '.pa-quick-btn[data-confirm]' );
@@ -61,10 +94,12 @@
 	if ( document.readyState === 'loading' ) {
 		document.addEventListener( 'DOMContentLoaded', function () {
 			addColumnLabels();
+			bindCustomerEditor();
 			bindConfirmations();
 		} );
 	} else {
 		addColumnLabels();
+		bindCustomerEditor();
 		bindConfirmations();
 	}
 } )();
