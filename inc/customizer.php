@@ -69,6 +69,80 @@ function paraatlas_mod( $key ) {
 }
 
 /**
+ * Sanitize a checkbox value to 1 or 0.
+ *
+ * @param mixed $value Raw value.
+ * @return int
+ */
+function paraatlas_sanitize_checkbox( $value ) {
+	return ( ! empty( $value ) && 'false' !== $value && '0' !== (string) $value ) ? 1 : 0;
+}
+
+/**
+ * Sanitize the number of footer categories (clamped to 1–12).
+ *
+ * @param mixed $value Raw value.
+ * @return int
+ */
+function paraatlas_sanitize_cats_count( $value ) {
+	$count = (int) $value;
+
+	if ( $count < 1 ) {
+		return 6;
+	}
+
+	return min( 12, $count );
+}
+
+/**
+ * Whether a footer value is still the bracketed placeholder.
+ *
+ * @param string $value Raw value.
+ * @return bool
+ */
+function paraatlas_is_placeholder_value( $value ) {
+	$value = trim( (string) $value );
+
+	return '' === $value || false !== strpos( $value, '[' );
+}
+
+/**
+ * Normalize a hex color to a [r, g, b] array, or null when invalid.
+ *
+ * @param string $hex Hex color (3 or 6 digits, with or without #).
+ * @return int[]|null
+ */
+function paraatlas_hex_to_rgb( $hex ) {
+	$hex = ltrim( trim( (string) $hex ), '#' );
+
+	if ( 3 === strlen( $hex ) ) {
+		$hex = $hex[0] . $hex[0] . $hex[1] . $hex[1] . $hex[2] . $hex[2];
+	}
+
+	if ( 6 !== strlen( $hex ) || ! ctype_xdigit( $hex ) ) {
+		return null;
+	}
+
+	return array(
+		hexdec( substr( $hex, 0, 2 ) ),
+		hexdec( substr( $hex, 2, 2 ) ),
+		hexdec( substr( $hex, 4, 2 ) ),
+	);
+}
+
+/**
+ * Build a hex color from RGB channels.
+ *
+ * @param int $r Red (0–255).
+ * @param int $g Green (0–255).
+ * @param int $b Blue (0–255).
+ * @return string
+ */
+function paraatlas_rgb_to_hex( $r, $g, $b ) {
+	return sprintf( '#%02x%02x%02x', max( 0, min( 255, (int) $r ) ), max( 0, min( 255, (int) $g ) ), max( 0, min( 255, (int) $b ) ) );
+}
+
+/**
  * Brand text used in the header and footer (falls back to the site title).
  *
  * @return string
@@ -138,13 +212,19 @@ function paraatlas_get_customizer_css() {
 		$vars[ $var ] = $value ? strtolower( $value ) : $defaults[ $mod ];
 	}
 
-	$primary                   = $vars['--pa-green'];
-	$vars['--pa-green-dark']   = '#' . sprintf( '%02x%02x%02x',
-		(int) round( hexdec( substr( ltrim( $primary, 1 ), 0, 2 ) ) * 0.72 ),
-		(int) round( hexdec( substr( ltrim( $primary, 1 ), 2, 2 ) ) * 0.72 ),
-		(int) round( hexdec( substr( ltrim( $primary, 1 ), 4, 2 ) ) * 0.72 )
-	);
-	$vars['--pa-line']         = 'rgba(31, 92, 67, 0.10)';
+	$primary = $vars['--pa-green'];
+	$rgb     = paraatlas_hex_to_rgb( $primary );
+
+	if ( ! $rgb ) {
+		$rgb = paraatlas_hex_to_rgb( $defaults['paraatlas_color_primary'] );
+	}
+
+	if ( '#1f5c43' === strtolower( $primary ) ) {
+		$vars['--pa-green-dark'] = '#164431';
+	} else {
+		$vars['--pa-green-dark'] = paraatlas_rgb_to_hex( $rgb[0] * 0.72, $rgb[1] * 0.72, $rgb[2] * 0.72 );
+	}
+	$vars['--pa-line'] = sprintf( 'rgba(%d, %d, %d, 0.10)', $rgb[0], $rgb[1], $rgb[2] );
 
 	$css = ':root{';
 
@@ -314,7 +394,7 @@ function paraatlas_customize_register( $wp_customize ) {
 		'paraatlas_header_menu',
 		array(
 			'default'           => $defaults['paraatlas_header_menu'],
-			'sanitize_callback' => 'absint',
+			'sanitize_callback' => 'paraatlas_sanitize_menu_id',
 			'transport'         => 'refresh',
 		)
 	);
@@ -372,7 +452,7 @@ function paraatlas_customize_register( $wp_customize ) {
 		'paraatlas_header_cart_enable',
 		array(
 			'default'           => $defaults['paraatlas_header_cart_enable'],
-			'sanitize_callback' => 'function_exists( "WC" ) && WC() ? 1 : 0',
+			'sanitize_callback' => 'paraatlas_sanitize_checkbox',
 			'transport'         => 'refresh',
 		)
 	);
@@ -422,7 +502,7 @@ function paraatlas_customize_register( $wp_customize ) {
 		'paraatlas_footer_nav_enable',
 		array(
 			'default'           => $defaults['paraatlas_footer_nav_enable'],
-			'sanitize_callback' => 'function_exists( "WC" ) && WC() ? 1 : 0',
+			'sanitize_callback' => 'paraatlas_sanitize_checkbox',
 			'transport'         => 'refresh',
 		)
 	);
@@ -458,7 +538,7 @@ function paraatlas_customize_register( $wp_customize ) {
 		'paraatlas_footer_menu',
 		array(
 			'default'           => $defaults['paraatlas_footer_menu'],
-			'sanitize_callback' => 'absint',
+			'sanitize_callback' => 'paraatlas_sanitize_menu_id',
 			'transport'         => 'refresh',
 		)
 	);
@@ -478,7 +558,7 @@ function paraatlas_customize_register( $wp_customize ) {
 		'paraatlas_footer_cats_enable',
 		array(
 			'default'           => $defaults['paraatlas_footer_cats_enable'],
-			'sanitize_callback' => 'function_exists( "WC" ) && WC() ? 1 : 0',
+			'sanitize_callback' => 'paraatlas_sanitize_checkbox',
 			'transport'         => 'refresh',
 		)
 	);
@@ -514,7 +594,7 @@ function paraatlas_customize_register( $wp_customize ) {
 		'paraatlas_footer_cats_count',
 		array(
 			'default'           => $defaults['paraatlas_footer_cats_count'],
-			'sanitize_callback' => 'absint',
+			'sanitize_callback' => 'paraatlas_sanitize_cats_count',
 			'transport'         => 'refresh',
 		)
 	);
@@ -538,7 +618,7 @@ function paraatlas_customize_register( $wp_customize ) {
 		'paraatlas_footer_contact_enable',
 		array(
 			'default'           => $defaults['paraatlas_footer_contact_enable'],
-			'sanitize_callback' => 'function_exists( "WC" ) && WC() ? 1 : 0',
+			'sanitize_callback' => 'paraatlas_sanitize_checkbox',
 			'transport'         => 'refresh',
 		)
 	);
@@ -720,8 +800,9 @@ function paraatlas_customize_preview_js() {
 		'paraatlas-customizer-preview',
 		'paraatlasCustomizer',
 		array(
-			'siteName' => get_bloginfo( 'name' ),
-			'year'     => gmdate( 'Y' ),
+			'brandText' => paraatlas_get_brand_text(),
+			'siteName'  => get_bloginfo( 'name' ),
+			'year'      => gmdate( 'Y' ),
 		)
 	);
 }
